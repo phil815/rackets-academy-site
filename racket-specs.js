@@ -171,6 +171,24 @@ window.RA_SPECS = {
 "level": "Fortgeschritten",
 "balance": "Mittel"
 },
+"wilson-defy-pro-v2": {
+"shape": "Diamant",
+"weight": "370",
+"face": "Carbon 15K",
+"core": "COILCORE",
+"hard": "Hart",
+"level": "Profi",
+"balance": "Mittel"
+},
+"wilson-defy-ls-v2": {
+"shape": "Diamant",
+"weight": "355",
+"face": "ComfortFlex",
+"core": "COILCORE",
+"hard": "Mittel",
+"level": "Fortgeschritten",
+"balance": "Mittel"
+},
 "wilson-bela-v3": {
 "shape": "Träne",
 "weight": "355–375",

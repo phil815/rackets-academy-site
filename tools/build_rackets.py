@@ -39,6 +39,7 @@ MPN = {
   'wilson-blade-ls-green': 'WR203711U2', 'wilson-blade-ls-rosa': 'WR203721U2',
   'wilson-defy-white': 'WR214511U2', 'wilson-defy-ls-white': 'WR214611U2', 'wilson-defy-pro': 'WR173611U2',
   'wilson-defy': 'WR173711U2', 'wilson-defy-ls': 'WR173811U2',
+  'wilson-defy-pro-v2': 'WRD00010012', 'wilson-defy-ls-v2': 'WRD00012012',
   'wilson-bela-v3': 'WR186511U2', 'wilson-bela-v3-pro': 'WR186411U2', 'wilson-bela-v3-ls': 'WR186711U2'}
 
 # EAN/GTIN vom Strichcode. Quelle: Shop-Sheet, Tab "Identifiers" (dieselben Codes gehen in den Google-Feed).
