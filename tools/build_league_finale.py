@@ -25,12 +25,12 @@ SCHEDULE = [
                ('m', 'A20', ('semi', '21–24'), 'L:A11', 'Thomas / Mathieu', False)]),
     ('13:45', [('p', '5/6', '', 'Maxime🔄 / Cyril', 'Jonathan / Arnaud'), ('p', '7/8', '', 'David / Yohan', 'Steven / Patrick'), ('p', '25/26', '', 'W:A21', 'W:A22')]),
     ('15:00', [('p', '9/10', '', 'W:14', 'W:23'), ('p', '21/22', '', 'W:A19', 'W:A20'), ('p', '23/24', '', 'L:A19', 'L:A20')]),
-    ('16:15', [('p', '17/18', 'f', 'W:A17', 'W:A18'), ('p', '19/20', '', 'L:A17', 'L:A18'), ('p', '3/4', '', 'Phil / Patrick🔄', 'L:18')]),
-    ('17:30', [('p', '1/2', 'gf', 'Aude / Alexandre', 'W:18'), ('p', '11/12', '', 'L:14', 'L:23'), ('p', '27/28', '', 'L:A21', 'L:A22')]),
+    ('16:15', [('p', '17/18', 'f', 'W:A17', 'W:A18'), ('p', '19/20', '', 'L:A17', 'L:A18'), ('p', '3/4', '', 'Phil / Patrick🔄', 'Benjamin / Pablo')]),
+    ('17:30', [('p', '1/2', 'gf', 'Aude / Alexandre', 'Loic / Michelle'), ('p', '11/12', '', 'L:14', 'L:23'), ('p', '27/28', '', 'L:A21', 'L:A22')]),
 ]
 CEREMONY_TIME = '18:45'
 COURTS = ['Estrella Galicia', 'Decathlon', 'Powerade']  # Spalten von links nach rechts
-IMG_VER = '16'
+IMG_VER = '17'
 # Preise pro Spieler (wie Instagram-Carousel 22.11.2026)
 PLAYTOMIC = {r: 60 - 2 * i for i, r in enumerate(range(3, 17))}   # 60 .. 34
 TRAINING = {r: 33 - i for i, r in enumerate(range(17, 26))}        # 33 .. 25
