@@ -100,7 +100,7 @@ def valais(L):
     img = pre + 'images/photos/'
     T = {
      'en': dict(
-        title='Padel in Valais – Sion & Salgesch near Sierre | Rackets Academy',
+        title='Padel courts in Valais: Salgesch & Sion, prices and hours | Rackets Academy',
         desc='Padel in Valais: two clubs in Sion and Salgesch (near Sierre), indoor courts all year, open daily 7:00–23:30, from 17 CHF per person. Courses, tournaments, spa and bar.',
         kicker='Padel Valais · Sion &amp; Salgesch',
         h1='Padel in Valais — two clubs, open every day.',
@@ -131,7 +131,7 @@ def valais(L):
              ('Do you have tournaments?', 'Every week: Racketero, plus the monthly Rackemix, Swiss Tennis padel tournaments and special events such as the 24-hour tournament.')],
         fin_h='See you on court.', fin_p='Book on Playtomic in 1 minute — Sion or Salgesch.'),
      'fr': dict(
-        title='Padel Valais – Sion & Salgesch près de Sierre | Rackets Academy',
+        title='Terrains de padel en Valais : Salgesch et Sion, prix et horaires | Rackets Academy',
         desc='Padel en Valais : deux centres à Sion et Salgesch (près de Sierre), terrains indoor toute l’année, ouverts tous les jours 7h–23h30, dès 17 CHF par personne. Cours, tournois, spa et bar.',
         kicker='Padel Valais · Sion &amp; Salgesch',
         h1='Le padel en Valais — deux centres, ouverts tous les jours.',
@@ -162,7 +162,7 @@ def valais(L):
              ('Organisez-vous des tournois ?', 'Chaque semaine : le Racketero, plus le Rackemix mensuel, des tournois Swiss Tennis de padel et des événements spéciaux comme le tournoi de 24 heures.')],
         fin_h='On se voit sur le terrain.', fin_p='Réserve sur Playtomic en 1 minute — Sion ou Salgesch.'),
      'de': dict(
-        title='Padel Wallis – Sitten & Salgesch bei Siders | Rackets Academy',
+        title='Padel Wallis: Plätze in Salgesch & Sitten, Preise und Zeiten | Rackets Academy',
         desc='Padel im Wallis: zwei Zentren in Sitten und Salgesch (bei Siders), Indoor-Plätze das ganze Jahr, täglich 07:00–23:30 geöffnet, ab 17 CHF pro Person. Kurse, Turniere, Spa und Bar.',
         kicker='Padel Wallis · Sitten &amp; Salgesch',
         h1='Padel im Wallis — zwei Zentren, jeden Tag offen.',
@@ -193,7 +193,7 @@ def valais(L):
              ('Gibt es Turniere?', 'Jede Woche: Racketero, dazu das monatliche Rackemix, Swiss-Tennis-Padelturniere und Spezialevents wie das 24-Stunden-Turnier.')],
         fin_h='Wir sehen uns auf dem Platz.', fin_p='Buch auf Playtomic in 1 Minute — Sitten oder Salgesch.'),
     }[L]
-    body = hero(img + 'outdoor-salgesch.jpg', 'center 60%', T['kicker'], T['h1'], T['lede'], T['chips'],
+    body = hero(img + 'outdoor-salgesch.webp', 'center 60%', T['kicker'], T['h1'], T['lede'], T['chips'],
                 btn(PT_SAL, T['b1']), btn(PT_SION, T['b2'], False))
     body += sec(T['locs_h'], facs([T['sal'], T['sion']]) +
                 f'<p class="ow-addr"><a href="{MAPS_SAL}" target="_blank" rel="noopener">Salgesch →</a> · <a href="{MAPS_SION}" target="_blank" rel="noopener">Sion →</a></p>')
@@ -210,7 +210,7 @@ def valais(L):
     body += sec(T['start_h'], mores(T['more']))
     body += sec(T['near_h'], near(T['near']), 'co2-sec co2-proof')
     body += faq(T['faq'], T['faq_h'])
-    body += final(img + 'training-match.jpg', 'center 55%', T['fin_h'], T['fin_p'], btn(PT_SAL, T['b1']), btn(PT_SION, T['b2'], False))
+    body += final(img + 'training-match.webp', 'center 55%', T['fin_h'], T['fin_p'], btn(PT_SAL, T['b1']), btn(PT_SION, T['b2'], False))
     ld = [{'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch', 'url': BASE + DIR[L] + 'padel-valais.html',
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
            'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], 'opens': '07:00', 'closes': '23:30'}]},
