@@ -1415,3 +1415,18 @@ details.card > summary{padding:10px 0; min-height:40px; box-sizing:border-box;}
   .v2 .camp-book .camp-ticket strong{font-size:1rem; line-height:1.25;}
   .v2 .camp-book .camp-pack-price{font-size:1.55rem; margin:2px 0;}
 }
+
+/* UX-Check 30.11.2026: Kontrast >= 4.5:1 und Tap-Ziele >= 40 px (Wochenlauf) */
+.tw-card.main small, .tw-card.main em{color:#fff;}
+.co-lvl b{color:#137a2f;}
+.co-season{opacity:1;}
+.ow-time, .spa-near-item span, .v2 .spa-near-item span{color:var(--blue-dark);}
+@media (max-width:760px){
+  .footer-grid a{padding:10px 0;}
+  .footer-grid.ux-foot .foot-wa{min-height:40px; display:inline-flex; align-items:center;}
+  .footer-grid p a.foot-sport{min-height:40px; display:inline-flex; align-items:center;}
+  .co3-tp thead th:first-child{white-space:nowrap;}
+}
+@media (max-width:820px){
+  .sponsor-row a{height:auto; min-height:40px; padding:0 4px;}
+}

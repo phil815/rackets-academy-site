@@ -48,7 +48,7 @@ T = {
    pt='Playtomic credit', tr='Training voucher', spa='Spa entry',
    r3='3rd–16th', r17='17th–25th', r26='26th–32nd', from_to='CHF {a} to {b}', spa_txt='Spa entry',
    all='See the prize for every place', match='Match', semi='Semi', W='Winner', L='Loser', vs='vs',
-   note2='Every team that shows up plays; absent teams move to the bottom, everyone else moves up one place. Damian/Nicola and Cyril/Maxime play for 2 teams; if they would face themselves, no match. 🔄 = substitute · Places 13–16 and 29–32: no match (absent / walkover)', ord=lambda r: f'{r}{"st" if r==1 else "nd" if r==2 else "rd" if r==3 else "th"}'),
+   note2='Every team that shows up plays; absent teams move to the bottom, everyone else moves up one place. Damian/Nicola and Cyril/Maxime play for 2 teams; if they would face themselves, no match. 🔄 = substitute · Places 13–16 and 29–32: no match (absent / walkover)', ord=lambda r: f'{r}{"th" if 10<=r%100<=20 else {1:"st",2:"nd",3:"rd"}.get(r%10,"th")}'),
  'fr': dict(
    h2='Grande finale · dimanche 29 novembre',
    lede='Salgesch · dès 10:00 · chaque place se joue sur le terrain. Public bienvenu ! Programme mis à jour le 28.11 pour que tous les matchs encore ouverts puissent se jouer.',

@@ -121,4 +121,5 @@ a.evw-card.theme-oakberry:focus-visible{outline-color:#fff;}
   .evw-partner{top:14px; right:14px; height:62px;}
   .evw-card.hero.theme-oakberry .evw-name{padding-right:56px;}
 }
-}
+/* UX-Check 30.11.2026: Filterknöpfe am Handy >= 40 px (überzählige } davor entfernt) */
+.evw-chip{min-height:40px;}
