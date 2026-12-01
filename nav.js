@@ -1054,8 +1054,24 @@ document.addEventListener('submit', function (e) {
 // ------------------------------------------------------------------
 (function () {
   var st = document.createElement('style');
-  st.textContent = '.racket-card .racket-model,.racket-card .racket-variant{cursor:pointer}';
+  st.textContent = '.racket-card .racket-model,.racket-card .racket-variant{cursor:pointer}' +
+    // Versand-Hinweis direkt im Produktbild (Guti 1.12.2026); nur bei lieferbaren Schlägern. Bewusst HTML statt im Bild selbst (Google-Shopping-Bilder dürfen keinen Werbetext tragen).
+    '.racket-card a.racket-link{position:relative;display:block}.racket-card.product-card{position:relative}' +
+    '.ship-tag{position:absolute;left:3px;right:3px;bottom:4px;z-index:2;background:#0077de;color:#fff;font-weight:700;font-size:.66rem;line-height:1.2;padding:4px 4px;border-radius:999px;text-align:center;pointer-events:none}' +
+    '.product-card>.ship-tag{left:12px;right:auto;top:12px;bottom:auto;font-size:.85rem;padding:7px 14px;white-space:nowrap}' +
+    '.racket-card.sold-out .ship-tag,.racket-card.coming .ship-tag,.product-grid:has(.product-buy.sold-out) .ship-tag,.product-grid:has(.product-buy.coming) .ship-tag{display:none}' +
+    '@media (max-width:420px){.product-card>.ship-tag{font-size:.78rem;padding:6px 12px}}';
   document.head.appendChild(st);
+  document.addEventListener('DOMContentLoaded', function () {
+    var L = (document.documentElement.lang || 'en').slice(0, 2);
+    var S = { en: ['Ships in 1–2 days', 'Ships from Switzerland in 1–2 working days'],
+              fr: ['Envoi en 1–2 jours', 'Envoi depuis la Suisse en 1–2 jours ouvrables'],
+              de: ['Versand 1–2 Werktage', 'Versand aus der Schweiz in 1–2 Werktagen'] }[L];
+    if (!S) return;
+    function tag(el, txt) { if (!el || el.querySelector('.ship-tag')) return; var t = document.createElement('span'); t.className = 'ship-tag'; t.textContent = txt; el.appendChild(t); }
+    document.querySelectorAll('.racket-card a.racket-link').forEach(function (a) { tag(a, S[0]); });
+    var pc = document.querySelector('.product-page .product-card'); if (pc) tag(pc, S[1]);
+  });
   document.addEventListener('click', function (e) {
     var n = e.target.closest && e.target.closest('.racket-model, .racket-variant');
     var c = n && n.closest('.racket-card'), a = c && c.querySelector('a.racket-link');
