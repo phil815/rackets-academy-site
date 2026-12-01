@@ -2,6 +2,8 @@
 Run from repo root:  python3 tools/build_rackets.py
 Pages: rackets/<model>.html, fr/rackets/<model>.html, de/rackets/<model>.html"""
 import re, os, json, html, glob, urllib.parse, datetime
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ux_product_names import product_name, page_title
 
 BASE = 'https://www.racketsacademy.ch/'
 WA = '41772780115'
@@ -91,8 +93,7 @@ def build(lang):
         slug, label, price = it['model'], it['label'].replace(' — ', ' '), it['price']
         brand = label.split(' ')[0]
         url = BASE + pre + 'rackets/' + slug + '.html'
-        title = label + t['suffix']
-        if len(title + t['brand_suffix']) <= 60: title += t['brand_suffix']
+        title = page_title(label, lang)                     # mit Suchwort (Padelschläger / raquette de padel), siehe ux_product_names.py
         meta = t['meta'].format(label=label, price=price)
         img_rel = it['img']                                   # relative to the shop page dir (base href)
         img_abs = BASE + ('' if lang == 'en' else '') + re.sub(r'^(\.\./)+', '', img_rel).split('?')[0]
@@ -120,7 +121,7 @@ def build(lang):
         page_top = re.sub(r'(<div class="lang-menu">)(.*?)(</div>)',
                           lambda m: m.group(1) + m.group(2).replace('href="#"', 'href="rackets/' + slug + '.html"').replace('shop.html', 'rackets/' + slug + '.html') + m.group(3),
                           page_top, flags=re.S)
-        ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': label, 'sku': slug,
+        ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': product_name(label, slug, lang), 'sku': slug,
               **({'mpn': MPN[slug]} if slug in MPN else {}),
               **({'gtin' + str(len(GTIN[slug])): GTIN[slug]} if slug in GTIN else {}),
               'brand': {'@type': 'Brand', 'name': brand}, 'image': hd_abs or img_abs, 'description': meta,
