@@ -4,6 +4,7 @@ Pages: rackets/<model>.html, fr/rackets/<model>.html, de/rackets/<model>.html"""
 import re, os, json, html, glob, urllib.parse, datetime
 import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ux_product_names import product_name, page_title
+from ux_racket_3d import patch as patch_3d   # 3D-Ansicht, wo ein Modell vorhanden ist
 
 BASE = 'https://www.racketsacademy.ch/'
 WA = '41772780115'
@@ -183,7 +184,7 @@ def build(lang):
 </section>
 
 '''
-        open(pre + 'rackets/' + slug + '.html', 'w').write(page_top + body + bottom)
+        open(pre + 'rackets/' + slug + '.html', 'w').write(patch_3d(page_top + body + bottom, slug, lang))
         urls.append(url)
     return urls, items
 
