@@ -2,16 +2,31 @@ document.addEventListener('DOMContentLoaded', function () {
   var btn = document.querySelector('.nav-toggle');
   var links = document.querySelector('.navlinks');
   if (btn && links) {
-    btn.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
+    // Handy-Menü: genau in den sichtbaren Bereich einpassen (über der festen Buchungsleiste),
+    // damit auch die letzten Punkte erreichbar sind; Platz für den Cookie-Hinweis lassen.
+    var fit = function () {
+      links.style.maxHeight = links.style.minHeight = links.style.paddingBottom = '';
+      if (!links.classList.contains('open') || getComputedStyle(links).position !== 'absolute') return;
+      var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      var bar = document.querySelector('.sticky-book');
+      var bh = bar && getComputedStyle(bar).display !== 'none' ? bar.offsetHeight : 0;
+      var h = Math.max(220, Math.round(vh - links.getBoundingClientRect().top - bh));
+      links.style.maxHeight = links.style.minHeight = h + 'px';
+      var cb = document.getElementById('serve-banner');
+      if (cb && cb.offsetHeight && getComputedStyle(cb).display !== 'none') links.style.paddingBottom = (cb.offsetHeight + 36) + 'px';
+    };
+    var setOpen = function (open) {
+      links.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+      fit();
+    };
+    btn.addEventListener('click', function () { setOpen(!links.classList.contains('open')); });
     links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', function () { setOpen(false); });
     });
+    window.addEventListener('resize', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#serve-banner')) setTimeout(fit, 300); });
   }
 
   document.querySelectorAll('.lang-switch').forEach(function (langSwitch) {
