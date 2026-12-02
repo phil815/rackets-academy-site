@@ -80,3 +80,7 @@ if __name__ == '__main__':
         if f.startswith(('miatuya', 'uploads', 'padel4ever', 'fr/padel4ever', 'de/padel4ever')): continue
         n += fix(f)
     print('pages changed:', n)
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ux_favicon   # Favicon auf allen Seiten (Guti 2.12.2026), bleibt so auch nach jedem Neubau erhalten
+    k = sum(ux_favicon.fix(f) for f in glob.glob('*.html') + glob.glob('*/*.html') + glob.glob('*/*/*.html') if not ux_favicon.skip(f))
+    print('favicon pages changed:', k)
