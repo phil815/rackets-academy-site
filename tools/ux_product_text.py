@@ -218,7 +218,9 @@ def patch(s, slug, lang):
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
           'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
     s = s.replace('    <h2 class="similar-title">', block + '    <h2 class="similar-title">', 1)
-    return s.replace('</head>', CSS + '<script type="application/ld+json" id="ld-faq">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
+    head = CSS + '<script type="application/ld+json" id="ld-faq">' + json.dumps(ld, ensure_ascii=False) + '</script>\n'
+    at = '<style id="r3d-css">' if '<style id="r3d-css">' in s else '</head>'   # feste Reihenfolge, damit ux_racket_3d.py und dieses Skript sich nicht gegenseitig umstellen
+    return s.replace(at, head + at, 1)
 
 if __name__ == '__main__':
     n = 0
