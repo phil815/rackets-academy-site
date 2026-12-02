@@ -123,7 +123,7 @@ T = {
           'Kopflastig': '<strong>Weight towards the head:</strong> more force in the smash, a little slower at the net.'},
    b_core='<strong>{core} core, {weight} g.</strong>',
    same='The {fam} comes in several colours, technically identical. Also available:',
-   th=['Model', 'Who for', 'Hardness', 'Weight', 'Price'], sold='sold out for now',
+   th=['Model', 'Who for', 'Hard\u00adness', 'Weight', 'Price'], sold='sold out for now',
    faq=[('Can I test the {s} before I buy?', 'Yes. Rent it for 10 CHF in Salgesch or Sion and play a real match with it. If you buy it afterwards, we credit the 10 CHF to the price.'),
         ('How fast will I get it?', 'We ship from Switzerland by post, free of charge. It is with you in 1–2 working days. Or pick it up in Salgesch or Sion from the next day.'),
         ('Can I return it?', 'Yes, within 30 days if it is new and in its original packaging.')],
@@ -162,7 +162,8 @@ CSS = """<style id="ptext-css">
 .ptext details{background:#fff; border:2px solid #e1ecf7; border-radius:14px; padding:4px 16px; margin:10px 0;}
 .ptext summary{cursor:pointer; font-weight:700; padding:12px 0; min-height:44px; box-sizing:border-box;}
 .ptext details p{margin:0 0 14px;}
-@media (max-width:560px){ .ptext-table{font-size:.86rem;} .ptext-table th, .ptext-table td{padding:9px 7px;} .ptext-table th:nth-child(4), .ptext-table td:nth-child(4){display:none;} }
+@media (max-width:560px){ .ptext-table{font-size:.86rem;} .ptext-table th, .ptext-table td{padding:9px 6px; hyphens:auto; overflow-wrap:break-word;} .ptext-table th:nth-child(4), .ptext-table td:nth-child(4){display:none;} }
+@media (max-width:400px){ .ptext-table{font-size:.8rem;} .ptext-table th, .ptext-table td{padding:8px 4px;} }
 </style>
 """
 
