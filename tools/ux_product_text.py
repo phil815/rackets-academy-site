@@ -1,5 +1,6 @@
 """Beschreibungstext auf Schläger-Seiten (Guti 2.12.2026): «Für wen», «So spielt er sich», Vergleich in der Modellreihe, häufige Fragen (auch als FAQ-Daten für Google).
-Zuerst nur lieferbare Wilson-Modelle, EN/FR/DE. Nichts ist erfunden: Form, Gewicht, Fläche, Kern, Härte, Niveau, Balance aus tools/racket_specs.json,
+Lieferbare Modelle von Wilson, Siux und Babolat (Guti 2.12.: Siux zuerst, dann Wilson, dann Babolat), dazu angekündigte Siux 2027 mit Liefertermin; EN/FR/DE.
+Ausverkaufte Modelle bekommen keinen Text (erscheinen aber in den Vergleichstabellen). Nichts ist erfunden: Form, Gewicht, Fläche, Kern, Härte, Niveau, Balance aus tools/racket_specs.json,
 Preis und Lager live aus der Shop-App (Rückfall: Preis auf der Seite). Die Sätze zum Spielgefühl sind allgemein aus Form, Härte und Balance abgeleitet.
 Aufruf:  python3 tools/ux_product_text.py     (mehrfach ausführbar; nach Preis- oder Lageränderung neu laufen lassen, die Preise in der Vergleichstabelle sind fest)
 Stile stehen nur in diesen Seiten, styles.css bleibt unberührt."""
@@ -8,7 +9,21 @@ import re, os, json, html, urllib.request
 FAMILIES = [('Endure', ['wilson-endure-pro', 'wilson-endure', 'wilson-endure-ls']),
             ('Defy', ['wilson-defy-pro', 'wilson-defy', 'wilson-defy-white', 'wilson-defy-ls', 'wilson-defy-ls-white']),
             ('Blade LS', ['wilson-blade-ls-green', 'wilson-blade-ls-rosa']),
-            ('Bela v3', ['wilson-bela-v3-pro', 'wilson-bela-v3', 'wilson-bela-v3-ls'])]
+            ('Bela v3', ['wilson-bela-v3-pro', 'wilson-bela-v3', 'wilson-bela-v3-ls']),
+            # Siux: eine Tabelle über die ganze Marke (wenige Modelle je Linie, Kollektion 2027 kommt dazu)
+            ('Siux', ['siux-fenix-pro-2026-black-purple', 'siux-fenix-pro-black-2027', 'siux-electra4-pro-grey-2026', 'siux-electra-elite-2027',
+                      'siux-trilogy-pro-2026-ash-green', 'siux-pegasus-pro-storm-grey-2026', 'siux-pegasus-pro-black-2027', 'siux-diablo-pro-royal-blue-2026',
+                      'siux-obsidian-elite-2027', 'siux-valkiria-elite-2027']),
+            ('Viper', ['babolat-viper-2026-technical', 'babolat-viper-2026-technical-soft', 'babolat-viper-2026-air', 'babolat-viper-2026-counter',
+                       'babolat-viper-2026-lebron', 'babolat-viper-soft-jl-3-1']),
+            ('Veron', ['babolat-veron-2026-technical', 'babolat-veron-2026-air'])]
+BRANDS = ('Wilson', 'Siux', 'Babolat')
+MONTHS = {'de': 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(),
+          'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(),
+          'en': 'January February March April May June July August September October November December'.split()}
+# Kern-Bezeichnungen in racket_specs.json teils deutsch: für FR/EN übersetzen
+CORE_TR = {'fr': [('mittlere Dichte', 'densité moyenne'), ('mittel-hart', 'mi-dure')],
+           'en': [('mittlere Dichte', 'medium density'), ('mittel-hart', 'medium-hard')], 'de': []}
 LEVEL_RANK = {'Amateur': 0, 'Fortgeschritten': 1, 'Profi': 2}
 
 T = {
@@ -19,7 +34,7 @@ T = {
    hardadj={'Hart': 'harte', 'Mittel': 'mittelharte', 'Weich': 'weiche'},
    hardval={'Hart': 'hart', 'Mittel': 'mittel', 'Weich': 'weich'},
    promise={'Rund': 'gebaut für genaues Platzieren und sichere Abwehr.', 'Träne': 'sicher von hinten, mit Druck am Netz.', 'Diamant': 'gebaut für Smash und Volley.'},
-   intro='Der {s} ist {role} von Wilson für {aud}. {shape}, {hardadj} Schlagfläche aus {face}: {promise}',
+   intro='Der {s} ist {role} von {brand} für {aud}. {shape}, {hardadj} Schlagfläche aus {face}: {promise}',
    h_who='Für wen ist der {n}?', h_play='So spielt er sich', h_fam='Welcher {fam} passt zu dir?', h_faq='Häufige Fragen',
    p2={'Profi': 'Wenn du erst seit Kurzem spielst, ist er vermutlich zu direkt. Dann schau dir den {alt} an oder mach unsere {guide}.',
        'Profi0': 'Wenn du erst seit Kurzem spielst, ist er vermutlich zu direkt. Dann mach unsere {guide}.',
@@ -53,7 +68,7 @@ T = {
    hardadj={'Hart': 'dure', 'Mittel': 'de dureté moyenne', 'Weich': 'souple'},
    hardval={'Hart': 'dure', 'Mittel': 'moyenne', 'Weich': 'souple'},
    promise={'Rund': 'faite pour placer la balle avec précision et défendre en sécurité.', 'Träne': 'sûre du fond, avec du poids au filet.', 'Diamant': 'faite pour le smash et la volée.'},
-   intro='{La}{s} est {role} de Wilson pour {aud}. {shape}, surface {hardadj} en {face} : {promise}',
+   intro='{La}{s} est {role} de {brand} pour {aud}. {shape}, surface {hardadj} en {face} : {promise}',
    h_who='Pour qui est la {n} ?', h_play='Comment elle se joue', h_fam='Quelle {fam} te convient ?', h_faq='Questions fréquentes',
    p2={'Profi': "Si tu joues depuis peu, elle est probablement trop directe. Regarde plutôt {la_alt}{alt} ou suis notre {guide}.",
        'Profi0': "Si tu joues depuis peu, elle est probablement trop directe. Suis plutôt notre {guide}.",
@@ -87,7 +102,7 @@ T = {
    hardadj={'Hart': 'hard', 'Mittel': 'medium-hard', 'Weich': 'soft'},
    hardval={'Hart': 'hard', 'Mittel': 'medium', 'Weich': 'soft'},
    promise={'Rund': 'built for precise placement and safe defence.', 'Träne': 'safe from the back, with punch at the net.', 'Diamant': 'built for smashes and volleys.'},
-   intro='The {s} is {role} from Wilson for {aud}. {shape}, {hardadj} {face} face: {promise}',
+   intro='The {s} is {role} from {brand} for {aud}. {shape}, {hardadj} {face} face: {promise}',
    h_who='Who is the {n} for?', h_play='How it plays', h_fam='Which {fam} suits you?', h_faq='Common questions',
    p2={'Profi': 'If you have only been playing for a short while, it is probably too direct. Have a look at the {alt} or try our {guide}.',
        'Profi0': 'If you have only been playing for a short while, it is probably too direct. Try our {guide} instead.',
@@ -115,6 +130,17 @@ T = {
           'mid': 'If you play regularly, yes. For your very first hours a softer racket is easier. Best to test it first.'},
    alt_eg=', for example the {alt}', face=lambda f: f.replace('Fiberglas', 'fibreglass')),
 }
+
+# Angekündigte Modelle (Klasse «coming» und data-available auf der Seite)
+T['de'].update(coming='{p} CHF, ab {d}', day=lambda d, m: f'{d}. {m}',
+               q_when='Ab wann gibt es den {s}?', a_when='Er ist ab {d} in der Halle. Danach verschicken wir ihn aus der Schweiz, per Post, gratis, in 1–2 Werktagen, oder du holst ihn in Salgesch oder Sion ab.',
+               test_at='für 10 CHF in der Halle', test_at_from='ab {d} für 10 CHF in der Halle', test_yes='Ja, ab {d}.')
+T['fr'].update(coming='{p} CHF, dès le {d}', day=lambda d, m: f'{d} {m}',
+               q_when='À partir de quand {la}{s} est-elle disponible ?', a_when='Elle est au club dès le {d}. Ensuite, on l\'envoie depuis la Suisse, par la Poste, gratuitement, en 1–2 jours ouvrables, ou tu la retires à Salgesch ou à Sion.',
+               test_at='pour 10 CHF au club', test_at_from='dès le {d} pour 10 CHF au club', test_yes='Oui, dès le {d}.')
+T['en'].update(coming='{p} CHF, from {d}', day=lambda d, m: f'{d} {m}',
+               q_when='When is the {s} available?', a_when='It is at the club from {d}. After that we ship it from Switzerland by post, free of charge, in 1–2 working days, or pick it up in Salgesch or Sion.',
+               test_at='for 10 CHF at the club', test_at_from='from {d} for 10 CHF at the club', test_yes='Yes, from {d}.')
 
 CSS = """<style id="ptext-css">
 .ptext{max-width:820px; margin:44px 0 8px; color:#0b1a2b;}
@@ -166,7 +192,20 @@ def page_info(slug, lang):
     sold = bool(re.search(r'class="racket-card product-buy[^"]*(sold-out|coming)', s))
     live = stock().get(slug)
     if live: price, sold = str(live.get('price') or price), not (live.get('qty') or 0) > 0
-    return dict(slug=slug, name=name, short=re.sub(r'^Wilson ', '', name), price=price, sold=sold)
+    # angekündigt: Seite trägt «coming» und einen Termin in der Zukunft -> nicht ausverkauft, sondern «ab Datum»
+    coming = None
+    av = re.search(r'data-available="(\d{4})-(\d\d)-(\d\d)"', s)
+    if re.search(r'class="racket-card product-buy[^"]*coming', s) and av and sold:
+        import datetime
+        dt = datetime.date(int(av.group(1)), int(av.group(2)), int(av.group(3)))
+        if dt > datetime.date.today():
+            coming = T[lang]['day'](dt.day, MONTHS[lang][dt.month - 1]); sold = False
+    brand = name.split(' ')[0] if name.split(' ')[0] in BRANDS else ''
+    return dict(slug=slug, name=name, short=re.sub(r'^(%s) ' % '|'.join(BRANDS), '', name), price=price, sold=sold, coming=coming, brand=brand)
+
+def tr_core(c, lang):
+    for a, b in CORE_TR[lang]: c = c.replace(a, b)
+    return c
 
 def strip(s):
     s = re.sub(r'<style id="ptext-css">.*?</style>\n', '', s, flags=re.S)
@@ -185,16 +224,18 @@ def patch(s, slug, lang):
     others = [m for m in members if m['slug'] != slug]
     face = t['face'](sp['face']).replace(' (', ', ').replace(')', '')
     # Alternative für Einsteiger: lieferbar, tieferes Niveau oder weicher, dann das leichteste
-    easier = sorted([m for m in others if not m['sold'] and (LEVEL_RANK[m['level']] < LEVEL_RANK[sp['level']])],
+    easier = sorted([m for m in others if not m['sold'] and not m['coming'] and (LEVEL_RANK[m['level']] < LEVEL_RANK[sp['level']])],
                     key=lambda m: (LEVEL_RANK[m['level']], m['weight']))
     alt = easier[0] if easier else None
     guide = f'<a href="padel-racket-guide.html">{t["guide"]}</a>'
-    intro = t['intro'].format(La=art(me['short'], True), s=e(me['short']), role=t['role'][sp['shape']], aud=t['aud'][sp['level']], shape=t['shape'][sp['shape']],
+    intro = t['intro'].format(La=art(me['short'], True), s=e(me['short']), brand=me['brand'], role=t['role'][sp['shape']], aud=t['aud'][sp['level']], shape=t['shape'][sp['shape']],
                               hardadj=t['hardadj'][sp['hard']], face=e(face), promise=t['promise'][sp['shape']])
     key = sp['level'] if sp['level'] != 'Profi' or alt else 'Profi0'
     p2 = t['p2'][key].format(alt=link(alt) if alt else '', la_alt=art(alt['short']) if alt else '', guide=guide)
+    if me['coming']:   # Test erst ab Liefertermin
+        p2 = p2.replace(t['test_at'], t['test_at_from'].format(d=me['coming']))
     bullets = [t['b_shape'][sp['shape']], t['b_hard'][sp['hard']].format(face=e(face)), t['b_bal'][sp['bal']],
-               t['b_core'].format(core=e(sp['core']), weight=sp['weight'])]
+               t['b_core'].format(core=e(tr_core(sp['core'], lang)), weight=sp['weight'])]
     out = [f'<h2>{t["h_who"].format(n=e(me["name"]))}</h2>', f'<p>{intro}</p>', f'<p>{p2}</p>',
            f'<h2>{t["h_play"]}</h2>', '<ul>' + ''.join(f'<li>{b}</li>' for b in bullets) + '</ul>']
     if others:
@@ -206,11 +247,14 @@ def patch(s, slug, lang):
             for m in members:
                 cap = t['aud'][m['level']]; cap = cap[0].upper() + cap[1:]
                 nm = e(m['short']) if m['slug'] == slug else link(m)
-                pr = t['sold'] if m['sold'] else m['price'] + ' CHF'
+                pr = t['sold'] if m['sold'] else t['coming'].format(p=m['price'], d=m['coming']) if m['coming'] else m['price'] + ' CHF'
                 rows += (f'<tr class="is-this">' if m['slug'] == slug else '<tr>') + f'<td>{nm}</td><td>{cap}</td><td>{t["hardval"][m["hard"]]}</td><td>{m["weight"]} g</td><td>{pr}</td></tr>'
             out.append('<div class="ptext-scroll"><table class="ptext-table"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in t['th']) + f'</tr></thead><tbody>{rows}</tbody></table></div>')
     kind = 'pro' if sp['level'] == 'Profi' else 'easy' if (sp['hard'] == 'Weich' or sp['level'] == 'Amateur') else 'mid'
     faq = [(q.format(s=me['short'], la=art(me['short'])), a) for q, a in t['faq']]
+    if me['coming']:   # Test erst ab Termin; Lieferfrage durch «Ab wann?» ersetzen
+        faq[0] = (faq[0][0], re.sub(r'^(Ja|Oui|Yes)\.', t['test_yes'].format(d=me['coming']), faq[0][1]))
+        faq[1] = (t['q_when'].format(s=me['short'], la=art(me['short'])), t['a_when'].format(d=me['coming']))
     faq.append((t['q_beg'].format(s=me['short'], la=art(me['short'])), t['a_beg'][kind].format(alt=t['alt_eg'].format(alt=alt['short'], la_alt=art(alt['short'])) if alt else '')))
     out.append(f'<h2>{t["h_faq"]}</h2>')
     out += [f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq]
