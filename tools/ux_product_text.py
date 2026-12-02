@@ -25,6 +25,7 @@ MONTHS = {'de': 'Januar Februar März April Mai Juni Juli August September Oktob
 CORE_TR = {'fr': [('mittlere Dichte', 'densité moyenne'), ('mittel-hart', 'mi-dure')],
            'en': [('mittlere Dichte', 'medium density'), ('mittel-hart', 'medium-hard')], 'de': []}
 LEVEL_RANK = {'Amateur': 0, 'Fortgeschritten': 1, 'Profi': 2}
+HARD_RANK = {'Weich': 0, 'Mittel': 1, 'Hart': 2}
 
 T = {
  'de': dict(
@@ -59,7 +60,8 @@ T = {
    q_beg='Ist der {s} für Einsteiger geeignet?',
    a_beg={'pro': 'Eher nicht. Die harte Schlagfläche belohnt saubere Technik. Für den Einstieg passt ein weicherer, leichterer Schläger besser{alt}.',
           'easy': 'Ja. Er ist leicht zu spielen und passt gut als erster eigener Schläger.',
-          'mid': 'Wenn du regelmässig spielst, ja. Für die allerersten Stunden ist ein weicherer Schläger einfacher. Am besten testest du ihn zuerst.'},
+          'mid': 'Wenn du regelmässig spielst, ja. Für die allerersten Stunden ist ein weicherer Schläger einfacher. Am besten testest du ihn zuerst.',
+          'softmid': 'Die weiche Schlagfläche verzeiht viel und macht ihn leicht zu spielen. Gebaut ist er für alle, die regelmässig spielen. Am besten testest du ihn zuerst.'},
    alt_eg=', zum Beispiel der {alt}', face=lambda f: f),
  'fr': dict(
    aud={'Amateur': 'les débutants et les joueurs occasionnels', 'Fortgeschritten': 'celles et ceux qui jouent régulièrement', 'Profi': 'les joueurs de tournoi et très confirmés'},
@@ -67,16 +69,16 @@ T = {
    shape={'Rund': 'Forme ronde', 'Träne': "Forme goutte d'eau", 'Diamant': 'Forme diamant'},
    hardadj={'Hart': 'dure', 'Mittel': 'de dureté moyenne', 'Weich': 'souple'},
    hardval={'Hart': 'dure', 'Mittel': 'moyenne', 'Weich': 'souple'},
-   promise={'Rund': 'faite pour placer la balle avec précision et défendre en sécurité.', 'Träne': 'sûre du fond, avec du poids au filet.', 'Diamant': 'faite pour le smash et la volée.'},
+   promise={'Rund': 'faite pour placer la balle avec précision et défendre en sécurité.', 'Träne': 'sûre du fond, avec de la puissance au filet.', 'Diamant': 'faite pour le smash et la volée.'},
    intro='{La}{s} est {role} de {brand} pour {aud}. {shape}, surface {hardadj} en {face} : {promise}',
    h_who='Pour qui est la {n} ?', h_play='Comment elle se joue', h_fam='Quelle {fam} te convient ?', h_faq='Questions fréquentes',
    p2={'Profi': "Si tu joues depuis peu, elle est probablement trop directe. Regarde plutôt {la_alt}{alt} ou suis notre {guide}.",
        'Profi0': "Si tu joues depuis peu, elle est probablement trop directe. Suis plutôt notre {guide}.",
        'Fortgeschritten': "Tu hésites ? Teste-la pour 10 CHF au club ou suis notre {guide}.",
-       'Amateur': "Une bonne première raquette à toi, facile à manier. Tu hésites ? Teste-la pour 10 CHF au club ou suis notre {guide}."},
+       'Amateur': "Une bonne première raquette, facile à manier. Tu hésites ? Teste-la pour 10 CHF au club ou suis notre {guide}."},
    guide='guide pour choisir ta raquette',
    b_shape={'Rund': "<strong>Forme ronde :</strong> la zone de frappe est au centre et large. Ça donne de la sécurité en défense et au filet.",
-            'Träne': "<strong>Forme goutte d'eau :</strong> la zone de frappe est un peu plus haute que sur une raquette ronde. Un compromis : du contrôle du fond, plus de poids dans la volée et le smash.",
+            'Träne': "<strong>Forme goutte d'eau :</strong> la zone de frappe est un peu plus haute que sur une raquette ronde. Un compromis : du contrôle du fond, plus de puissance à la volée et au smash.",
             'Diamant': "<strong>Forme diamant :</strong> la zone de frappe est en haut du tamis. C'est là qu'il y a le plus de puissance au smash et à la volée, mais elle pardonne moins quand tu ne centres pas la balle."},
    b_hard={'Hart': "<strong>Surface dure ({face}) :</strong> précise et directe sur les balles rapides. Sur les balles lentes, c'est à toi de mettre plus d'élan qu'avec une raquette souple.",
            'Mittel': "<strong>Surface de dureté moyenne ({face}) :</strong> la balle sort bien et reste facile à contrôler. Convient à la plupart des styles de jeu.",
@@ -93,13 +95,14 @@ T = {
    q_beg='Est-ce que {la}{s} convient aux débutants ?',
    a_beg={'pro': 'Plutôt non. La surface dure récompense une technique propre. Pour débuter, une raquette plus souple et plus légère convient mieux{alt}.',
           'easy': 'Oui. Elle est facile à jouer et convient bien comme première raquette.',
-          'mid': "Si tu joues régulièrement, oui. Pour les toutes premières heures, une raquette plus souple est plus facile. Le mieux est de la tester d'abord."},
+          'mid': "Si tu joues régulièrement, oui. Pour les toutes premières heures, une raquette plus souple est plus facile. Le mieux est de la tester d'abord.",
+          'softmid': "La surface souple pardonne beaucoup et la rend facile à jouer. Elle est faite pour celles et ceux qui jouent régulièrement. Le mieux est de la tester d'abord."},
    alt_eg=', par exemple {la_alt}{alt}', face=lambda f: re.sub(r'Carbon (?=\d|UD)', 'carbone ', f.replace('Carbon/Fiberglas', 'carbone/fibre de verre')).replace('Fiberglas', 'fibre de verre')),
  'en': dict(
    aud={'Amateur': 'beginners and occasional players', 'Fortgeschritten': 'regular players', 'Profi': 'tournament and very experienced players'},
    role={'Rund': 'a control racket', 'Träne': 'an all-round racket', 'Diamant': 'a power racket'},
    shape={'Rund': 'Round shape', 'Träne': 'Teardrop shape', 'Diamant': 'Diamond shape'},
-   hardadj={'Hart': 'hard', 'Mittel': 'medium-hard', 'Weich': 'soft'},
+   hardadj={'Hart': 'hard', 'Mittel': 'medium', 'Weich': 'soft'},
    hardval={'Hart': 'hard', 'Mittel': 'medium', 'Weich': 'soft'},
    promise={'Rund': 'built for precise placement and safe defence.', 'Träne': 'safe from the back, with punch at the net.', 'Diamant': 'built for smashes and volleys.'},
    intro='The {s} is {role} from {brand} for {aud}. {shape}, {hardadj} {face} face: {promise}',
@@ -113,7 +116,7 @@ T = {
             'Träne': '<strong>Teardrop shape:</strong> the sweet spot sits a little higher than on a round racket. A middle way: control from the back, more punch on volleys and smashes.',
             'Diamant': '<strong>Diamond shape:</strong> the sweet spot sits high in the head. That gives the most punch on smashes and volleys, but it forgives less when you miss the centre.'},
    b_hard={'Hart': '<strong>Hard face ({face}):</strong> precise and direct on fast balls. On slow balls you need to bring more swing yourself than with a soft racket.',
-           'Mittel': '<strong>Medium-hard face ({face}):</strong> the ball comes off well and stays easy to control. Suits most playing styles.',
+           'Mittel': '<strong>Medium face ({face}):</strong> the ball comes off well and stays easy to control. Suits most playing styles.',
            'Weich': '<strong>Soft face ({face}):</strong> the ball comes off easily, even on slow shots. On very hard hits it is less precise than a hard face.'},
    b_bal={'Mittel': '<strong>Even balance:</strong> quick at the net, with enough weight in the head for the smash.',
           'Grifflastig': '<strong>Weight towards the handle:</strong> easy to handle and quick at the net.',
@@ -127,7 +130,8 @@ T = {
    q_beg='Is the {s} suitable for beginners?',
    a_beg={'pro': 'Rather not. The hard face rewards clean technique. To start, a softer, lighter racket suits better{alt}.',
           'easy': 'Yes. It is easy to play and works well as a first racket of your own.',
-          'mid': 'If you play regularly, yes. For your very first hours a softer racket is easier. Best to test it first.'},
+          'mid': 'If you play regularly, yes. For your very first hours a softer racket is easier. Best to test it first.',
+          'softmid': 'The soft face is forgiving and makes it easy to play. It is built for regular players. Best to test it first.'},
    alt_eg=', for example the {alt}', face=lambda f: f.replace('Fiberglas', 'fibreglass')),
 }
 
@@ -224,7 +228,8 @@ def patch(s, slug, lang):
     others = [m for m in members if m['slug'] != slug]
     face = t['face'](sp['face']).replace(' (', ', ').replace(')', '')
     # Alternative für Einsteiger: lieferbar, tieferes Niveau oder weicher, dann das leichteste
-    easier = sorted([m for m in others if not m['sold'] and not m['coming'] and (LEVEL_RANK[m['level']] < LEVEL_RANK[sp['level']])],
+    easier = sorted([m for m in others if not m['sold'] and not m['coming'] and LEVEL_RANK[m['level']] < LEVEL_RANK[sp['level']]
+                     and HARD_RANK[m['hard']] < HARD_RANK[sp['hard']]],   # Text sagt «weicher»: muss stimmen (Gegenleser 2.12.)
                     key=lambda m: (LEVEL_RANK[m['level']], m['weight']))
     alt = easier[0] if easier else None
     guide = f'<a href="padel-racket-guide.html">{t["guide"]}</a>'
@@ -250,7 +255,7 @@ def patch(s, slug, lang):
                 pr = t['sold'] if m['sold'] else t['coming'].format(p=m['price'], d=m['coming']) if m['coming'] else m['price'] + ' CHF'
                 rows += (f'<tr class="is-this">' if m['slug'] == slug else '<tr>') + f'<td>{nm}</td><td>{cap}</td><td>{t["hardval"][m["hard"]]}</td><td>{m["weight"]} g</td><td>{pr}</td></tr>'
             out.append('<div class="ptext-scroll"><table class="ptext-table"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in t['th']) + f'</tr></thead><tbody>{rows}</tbody></table></div>')
-    kind = 'pro' if sp['level'] == 'Profi' else 'easy' if (sp['hard'] == 'Weich' or sp['level'] == 'Amateur') else 'mid'
+    kind = 'pro' if sp['level'] == 'Profi' else 'easy' if sp['level'] == 'Amateur' else 'softmid' if sp['hard'] == 'Weich' else 'mid'
     faq = [(q.format(s=me['short'], la=art(me['short'])), a) for q, a in t['faq']]
     if me['coming']:   # Test erst ab Termin; Lieferfrage durch «Ab wann?» ersetzen
         faq[0] = (faq[0][0], re.sub(r'^(Ja|Oui|Yes)\.', t['test_yes'].format(d=me['coming']), faq[0][1]))
