@@ -7,7 +7,7 @@ Stile stehen nur in diesen Seiten, styles.css bleibt unberührt."""
 import re, os, json, html, urllib.request
 
 FAMILIES = [('Endure', ['wilson-endure-pro', 'wilson-endure', 'wilson-endure-ls']),
-            ('Defy', ['wilson-defy-pro', 'wilson-defy', 'wilson-defy-white', 'wilson-defy-ls', 'wilson-defy-ls-white']),
+            ('Defy', ['wilson-defy-pro-v2', 'wilson-defy-pro', 'wilson-defy', 'wilson-defy-white', 'wilson-defy-ls-v2', 'wilson-defy-ls', 'wilson-defy-ls-white']),   # V2 seit 3.12.2026
             ('Blade LS', ['wilson-blade-ls-green', 'wilson-blade-ls-rosa']),
             ('Bela v3', ['wilson-bela-v3-pro', 'wilson-bela-v3', 'wilson-bela-v3-ls']),
             # Siux: eine Tabelle über die ganze Marke (wenige Modelle je Linie, Kollektion 2027 kommt dazu)
