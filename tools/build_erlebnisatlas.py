@@ -181,7 +181,7 @@ def body(lang, t, pre):
     <p style="text-align:center;margin-top:22px;"><a class="btn btn-green" href="book.html" data-pick="court">{t['book']}</a></p>
   </div>
 </section>
-<script src="{pre}erlebnisatlas-form.js?v=2" defer></script>
+<script src="{pre}erlebnisatlas-form.js?v=3" defer></script>
 
 '''
 

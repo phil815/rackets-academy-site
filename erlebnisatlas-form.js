@@ -2,7 +2,7 @@
    ENDPOINT = eigenes Apps Script «Erlebnisatlas» (Code: tools/apps-script/Erlebnisatlas.gs).
    Solange leer: Absenden öffnet WhatsApp mit allen Angaben (gleicher Ablauf wie anniviers-form.js). */
 (function () {
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyA_HoUr9SuqqzukvDzzpt_yLkntkU88mLW003fhLPakp4ymRAQckLW7YuYVMzxAqoz2g/exec';
   var WA = '41762914369';
   var f = document.getElementById('erlebnisatlas-form');
   if (!f) return;
