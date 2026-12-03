@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T9T2GZHGS2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_storage: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_user_data: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+  // Team-Geraete: einmal racketsacademy.ch/?internal=1 aufrufen → Besuche als intern markiert (GA4-Filter «Internal Traffic»); ?internal=0 hebt es auf
+  (function(){try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('ra_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('ra_internal');}catch(e){}})();
+  gtag('config', 'G-T9T2GZHGS2', (function(){try{return localStorage.getItem('ra_internal')==='1'?{traffic_type:'internal'}:{};}catch(e){return {};}})());
+  // Rackets Academy conversion events
+  (function(){
+    var lang = (location.pathname.match(/\/(fr|de)\//)||[,'en'])[1];
+    function send(name, p){ p=p||{}; p.page_lang=lang; p.page_path=location.pathname; p.transport_type='beacon'; gtag('event', name, p); }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.hasAttribute('data-pick')) return;
+      if (a) {
+        var h = a.href;
+        if (/playtomic\.com/.test(h)) return send('book_court', {link_url:h, link_text:(a.textContent||'').trim().slice(0,60)});
+        if (/wa\.me|whatsapp\.com/.test(h)) return send('whatsapp_click', {link_url:h});
+        if (/tinyurl\.com\/RA-Plus/i.test(h)) return send('rackets_plus_signup', {link_url:h});
+        if (/docs\.google\.com\/forms|forms\.gle/.test(h)) return send('form_click', {link_url:h});
+        return;
+      }
+      var b = e.target.closest && e.target.closest('button[onclick*="openBuyModal"], button[onclick*="openVoucherModal"], button[onclick*="openLessonModal"]');
+      if (b) {
+        var card = b.closest('.card, .racket-card, div');
+        var t = card && card.querySelector('h3');
+        send('shop_buy_click', {item_name: t ? t.textContent.trim().slice(0,80) : (/Voucher/.test(b.getAttribute('onclick')) ? 'Voucher' : 'unknown')});
+      }
+    }, true);
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (f && /script\.google/.test(f.action||'')) send('begin_checkout', {form_type: (f.querySelector('[name="type"]')||{}).value || ''});
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erlebnisatlas Premium : -15% sur le padel | Rackets Academy</title>
+<meta name="description" content="Pour les membres Premium d'Erlebnisatlas : 15% de réduction sur la location de terrain de padel à la Rackets Academy Sion et Salgesch, du lundi au vendredi avant 17h30 (hors jours fériés), plus une boisson offerte.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.racketsacademy.ch/fr/erlebnisatlas.html">
+<link rel="stylesheet" href="../styles.css?v=66">
+<meta property="og:title" content="Erlebnisatlas Premium : -15% sur le padel | Rackets Academy">
+<meta property="og:description" content="Pour les membres Premium d'Erlebnisatlas : 15% de réduction sur la location de terrain de padel à la Rackets Academy Sion et Salgesch, du lundi au vendredi avant 17h30 (hors jours fériés), plus une boisson offerte.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.racketsacademy.ch/fr/erlebnisatlas.html">
+<meta property="og:image" content="https://www.racketsacademy.ch/images/photos/events-friends.jpg">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Rackets Academy">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://www.racketsacademy.ch/erlebnisatlas.html">
+<link rel="alternate" hreflang="fr" href="https://www.racketsacademy.ch/fr/erlebnisatlas.html">
+<link rel="alternate" hreflang="de" href="https://www.racketsacademy.ch/de/erlebnisatlas.html">
+<link rel="alternate" hreflang="x-default" href="https://www.racketsacademy.ch/erlebnisatlas.html">
+<style>
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:8px}
+.cform label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--blue-dark)}
+.cform[hidden]{display:none}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select{font:inherit;font-weight:400;font-size:1rem;padding:12px 14px;border:2px solid #d6e6f6;border-radius:14px;background:#fff;color:var(--ink)}
+.cform input:focus,.cform select:focus{outline:none;border-color:var(--blue)}
+.cform label.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:600;font-size:.95rem;color:var(--ink)}
+.cform label.check input{width:22px;height:22px;padding:0;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+.cform button{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;margin-top:6px}
+.cform .hp{position:absolute;left:-5000px}
+.cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
+.cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
+.v2 .ea-hero{position:relative;background:linear-gradient(170deg,rgba(11,26,43,.62) 0%,rgba(0,119,222,.55) 100%),url('https://www.racketsacademy.ch/images/photos/events-friends.webp') center 38%/cover}
+@media(max-width:700px){.v2 .ea-hero{background-image:linear-gradient(170deg,rgba(11,26,43,.62) 0%,rgba(0,119,222,.6) 100%),url('https://www.racketsacademy.ch/images/photos/events-friends.jpg') !important}}
+.ea-tag{display:inline-block;background:#fff;color:#0b1a2b;font-weight:700;font-size:.9rem;padding:7px 14px;border-radius:999px}
+.ea-hero h1{margin-top:16px}
+.ea-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-40px auto 0;max-width:760px;position:relative;z-index:2}
+.ea-facts div{background:#fff;border-radius:18px;padding:18px 12px;text-align:center;border-top:4px solid var(--blue,#0077de);box-shadow:0 14px 32px rgba(11,26,43,.12)}
+.ea-facts b{display:block;font-size:clamp(1.3rem,3.4vw,1.9rem);color:var(--blue-dark);font-weight:800;line-height:1.1}
+.ea-facts span{font-size:.85rem;color:#4a5d72}
+.ea-warn{max-width:760px;margin:22px auto 0;background:#e8f3ff;border-left:5px solid var(--blue,#0077de);border-radius:14px;padding:16px 18px}
+.ea-warn h2{font-size:1.05rem;margin:0 0 6px;color:var(--blue-dark)}
+.ea-warn p{margin:0;color:var(--ink)}
+.ea-steps .card h3{color:var(--blue-dark)}
+.ea-places{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto}
+.ea-places .card p{margin:.3em 0}
+.ea-places .tag{font-size:.85rem;font-weight:700;color:var(--blue)}
+@media(max-width:560px){.cform,.ea-places{grid-template-columns:1fr}.ea-facts{gap:8px;margin-top:-30px}.ea-facts div{padding:14px 6px}.ea-facts span{font-size:.75rem}}
+</style>
+</head>
+<body class="v2">
+<div class="site-top">
+<div class="promo-banner">
+  <div class="promo-track">
+    <span>Courts ouverts — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Réserve sur Playtomic →</a></span>
+    <span>Courts ouverts — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Réserve sur Playtomic →</a></span>
+    <span>Courts ouverts — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Réserve sur Playtomic →</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="https://www.racketsacademy.ch/images/wix/834be8bc03b7.png" alt="Rackets Academy logo" width="180" height="63"></a>
+    <nav class="navlinks">
+      <a href="book.html">Réserver</a>
+      <a href="training.html">Cours</a>
+      <a href="events.html">Événements</a>
+      <a href="camps.html">Camps</a>
+      <a href="company.html">Entreprises</a>
+      <a href="spa-and-sauna.html">Spa</a>
+      <a href="rackets-plus.html">Membres</a>
+      <a href="shop.html">Shop</a>
+      <div class="lang-switch">
+        <button type="button" aria-haspopup="true">FR</button>
+        <div class="lang-menu"><a href="erlebnisatlas.html">English</a><a href="../de/erlebnisatlas.html">Deutsch</a><a href="#">Français</a></div>
+      </div>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" aria-haspopup="true">FR</button>
+      <div class="lang-menu"><a href="erlebnisatlas.html">English</a><a href="../de/erlebnisatlas.html">Deutsch</a><a href="#">Français</a></div>
+    </div>
+    <a class="nav-cta" href="book.html" data-pick="court">Réserver un terrain</a>
+    <button class="nav-toggle nav-toggle-word" aria-label="Menu" aria-expanded="false"><i class="nt-bars"><b></b><b></b><b></b></i><em class="nt-open">Menu</em><em class="nt-close">Fermer</em></button>
+  </div>
+</header>
+</div>
+
+<section class="hero ea-hero">
+  <span class="ball b1"></span><span class="ball b2"></span>
+  <div class="wrap hero-inner">
+    <span class="ea-tag">Pour les membres Premium d'Erlebnisatlas</span>
+    <h1>-15% sur le padel, en semaine</h1>
+    <p class="lede">Membre Premium d'Erlebnisatlas ? Tu joues au padel 15% moins cher à la Rackets Academy de Sion et de Salgesch, du lundi au vendredi avant 17h30, sauf les jours fériés. Et une boisson t'est offerte.</p>
+    <div class="hero-actions" style="display:flex;gap:14px;flex-wrap:wrap;"><a class="btn btn-green" href="#apply">Activer ma réduction</a></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="ea-facts"><div><b>-15%</b><span>sur la location du terrain de padel</span></div><div><b>Lu–Ve</b><span>avant 17h30, hors jours fériés</span></div><div><b>+1 boisson</b><span>offerte avec ta réservation</span></div></div>
+  <div class="ea-warn"><h2>Important : le même e-mail que sur Playtomic</h2><p>Inscris-toi avec l'adresse e-mail que tu utilises pour réserver sur Playtomic. Sinon on ne peut pas lier la réduction à ton compte. Pas encore de compte Playtomic ? Crée-le gratuitement dans l'app, avec le même e-mail.</p></div>
+</div>
+
+<section class="section-tight ea-steps">
+  <div class="wrap">
+    <h2 style="text-align:center;">Comment ça marche</h2>
+    <div class="grid-3"><div class="card"><h3>1 · Inscription</h3><p>Remplis le formulaire ci-dessous avec ton e-mail Playtomic. Ça prend 1 minute.</p></div><div class="card"><h3>2 · On active</h3><p>On ajoute la réduction à ton compte Playtomic, en général sous 1 à 2 jours ouvrables. Elle est ensuite valable 12 mois. Tu reçois une confirmation par e-mail.</p></div><div class="card"><h3>3 · Réserve à l'avance</h3><p>Réserve ton terrain de padel à l'avance sur Playtomic, du lundi au vendredi avant 17h30 (hors jours fériés). La réduction est déduite automatiquement. La boisson, tu la reçois sur place.</p></div></div>
+  </div>
+</section>
+
+<section id="apply" class="section-tight" style="background:var(--paper);">
+  <div class="wrap" style="max-width:640px; text-align:center;">
+    <h2>Activer ma réduction</h2>
+    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Une inscription par personne. La réduction est valable 12 mois dès l'activation.</p>
+    <form id="erlebnisatlas-form" class="cform" novalidate>
+      <label>Prénom<input name="first_name" required autocomplete="given-name"></label>
+      <label>Nom<input name="last_name" required autocomplete="family-name"></label>
+      <label class="full">E-mail (le même que sur Playtomic)<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Téléphone<input name="phone" type="tel" required autocomplete="tel" placeholder="+41 79 …"></label>
+      <label>Où joues-tu ?<select name="location" required><option value="Beide">Sion et Salgesch</option><option value="Sion">Sion</option><option value="Salgesch">Salgesch</option></select></label>
+      <label>Langue<select name="lang" required><option value="de">Deutsch</option><option value="fr" selected>Français</option><option value="en">English</option></select></label>
+      <label class="full check"><input type="checkbox" name="premium" value="ja" required>Je suis membre Premium d'Erlebnisatlas.</label>
+      <input type="hidden" name="source">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green" type="submit">Activer ma réduction</button>
+    </form>
+    <p id="erlebnisatlas-form-ok" class="cform-ok" hidden>Merci ! On a bien reçu ton inscription et on active ta réduction de 15% dans Playtomic, en général sous 1 à 2 jours ouvrables. Tu recevras une confirmation par e-mail. La réduction est ensuite valable 12 mois.</p>
+    <p id="erlebnisatlas-form-wa" class="cform-ok" hidden>Presque fini : WhatsApp s'est ouvert avec tes infos. Envoie le message là-bas, c'est seulement à ce moment-là que ton inscription nous arrive.</p>
+    <p class="cform-note">On utilise tes données uniquement pour activer la réduction.<br><a href="https://wa.me/41762914369?text=Hola%20%21%20J%27ai%20une%20question%20sur%20la%20r%C3%A9duction%20Erlebnisatlas." target="_blank" rel="noopener" style="text-decoration:underline;">Une question ? Écris-nous sur WhatsApp</a></p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 style="text-align:center;">Où tu joues</h2>
+    <div class="ea-places"><div class="card"><h3>Sion</h3><p class="tag">Padel</p><p>Route de Préjeux 16, 1950 Sion</p><p>Tous les jours 07h00–23h30</p></div><div class="card"><h3>Salgesch</h3><p class="tag">Padel</p><p>Littenstrasse 30, 3970 Salgesch</p><p>Tous les jours 07h00–23h30</p></div></div>
+    <p style="text-align:center;margin-top:22px;"><a class="btn btn-green" href="book.html" data-pick="court">Réserver un terrain</a></p>
+  </div>
+</section>
+<script src="../erlebnisatlas-form.js?v=2" defer></script>
+
+<footer>
+  <div class="wrap">
+    <img src="https://www.racketsacademy.ch/images/wix/fd51e1e7dfdf.png" alt="Rackets Academy" width="200" height="72" style="margin-bottom:8px;">
+    <p style="opacity:.85; margin:0 0 14px;">PLAY. COMPETE. ENJOY.</p>
+    <div class="footer-grid ux-foot"><div><h4>Salgesch</h4><a href="https://www.google.com/maps/search/?api=1&query=Littenstrasse+30+3970+Salgesch" target="_blank" rel="noopener">Littenstrasse 30, 3970 Salgesch</a><p>Padel · <a class="foot-sport" href="pickleball.html">Pickleball</a> · <a class="foot-sport" href="tennis.html">Tennis</a> · Spa</p><p>Tous les jours 7h–23h30</p></div><div><h4>Sion</h4><a href="https://www.google.com/maps/search/?api=1&query=Route+de+Pr%C3%A9jeux+16+1950+Sion" target="_blank" rel="noopener">Route de Préjeux 16, 1950 Sion</a><p>Padel</p><p>Tous les jours 7h–23h30</p></div><div class="foot-links"><h4>Liens rapides</h4><a href="book.html">Réserver un court</a><a href="training.html">Cours</a><a href="faq.html">FAQ</a><a href="gift-vouchers.html">Bons cadeaux</a><a href="shop.html">Shop</a><a href="events.html">Événements</a></div><div class="footer-contact"><h4>Contact</h4><a class="foot-wa" href="https://wa.me/41772780115?text=Hola%20%21%20J%27ai%20une%20question%20sur%20la%20Rackets%20Academy." target="_blank" rel="noopener">Écris-nous sur WhatsApp</a><p>Réponse rapide · +41 77 278 01 15</p><a href="mailto:phil@racketsacademy.ch">phil@racketsacademy.ch</a></div></div>
+    <div class="sponsor-row">
+      <div class="sponsor-track">
+      <a href="https://www.wilson.com" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/5887f86ed50b.png" alt="Wilson" loading="lazy"></a>
+      <a href="https://www.estrellagalicia.es" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e0ff8b826424.png" alt="Estrella Galicia" loading="lazy"></a>
+      <a href="https://www.decathlon.ch" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/75ca95274283.png" alt="Decathlon" loading="lazy"></a>
+      <a href="https://www.coca-cola.com/ch/de/brands/powerade" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4662d7547275.png" alt="Powerade" loading="lazy"></a>
+      <a href="https://tanguy.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4c92a56af6fb.png" alt="Garage Tanguy" loading="lazy"></a>
+      <a href="https://tanguy.hyundai.ch/fr" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/f74a1e85ce45.png" alt="Hyundai" loading="lazy"></a>
+      <a href="https://www.scleanup.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d7bc95225fa2.png" alt="S Clean-up" loading="lazy"></a>
+      <a href="https://shop.morand.ch/shop/category/sirops-65" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e03b161cd8bb.png" alt="Distillerie Morand" loading="lazy"></a>
+      <a href="https://rivella.ch/de/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d4f0de57b68e.png" alt="Rivella" loading="lazy"></a>
+      <a href="https://www.wilson.com" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/5887f86ed50b.png" alt="Wilson" loading="lazy"></a>
+      <a href="https://www.estrellagalicia.es" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e0ff8b826424.png" alt="Estrella Galicia" loading="lazy"></a>
+      <a href="https://www.decathlon.ch" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/75ca95274283.png" alt="Decathlon" loading="lazy"></a>
+      <a href="https://www.coca-cola.com/ch/de/brands/powerade" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4662d7547275.png" alt="Powerade" loading="lazy"></a>
+      <a href="https://tanguy.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4c92a56af6fb.png" alt="Garage Tanguy" loading="lazy"></a>
+      <a href="https://tanguy.hyundai.ch/fr" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/f74a1e85ce45.png" alt="Hyundai" loading="lazy"></a>
+      <a href="https://www.scleanup.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d7bc95225fa2.png" alt="S Clean-up" loading="lazy"></a>
+      <a href="https://shop.morand.ch/shop/category/sirops-65" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e03b161cd8bb.png" alt="Distillerie Morand" loading="lazy"></a>
+      <a href="https://rivella.ch/de/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d4f0de57b68e.png" alt="Rivella" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="foot-more"><a href="about.html">À propos</a> · <a href="sponsoring.html">Devenir sponsor</a> · <a href="../intern.html" rel="nofollow">Login équipe</a></span>
+      <span>© 2026 Rackets Academy</span>
+      <span><a href="terms-and-conditions.html">Conditions générales</a> · <a href="privacy-policy.html">Politique de confidentialité</a> · <a href="impressum.html">Mentions légales</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../nav.js?v=48"></script>
+</body>
+</html>
