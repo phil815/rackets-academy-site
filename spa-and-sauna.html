@@ -72,7 +72,7 @@
 <style id="spa-form-style">
 .spa-req{background:var(--paper,#f4f8fc)}
 .spa-req .wrap{max-width:640px;text-align:center}
-.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:8px}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;text-align:left;margin-top:8px}
 .cform label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--blue-dark)}
 .cform[hidden]{display:none}
 .cform .full{grid-column:1/-1}
@@ -86,15 +86,35 @@
 .spa-pay .pay-pane{text-align:left;max-width:480px;margin:0 auto}
 .cform button{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
 .cform .hp{position:absolute;left:-5000px}
-.spa-notice{grid-column:1/-1;background:#e8f3ff;border-left:5px solid var(--blue,#0077de);border-radius:14px;padding:14px 16px;font-size:.95rem;color:var(--ink)}
-.spa-notice strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+.sb-step{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.sb-lbl{font-size:.85rem;font-weight:700;color:var(--blue-dark)}
+.sb-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sb-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.sb-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.cform .sb-chip{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#fff;border:2px solid #d6e6f6;border-radius:14px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);line-height:1.2;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cform .sb-chip small{font-weight:400;font-size:.8rem;color:#5d7084}
+.cform .sb-chip:hover{border-color:var(--blue)}
+.cform .sb-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cform .sb-chip[aria-checked="true"]{background:var(--blue,#0077de);border-color:var(--blue,#0077de);color:#fff}
+.cform .sb-chip[aria-checked="true"] small{color:#e6f1fc}
+.sb-days .sb-chip{flex:0 0 72px;scroll-snap-align:start}
+.sb-days .sb-chip b{font-size:1.3rem}
+.sb-first,.sb-empty{margin:0;font-size:.85rem;color:#5d7084}
+.sb-stepper{display:flex;align-items:center;gap:14px}
+.cform .sb-stepper button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid #d6e6f6;background:#fff;text-align:center;font-size:1.5rem;line-height:44px;color:var(--blue-dark);margin:0}
+.cform .sb-stepper button:disabled{opacity:.35;cursor:default}
+.sb-stepper output{font-size:1.4rem;font-weight:700;min-width:1.5em;text-align:center;color:var(--ink)}
+.sb-next{grid-column:1/-1;background:#fff;border:2px solid #d6e6f6;border-radius:16px;padding:14px 18px;font-size:.95rem;color:var(--ink)}
+.sb-next strong{display:block;color:var(--blue-dark);margin-bottom:6px}
+.sb-next ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.sb-err{grid-column:1/-1;color:#c0392b;font-weight:700;margin:0}
 .spa-group{grid-column:1/-1;font-size:.9rem;font-weight:600;color:var(--blue-dark)}
 .spa-group[hidden]{display:none}
 .spa-group a{text-decoration:underline}
 .cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
 .cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
 .spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-decoration:underline}
-@media(max-width:560px){.cform{grid-template-columns:1fr}}
+@media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json" id="ld-spa">{"@context": "https://schema.org", "@graph": [{"@type": "DaySpa", "name": "Rackets Academy Spa & Sauna", "url": "https://www.racketsacademy.ch/spa-and-sauna.html", "image": "https://www.racketsacademy.ch/images/spa/spa-jacuzzi.jpg", "telephone": "+41772780115", "priceRange": "CHF 25–120", "address": {"@type": "PostalAddress", "streetAddress": "Littenstrasse 30", "postalCode": "3970", "addressLocality": "Salgesch", "addressRegion": "VS", "addressCountry": "CH"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "23:00"}], "areaServed": ["Salgesch", "Sierre", "Siders", "Sion", "Sitten", "Crans-Montana", "Leuk", "Valais", "Wallis"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Finnish sauna · 80 °C", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bio-sauna · 48 °C, 65 % humidity", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hammam (steam bath)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Two foot baths", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Relaxation room", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hot & cold rain shower", "value": true}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a sauna near Crans-Montana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF."}}, {"@type": "Question", "name": "Where can I go to the sauna near Sierre or Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 12:00–23:00 and weekends 9:00–23:00. Book your entry here without an app, or on Playtomic."}}, {"@type": "Question", "name": "Is there a spa in Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa."}}, {"@type": "Question", "name": "Can I book the spa privately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings."}}]}]}</script>
 </head>
@@ -205,31 +225,32 @@
 
 <section class="section-tight spa-req" id="anfrage">
   <div class="wrap">
-    <h2>Book your spa time — no app needed</h2>
-    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Pick a day, time and duration and pay online. We enter your booking for you and confirm the time personally.</p>
+    <h2>Book your spa time</h2>
+    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Choose duration, day and time, pay online, done. No account, no app.</p>
     <div class="spa-pay">
-    <form id="buy-modal-form" class="cform" method="POST" action="https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec" target="_blank">
+    <form id="buy-modal-form" class="cform" method="POST" action="https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec" target="_blank" novalidate>
       <input type="hidden" name="formType" value="spa">
+      <input type="hidden" name="duration" value="120"><input type="hidden" name="date"><input type="hidden" name="time"><input type="hidden" name="people" value="2">
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">Duration</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur"><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="60">60 min<small>15 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="true" data-v="120">120 min<small>25 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="180">180 min<small>35 CHF</small></button></div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-day">Day</span><div class="sb-days" role="radiogroup" aria-labelledby="sb-l-day" data-today="Today" data-tomorrow="Tomorrow"></div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">Start time</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>No times left today, choose another day.</p><p class="sb-first">Bookable from 2 hours ahead.</p></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-ppl">People</span><div class="sb-stepper" aria-labelledby="sb-l-ppl"><button type="button" data-d="-1" aria-label="−1">−</button><output id="spa-people" aria-live="polite">2</output><button type="button" data-d="1" aria-label="+1">+</button></div></div>
       <label class="full">Your name<input name="buyerName" required maxlength="80" autocomplete="name"></label>
-      <label>E-mail <span class="opt">(your confirmation goes here)</span><input name="buyerEmail" type="email" required autocomplete="email"></label>
+      <label>E-mail <span class="opt">(for your booking and door code)</span><input name="buyerEmail" type="email" required autocomplete="email"></label>
       <label>Mobile <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
-      <label>Date<input name="date" type="date" required></label>
-      <label>Duration<select name="duration" required><option value="60">60 min · 15 CHF per person</option><option value="120" selected>120 min · 25 CHF per person</option><option value="180">180 min · 35 CHF per person</option></select></label>
-      <label>Start time<select name="time" required><option value="">Choose a date first</option></select></label>
-      <label>Number of people<select name="people" required><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
-      <label class="full">Location<input value="Salgesch · Littenstrasse 30" readonly tabindex="-1"></label>
       <p class="spa-group" hidden><a href="#private">5 or more people for 2 hours? The private spa (2 h, up to 8 people) costs 120 CHF in total.</a></p>
-      <p class="spa-sum full">Total <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
-      <div class="spa-notice"><strong>You pay now, we confirm the time.</strong>We enter your time and confirm it within 24 hours (weekends: next working day). If it is already full, we suggest another time or refund you.</div>
+      <p class="spa-sum full">Spa Salgesch, Littenstrasse 30<br><span id="spa-when">Choose a start time</span><br>Total <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
+      <div class="sb-next"><strong>What happens after you pay</strong><ol><li>Right away: your payment receipt from us by e-mail.</li><li>Then: your booking confirmation from Playtomic.</li><li>And an e-mail from Rackets Academy with the code for the door.</li></ol></div>
+      <p class="sb-err" hidden data-pick="Choose a start time"></p>
       <input type="hidden" name="source">
-      <button class="btn btn-green" type="submit">Continue to payment</button>
+      <button class="btn btn-green" type="submit">Book and pay</button>
     </form>
     </div>
-    <a class="spa-pt" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Already on Playtomic? Book directly there, confirmed instantly →</a>
+    <a class="spa-pt" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Prefer the Playtomic app? Book there →</a>
     <p class="cform-note">Secure payment via SumUp. We only use your details for this booking.</p>
   </div>
 </section>
-<script src="spa-form.js?v=2" defer></script>
+<script src="spa-form.js?v=3" defer></script>
 
 <section class="section-tight">
   <div class="wrap">

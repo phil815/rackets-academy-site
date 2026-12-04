@@ -96,34 +96,41 @@ T = {
 }
 
 # Spa ohne App (Gutis Entscheide 03./04.12.2026): Formular id=buy-modal-form -> Shop-Apps-Script (formType=spa, Spa.gs)
-# -> SumUp-Zahlung im Formular (nav.js) -> Mail an Person und Team; Team trägt von Hand in Playtomic ein und bestätigt.
+# -> SumUp-Zahlung im Formular (nav.js) -> Mail an Person und Team; Team trägt innert 2 Std. in Playtomic ein (Gutis Entscheid 04.12.: wirkt wie direkte Buchung,
+#    frühester Slot jetzt + 2 Std., Buchungen 21–8 Uhr ab 10 Uhr; Playtomic schickt Bestätigung, RA-Mail den Türcode).
 # Preise pro Person wie Playtomic (04.12.2026): 60 Min 15, 120 Min 25, 180 Min 35 CHF (auch in spa-form.js und Spa.gs).
 SHOP = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec'
 DUR = [(60, 15), (120, 25), (180, 35)]
 F = {
-'en': dict(h='Book your spa time — no app needed', lede='Pick a day, time and duration and pay online. We enter your booking for you and confirm the time personally.',
-  name='Your name', email='E-mail', email_hint='(your confirmation goes here)', phone='Mobile', phone_hint='(optional)',
-  date='Date', time='Start time', time_pick='Choose a date first', dur='Duration', min='min', pp='per person', people='Number of people', loc='Location', loc_v='Salgesch · Littenstrasse 30',
-  total='Total', notice_h='You pay now, we confirm the time.', notice='We enter your time and confirm it within 24 hours (weekends: next working day). If it is already full, we suggest another time or refund you.',
+'en': dict(h='Book your spa time', lede='Choose duration, day and time, pay online, done. No account, no app.',
+  name='Your name', email='E-mail', email_hint='(for your booking and door code)', phone='Mobile', phone_hint='(optional)',
+  date='Day', time='Start time', dur='Duration', min='min', people='People', today='Today', tomorrow='Tomorrow',
+  first='Bookable from 2 hours ahead.', nodays='No times left today, choose another day.',
+  pick='Choose a start time', total='Total',
+  next_h='What happens after you pay', next=['Right away: your payment receipt from us by e-mail.', 'Then: your booking confirmation from Playtomic.', 'And an e-mail from Rackets Academy with the code for the door.'],
   group='5 or more people for 2 hours? The private spa (2 h, up to 8 people) costs 120 CHF in total.',
-  btn='Continue to payment', pt='Already on Playtomic? Book directly there, confirmed instantly →', privacy='Secure payment via SumUp. We only use your details for this booking.'),
-'fr': dict(h='Réserve ton créneau spa — sans app', lede='Choisis le jour, l’heure et la durée, et paie en ligne. On saisit la réservation pour toi et on te confirme l’horaire personnellement.',
-  name='Ton nom', email='E-mail', email_hint='(ta confirmation arrive ici)', phone='Mobile', phone_hint='(facultatif)',
-  date='Date', time='Heure d’arrivée', time_pick='Choisis d’abord une date', dur='Durée', min='min', pp='par personne', people='Nombre de personnes', loc='Site', loc_v='Salgesch · Littenstrasse 30',
-  total='Total', notice_h='Tu paies maintenant, on confirme l’horaire.', notice='On saisit ton créneau et on te le confirme sous 24 heures (le week-end : le jour ouvrable suivant). S’il est déjà complet, on te propose un autre horaire ou on te rembourse.',
+  btn='Book and pay', pt='Prefer the Playtomic app? Book there →', privacy='Secure payment via SumUp. We only use your details for this booking.'),
+'fr': dict(h='Réserve ton créneau spa', lede='Choisis la durée, le jour et l’heure, paie en ligne, c’est fait. Sans compte, sans app.',
+  name='Ton nom', email='E-mail', email_hint='(pour ta réservation et le code de la porte)', phone='Mobile', phone_hint='(facultatif)',
+  date='Jour', time='Heure d’arrivée', dur='Durée', min='min', people='Personnes', today='Aujourd’hui', tomorrow='Demain',
+  first='Réservable à partir de 2 heures à l’avance.', nodays='Plus d’horaire libre aujourd’hui, choisis un autre jour.',
+  pick='Choisis une heure', total='Total',
+  next_h='Ce qui se passe après le paiement', next=['Tout de suite : ta quittance de paiement par e-mail.', 'Ensuite : ta confirmation de réservation de Playtomic.', 'Et un e-mail de la Rackets Academy avec le code de la porte.'],
   group='5 personnes ou plus pour 2 heures ? Le spa privé (2 h, jusqu’à 8 personnes) coûte 120 CHF au total.',
-  btn='Continuer vers le paiement', pt='Déjà sur Playtomic ? Réserve directement, confirmé tout de suite →', privacy='Paiement sécurisé via SumUp. Tes données servent uniquement à cette réservation.'),
-'de': dict(h='Spa-Zeit buchen — ohne App', lede='Wähl Tag, Uhrzeit und Dauer und bezahl online. Wir tragen die Buchung für dich ein und bestätigen dir die Zeit persönlich.',
-  name='Dein Name', email='E-Mail', email_hint='(hierhin kommt deine Bestätigung)', phone='Handy', phone_hint='(freiwillig)',
-  date='Datum', time='Startzeit', time_pick='Zuerst Datum wählen', dur='Dauer', min='Min.', pp='pro Person', people='Anzahl Personen', loc='Standort', loc_v='Salgesch · Littenstrasse 30',
-  total='Total', notice_h='Du bezahlst jetzt, wir bestätigen die Zeit.', notice='Wir tragen deine Zeit ein und bestätigen sie dir innert 24 Stunden (am Wochenende: am nächsten Werktag). Ist sie schon voll, schlagen wir dir eine andere Zeit vor oder erstatten dir den Betrag zurück.',
+  btn='Réserver et payer', pt='Tu préfères l’app Playtomic ? Réserve là-bas →', privacy='Paiement sécurisé via SumUp. Tes données servent uniquement à cette réservation.'),
+'de': dict(h='Spa-Zeit buchen', lede='Dauer, Tag und Zeit wählen, online bezahlen, fertig. Ohne Konto, ohne App.',
+  name='Dein Name', email='E-Mail', email_hint='(für Buchung und Türcode)', phone='Handy', phone_hint='(freiwillig)',
+  date='Tag', time='Startzeit', dur='Dauer', min='Min.', people='Personen', today='Heute', tomorrow='Morgen',
+  first='Buchbar ab 2 Stunden im Voraus.', nodays='Heute ist keine Zeit mehr frei, wähl einen anderen Tag.',
+  pick='Wähl eine Startzeit', total='Total',
+  next_h='So geht’s nach dem Bezahlen', next=['Sofort: deine Zahlungsquittung von uns per E-Mail.', 'Danach: deine Buchungsbestätigung von Playtomic.', 'Und eine E-Mail von der Rackets Academy mit dem Code für die Tür.'],
   group='Ab 5 Personen für 2 Stunden? Das Privat-Spa (2 Std., bis 8 Personen) kostet 120 CHF für alle zusammen.',
-  btn='Weiter zur Zahlung', pt='Schon auf Playtomic? Dort direkt buchen, sofort bestätigt →', privacy='Sichere Zahlung über SumUp. Deine Angaben brauchen wir nur für diese Buchung.'),
+  btn='Buchen und bezahlen', pt='Lieber mit der Playtomic-App? Dort buchen →', privacy='Sichere Zahlung über SumUp. Deine Angaben brauchen wir nur für diese Buchung.'),
 }
 STYLE = """<style id="spa-form-style">
 .spa-req{background:var(--paper,#f4f8fc)}
 .spa-req .wrap{max-width:640px;text-align:center}
-.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:8px}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;text-align:left;margin-top:8px}
 .cform label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--blue-dark)}
 .cform[hidden]{display:none}
 .cform .full{grid-column:1/-1}
@@ -137,15 +144,35 @@ STYLE = """<style id="spa-form-style">
 .spa-pay .pay-pane{text-align:left;max-width:480px;margin:0 auto}
 .cform button{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
 .cform .hp{position:absolute;left:-5000px}
-.spa-notice{grid-column:1/-1;background:#e8f3ff;border-left:5px solid var(--blue,#0077de);border-radius:14px;padding:14px 16px;font-size:.95rem;color:var(--ink)}
-.spa-notice strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+.sb-step{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.sb-lbl{font-size:.85rem;font-weight:700;color:var(--blue-dark)}
+.sb-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sb-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.sb-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.cform .sb-chip{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#fff;border:2px solid #d6e6f6;border-radius:14px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);line-height:1.2;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.cform .sb-chip small{font-weight:400;font-size:.8rem;color:#5d7084}
+.cform .sb-chip:hover{border-color:var(--blue)}
+.cform .sb-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cform .sb-chip[aria-checked="true"]{background:var(--blue,#0077de);border-color:var(--blue,#0077de);color:#fff}
+.cform .sb-chip[aria-checked="true"] small{color:#e6f1fc}
+.sb-days .sb-chip{flex:0 0 72px;scroll-snap-align:start}
+.sb-days .sb-chip b{font-size:1.3rem}
+.sb-first,.sb-empty{margin:0;font-size:.85rem;color:#5d7084}
+.sb-stepper{display:flex;align-items:center;gap:14px}
+.cform .sb-stepper button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid #d6e6f6;background:#fff;text-align:center;font-size:1.5rem;line-height:44px;color:var(--blue-dark);margin:0}
+.cform .sb-stepper button:disabled{opacity:.35;cursor:default}
+.sb-stepper output{font-size:1.4rem;font-weight:700;min-width:1.5em;text-align:center;color:var(--ink)}
+.sb-next{grid-column:1/-1;background:#fff;border:2px solid #d6e6f6;border-radius:16px;padding:14px 18px;font-size:.95rem;color:var(--ink)}
+.sb-next strong{display:block;color:var(--blue-dark);margin-bottom:6px}
+.sb-next ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.sb-err{grid-column:1/-1;color:#c0392b;font-weight:700;margin:0}
 .spa-group{grid-column:1/-1;font-size:.9rem;font-weight:600;color:var(--blue-dark)}
 .spa-group[hidden]{display:none}
 .spa-group a{text-decoration:underline}
 .cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
 .cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
 .spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-decoration:underline}
-@media(max-width:560px){.cform{grid-template-columns:1fr}}
+@media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 </style>"""
 
 def body(t, pre, f):
@@ -160,8 +187,8 @@ def body(t, pre, f):
     near = ''.join(f'<div class="spa-near-item"><strong>{c}</strong><span>{d}</span></div>' for c, d in t['near'])
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     pwa = WA + urllib.parse.quote(t['private_wa']); mwa = WA + urllib.parse.quote(t['member_wa'])
-    ppl = ''.join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 9))
-    durs = ''.join(f'<option value="{m}"{" selected" if m == 120 else ""}>{m} {f["min"]} · {c} CHF {f["pp"]}</option>' for m, c in DUR)
+    durs = ''.join(f'<button type="button" class="sb-chip" role="radio" aria-checked="{"true" if m == 120 else "false"}" data-v="{m}">{m} {f["min"]}<small>{c} CHF</small></button>' for m, c in DUR)
+    nxt = ''.join(f'<li>{x}</li>' for x in f['next'])
     return f'''
 <section class="spa-hero" style="background-image:url('{img("spa-jacuzzi")}');">
   <div class="spa-hero-shade"></div>
@@ -236,19 +263,20 @@ def body(t, pre, f):
     <h2>{f['h']}</h2>
     <p class="section-lede" style="margin-left:auto; margin-right:auto;">{f['lede']}</p>
     <div class="spa-pay">
-    <form id="buy-modal-form" class="cform" method="POST" action="{SHOP}" target="_blank">
+    <form id="buy-modal-form" class="cform" method="POST" action="{SHOP}" target="_blank" novalidate>
       <input type="hidden" name="formType" value="spa">
+      <input type="hidden" name="duration" value="120"><input type="hidden" name="date"><input type="hidden" name="time"><input type="hidden" name="people" value="2">
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">{f['dur']}</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur">{durs}</div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-day">{f['date']}</span><div class="sb-days" role="radiogroup" aria-labelledby="sb-l-day" data-today="{f['today']}" data-tomorrow="{f['tomorrow']}"></div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">{f['time']}</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>{f['nodays']}</p><p class="sb-first">{f['first']}</p></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-ppl">{f['people']}</span><div class="sb-stepper" aria-labelledby="sb-l-ppl"><button type="button" data-d="-1" aria-label="−1">−</button><output id="spa-people" aria-live="polite">2</output><button type="button" data-d="1" aria-label="+1">+</button></div></div>
       <label class="full">{f['name']}<input name="buyerName" required maxlength="80" autocomplete="name"></label>
       <label>{f['email']} <span class="opt">{f['email_hint']}</span><input name="buyerEmail" type="email" required autocomplete="email"></label>
       <label>{f['phone']} <span class="opt">{f['phone_hint']}</span><input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
-      <label>{f['date']}<input name="date" type="date" required></label>
-      <label>{f['dur']}<select name="duration" required>{durs}</select></label>
-      <label>{f['time']}<select name="time" required><option value="">{f['time_pick']}</option></select></label>
-      <label>{f['people']}<select name="people" required>{ppl}</select></label>
-      <label class="full">{f['loc']}<input value="{f['loc_v']}" readonly tabindex="-1"></label>
       <p class="spa-group" hidden><a href="#private">{f['group']}</a></p>
-      <p class="spa-sum full">{f['total']} <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
-      <div class="spa-notice"><strong>{f['notice_h']}</strong>{f['notice']}</div>
+      <p class="spa-sum full">Spa Salgesch, Littenstrasse 30<br><span id="spa-when">{f['pick']}</span><br>{f['total']} <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
+      <div class="sb-next"><strong>{f['next_h']}</strong><ol>{nxt}</ol></div>
+      <p class="sb-err" hidden data-pick="{f['pick']}"></p>
       <input type="hidden" name="source">
       <button class="btn btn-green" type="submit">{f['btn']}</button>
     </form>
@@ -257,7 +285,7 @@ def body(t, pre, f):
     <p class="cform-note">{f['privacy']}</p>
   </div>
 </section>
-<script src="{pre}spa-form.js?v=2" defer></script>
+<script src="{pre}spa-form.js?v=3" defer></script>
 
 <section class="section-tight">
   <div class="wrap">
