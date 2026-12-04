@@ -69,7 +69,31 @@
 <link rel="alternate" hreflang="fr" href="https://www.racketsacademy.ch/fr/spa-and-sauna.html">
 <link rel="alternate" hreflang="de" href="https://www.racketsacademy.ch/de/spa-and-sauna.html">
 <link rel="alternate" hreflang="x-default" href="https://www.racketsacademy.ch/spa-and-sauna.html">
-<script type="application/ld+json" id="ld-spa">{"@context": "https://schema.org", "@graph": [{"@type": "DaySpa", "name": "Rackets Academy Spa & Sauna", "url": "https://www.racketsacademy.ch/spa-and-sauna.html", "image": "https://www.racketsacademy.ch/images/spa/spa-jacuzzi.jpg", "telephone": "+41772780115", "priceRange": "CHF 25–120", "address": {"@type": "PostalAddress", "streetAddress": "Littenstrasse 30", "postalCode": "3970", "addressLocality": "Salgesch", "addressRegion": "VS", "addressCountry": "CH"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "14:00", "closes": "22:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "22:00"}], "areaServed": ["Salgesch", "Sierre", "Siders", "Sion", "Sitten", "Crans-Montana", "Leuk", "Valais", "Wallis"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Finnish sauna · 80 °C", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bio-sauna · 48 °C, 65 % humidity", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hammam (steam bath)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Two foot baths", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Relaxation room", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hot & cold rain shower", "value": true}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a sauna near Crans-Montana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF."}}, {"@type": "Question", "name": "Where can I go to the sauna near Sierre or Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 14:00–22:00 and weekends 10:00–22:00, book your entry on Playtomic."}}, {"@type": "Question", "name": "Is there a spa in Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa."}}, {"@type": "Question", "name": "Can I book the spa privately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings."}}]}]}</script>
+<style id="spa-form-style">
+.spa-req{background:var(--paper,#f4f8fc)}
+.spa-req .wrap{max-width:640px;text-align:center}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:8px}
+.cform label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--blue-dark)}
+.cform[hidden]{display:none}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select{font:inherit;font-weight:400;font-size:1rem;padding:12px 14px;border:2px solid #d6e6f6;border-radius:14px;background:#fff;color:var(--ink);min-height:50px}
+.cform input:focus,.cform select:focus{outline:none;border-color:var(--blue)}
+.cform input[readonly]{background:#eef4fa;color:#4a5d72}
+.cform .hint{grid-column:1/-1;margin:-4px 0 0;font-size:.8rem;color:#5d7084}
+.cform .hint.err{color:#c0392b;font-weight:700}
+.cform button{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
+.cform .hp{position:absolute;left:-5000px}
+.spa-notice{grid-column:1/-1;background:#e8f3ff;border-left:5px solid var(--blue,#0077de);border-radius:14px;padding:14px 16px;font-size:.95rem;color:var(--ink)}
+.spa-notice strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+.spa-group{grid-column:1/-1;font-size:.9rem;font-weight:600;color:var(--blue-dark)}
+.spa-group[hidden]{display:none}
+.spa-group a{text-decoration:underline}
+.cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
+.cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
+.spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-decoration:underline}
+@media(max-width:560px){.cform{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json" id="ld-spa">{"@context": "https://schema.org", "@graph": [{"@type": "DaySpa", "name": "Rackets Academy Spa & Sauna", "url": "https://www.racketsacademy.ch/spa-and-sauna.html", "image": "https://www.racketsacademy.ch/images/spa/spa-jacuzzi.jpg", "telephone": "+41772780115", "priceRange": "CHF 25–120", "address": {"@type": "PostalAddress", "streetAddress": "Littenstrasse 30", "postalCode": "3970", "addressLocality": "Salgesch", "addressRegion": "VS", "addressCountry": "CH"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "23:00"}], "areaServed": ["Salgesch", "Sierre", "Siders", "Sion", "Sitten", "Crans-Montana", "Leuk", "Valais", "Wallis"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Finnish sauna · 80 °C", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Bio-sauna · 48 °C, 65 % humidity", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hammam (steam bath)", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Two foot baths", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Relaxation room", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Hot & cold rain shower", "value": true}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a sauna near Crans-Montana?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF."}}, {"@type": "Question", "name": "Where can I go to the sauna near Sierre or Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 12:00–23:00 and weekends 9:00–23:00. Request your entry here without an app, or book it on Playtomic."}}, {"@type": "Question", "name": "Is there a spa in Sion?", "acceptedAnswer": {"@type": "Answer", "text": "Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa."}}, {"@type": "Question", "name": "Can I book the spa privately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings."}}]}]}</script>
 </head>
 <body class="v2">
 <div class="site-top">
@@ -114,9 +138,9 @@
     <p class="spa-kicker">Grey outside? Warm inside.</p>
     <h1>Sauna & spa near Sierre and Sion</h1>
     <p class="lede">Finnish sauna, bio-sauna, hammam and jacuzzi right next to our courts — your escape after the slopes, on foggy autumn days or after your match.</p>
-    <div class="spa-chips"><span class="spa-chip">From 25 CHF</span><span class="spa-chip">Mon–Fri 14–22 · Sat–Sun 10–22</span><span class="spa-chip">Book in 1 minute</span></div>
+    <div class="spa-chips"><span class="spa-chip">From 25 CHF</span><span class="spa-chip">Mon–Fri 12–23 · Sat–Sun 9–23</span><span class="spa-chip">Book in 1 minute</span></div>
     <div class="hero-actions">
-      <a class="btn btn-green spa-cta" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Book your spa time</a>
+      <a class="btn btn-green spa-cta" href="#anfrage">Book your spa time</a>
       <a class="btn spa-cta-ghost" href="#private">Private spa for your group</a>
     </div>
   </div>
@@ -167,13 +191,42 @@
       <table class="price-table"><tr><td class="lead">1 entry</td><td>25 CHF</td></tr><tr><td class="lead">Private spa 2h (max 8 people)</td><td>120 CHF</td></tr><tr><td class="lead">10+1 entries</td><td>250 CHF</td></tr><tr><td class="lead">1 month</td><td>150 CHF</td></tr><tr><td class="lead">3 months</td><td>130 CHF / month</td></tr><tr><td class="lead">6 months</td><td>100 CHF / month</td></tr><tr><td class="lead">12 months</td><td>80 CHF / month</td></tr></table>
       </div>
     </div>
-    <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#045bab;">Single entries and 10+1 packs are booked on Playtomic. Monthly, quarterly and yearly memberships are set up at the club — message us on WhatsApp.</p>
+    <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#045bab;">Single entries: request them here without an app, or book directly on Playtomic. 10+1 packs are booked on Playtomic. Monthly, quarterly and yearly memberships are set up at the club — message us on WhatsApp.</p>
     <div class="hero-actions" style="justify-content:center; margin-top:14px;">
-      <a class="btn btn-green" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Book your spa time</a>
+      <a class="btn btn-green" href="#anfrage">Book your spa time</a>
+      <a class="btn" style="background:#fff; color:var(--blue); border:2px solid var(--blue);" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Playtomic</a>
       <a class="btn" style="background:var(--blue); color:#fff;" href="https://wa.me/41772780115?text=Hola%21%20I%20am%20interested%20in%20a%20spa%20membership." target="_blank" rel="noopener">Membership on WhatsApp</a>
     </div>
   </div>
 </section>
+
+<section class="section-tight spa-req" id="anfrage">
+  <div class="wrap">
+    <h2>Request your spa time — no app needed</h2>
+    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Pick a day and time. We enter your booking for you and confirm it personally.</p>
+    <form id="spa-form" class="cform" novalidate>
+      <label class="full">Your name<input name="name" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Mobile<input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
+      <p class="hint" id="spa-contact-hint">E-mail or mobile — one is enough.</p>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Start time<select name="time" required disabled><option value="">Choose a date first</option></select></label>
+      <label>Number of people<select name="people" required><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+      <label>Location<input value="Salgesch · Littenstrasse 30" readonly tabindex="-1"></label>
+      <p class="spa-group" hidden><a href="#private">5 people or more? The private spa (2 h, up to 8 people) costs 120 CHF in total.</a></p>
+      <div class="spa-notice"><strong>This is a request, not yet a booking.</strong>We confirm within 24 hours by e-mail or phone (weekends: next working day). If your time is full, we suggest the next free one. Price: 25 CHF per person.</div>
+      <input type="hidden" name="location" value="Salgesch">
+      <input type="hidden" name="source">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green" type="submit">Send request</button>
+    </form>
+    <p id="spa-form-ok" class="cform-ok" hidden>Thank you! Your request has arrived. It is not confirmed yet — we will get back to you within 24 hours.</p>
+    <p id="spa-form-wa" class="cform-ok" hidden>WhatsApp has opened with your request. Please press send there — only then does it reach us.</p>
+    <a class="spa-pt" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Already on Playtomic? Book directly there, confirmed instantly →</a>
+    <p class="cform-note">We only use your details to handle this request.</p>
+  </div>
+</section>
+<script src="spa-form.js?v=1" defer></script>
 
 <section class="section-tight">
   <div class="wrap">
@@ -186,7 +239,7 @@
 <section class="section-tight">
   <div class="wrap">
     <h2>Good to know</h2>
-    <div class="spa-faq"><details><summary>Is there a sauna near Crans-Montana?</summary><p>Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF.</p></details><details><summary>Where can I go to the sauna near Sierre or Sion?</summary><p>Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 14:00–22:00 and weekends 10:00–22:00, book your entry on Playtomic.</p></details><details><summary>Is there a spa in Sion?</summary><p>Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa.</p></details><details><summary>Can I book the spa privately?</summary><p>Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings.</p></details></div>
+    <div class="spa-faq"><details><summary>Is there a sauna near Crans-Montana?</summary><p>Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF.</p></details><details><summary>Where can I go to the sauna near Sierre or Sion?</summary><p>Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 12:00–23:00 and weekends 9:00–23:00. Request your entry here without an app, or book it on Playtomic.</p></details><details><summary>Is there a spa in Sion?</summary><p>Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa.</p></details><details><summary>Can I book the spa privately?</summary><p>Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings.</p></details></div>
   </div>
 </section>
 
@@ -194,8 +247,8 @@
   <div class="spa-hero-shade"></div>
   <div class="wrap spa-final-inner">
     <h2>Your warm-up is waiting.</h2>
-    <p>Mon–Fri 14:00–22:00 · Sat–Sun 10:00–22:00 · Littenstrasse 30, 3970 Salgesch</p>
-    <a class="btn btn-green spa-cta" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">Book your spa time</a>
+    <p>Mon–Fri 12:00–23:00 · Sat–Sun 9:00–23:00 · Littenstrasse 30, 3970 Salgesch</p>
+    <a class="btn btn-green spa-cta" href="#anfrage">Book your spa time</a>
   </div>
 </section>
 

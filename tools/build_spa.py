@@ -8,7 +8,7 @@ T = {
   desc='Spa between Sierre and Sion: sauna, hammam & jacuzzi in Salgesch – 5 min from Sierre, 18 min from Sion. From 25 CHF, private spa 120 CHF. Open daily.',
   kicker='Grey outside? Warm inside.', h1='Sauna & spa near Sierre and Sion',
   lede='Finnish sauna, bio-sauna, hammam and jacuzzi right next to our courts — your escape after the slopes, on foggy autumn days or after your match.',
-  chips=['From 25 CHF', 'Mon–Fri 14–22 · Sat–Sun 10–22', 'Book in 1 minute'],
+  chips=['From 25 CHF', 'Mon–Fri 12–23 · Sat–Sun 9–23', 'Book in 1 minute'],
   cta='Book your spa time', cta2='Private spa for your group',
   moments_h='Made for days like these',
   moments=[('⛷️','After the slopes','Heavy legs after skiing? 80 °C in the Finnish sauna and the bubbles of the jacuzzi loosen everything up.'),
@@ -23,22 +23,22 @@ T = {
   private_cta='Request private spa', private_wa='Hola! I would like to book the private spa (2h, max 8 people). Date: ',
   prices_h='Prices & memberships', scroll='↔ Scroll to see all prices',
   rows=[('1 entry','25 CHF'),('Private spa 2h (max 8 people)','120 CHF'),('10+1 entries','250 CHF'),('1 month','150 CHF'),('3 months','130 CHF / month'),('6 months','100 CHF / month'),('12 months','80 CHF / month')],
-  prices_note='Single entries and 10+1 packs are booked on Playtomic. Monthly, quarterly and yearly memberships are set up at the club — message us on WhatsApp.',
+  prices_note='Single entries: request them here without an app, or book directly on Playtomic. 10+1 packs are booked on Playtomic. Monthly, quarterly and yearly memberships are set up at the club — message us on WhatsApp.',
   member_cta='Membership on WhatsApp', member_wa='Hola! I am interested in a spa membership.',
   near_h='Just around the corner', near_p='Our spa is in Salgesch, right between Sierre and the Leuk region — quick to reach after a ski day or from anywhere in Central Valais.',
   near=[('Sierre','≈ 5 min'),('Crans-Montana','≈ 20 min'),('Sion','≈ 18 min'),('Leuk','≈ 10 min')],
   faq_h='Good to know',
   faq=[('Is there a sauna near Crans-Montana?','Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF.'),
-       ('Where can I go to the sauna near Sierre or Sion?','Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 14:00–22:00 and weekends 10:00–22:00, book your entry on Playtomic.'),
+       ('Where can I go to the sauna near Sierre or Sion?','Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 12:00–23:00 and weekends 9:00–23:00. Request your entry here without an app, or book it on Playtomic.'),
        ('Is there a spa in Sion?','Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa.'),
        ('Can I book the spa privately?','Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings.')],
-  final_h='Your warm-up is waiting.', final_p='Mon–Fri 14:00–22:00 · Sat–Sun 10:00–22:00 · Littenstrasse 30, 3970 Salgesch'),
+  final_h='Your warm-up is waiting.', final_p='Mon–Fri 12:00–23:00 · Sat–Sun 9:00–23:00 · Littenstrasse 30, 3970 Salgesch'),
 'fr': dict(
   title='Sauna & spa Sierre – près de Sion, Valais · hammam & jacuzzi',
   desc='Spa entre Sierre et Sion : sauna, hammam et jacuzzi à Salgesch – 5 min de Sierre, 18 min de Sion. Dès 25 CHF, spa privé 120 CHF. Ouvert 7j/7.',
   kicker='Gris dehors ? Chaud dedans.', h1='Sauna & spa près de Sierre et Sion',
   lede='Sauna finlandais, bio-sauna, hammam et jacuzzi juste à côté de nos terrains — ton refuge après les pistes, les jours de brouillard ou après ton match.',
-  chips=['Dès 25 CHF', 'Lun–ven 14–22h · sam–dim 10–22h', 'Réservé en 1 minute'],
+  chips=['Dès 25 CHF', 'Lun–ven 12–23h · sam–dim 9–23h', 'Réservé en 1 minute'],
   cta='Réserver mon spa', cta2='Spa privé pour ton groupe',
   moments_h='Fait pour des jours comme ça',
   moments=[('⛷️','Après les pistes','Les jambes lourdes après le ski ? 80 °C au sauna finlandais et les bulles du jacuzzi détendent tout.'),
@@ -53,22 +53,22 @@ T = {
   private_cta='Demander le spa privé', private_wa="Hola ! J'aimerais réserver le spa privé (2h, 8 personnes max). Date : ",
   prices_h='Prix & abonnements', scroll='↔ Faire défiler pour voir tous les prix',
   rows=[('1 entrée','25 CHF'),('Spa privé 2h (8 pers. max)','120 CHF'),('10+1 entrées','250 CHF'),('1 mois','150 CHF'),('3 mois','130 CHF / mois'),('6 mois','100 CHF / mois'),('12 mois','80 CHF / mois')],
-  prices_note="Les entrées simples et les packs 10+1 se réservent sur Playtomic. Les abonnements mensuels, trimestriels et annuels se font au club — écris-nous sur WhatsApp.",
+  prices_note="Entrées simples : demande-les ici sans app, ou réserve directement sur Playtomic. Les packs 10+1 se réservent sur Playtomic. Les abonnements mensuels, trimestriels et annuels se font au club — écris-nous sur WhatsApp.",
   member_cta='Abonnement via WhatsApp', member_wa="Hola ! Je suis intéressé(e) par un abonnement spa.",
   near_h='Tout près de chez toi', near_p="Notre spa se trouve à Salgesch, entre Sierre et la région de Loèche — vite accessible après une journée de ski ou depuis tout le Valais central.",
   near=[('Sierre','≈ 5 min'),('Crans-Montana','≈ 20 min'),('Sion','≈ 18 min'),('Loèche','≈ 10 min')],
   faq_h='Bon à savoir',
   faq=[('Y a-t-il un sauna près de Crans-Montana ?',"Oui — notre spa à Salgesch est à environ 20 minutes en voiture de Crans-Montana. Idéal après les pistes : sauna finlandais, bio-sauna, hammam et jacuzzi dès 25 CHF."),
-       ('Où aller au sauna près de Sierre ou de Sion ?',"Le spa de la Rackets Academy est à Salgesch, à environ 5 minutes de Sierre et 18 minutes de Sion. Ouvert en semaine de 14h à 22h et le week-end de 10h à 22h, réservation sur Playtomic."),
+       ('Où aller au sauna près de Sierre ou de Sion ?',"Le spa de la Rackets Academy est à Salgesch, à environ 5 minutes de Sierre et 18 minutes de Sion. Ouvert en semaine de 12h à 23h et le week-end de 9h à 23h. Demande ton entrée ici sans app, ou réserve sur Playtomic."),
        ('Y a-t-il un spa à Sion ?',"Notre spa se trouve à Salgesch, à environ 18 minutes de Sion en voiture — sauna, bio-sauna, hammam et jacuzzi dès 25 CHF. Notre centre de padel à Sion n’a pas de spa."),
        ('Peut-on privatiser le spa ?',"Oui. Tu peux privatiser tout le spa pendant 2 heures pour 8 personnes max pour 120 CHF — idéal pour un anniversaire ou une soirée d'équipe.")],
-  final_h="Ta pause chaleur t'attend.", final_p='Lun–ven 14h–22h · sam–dim 10h–22h · Littenstrasse 30, 3970 Salgesch'),
+  final_h="Ta pause chaleur t'attend.", final_p='Lun–ven 12h–23h · sam–dim 9h–23h · Littenstrasse 30, 3970 Salgesch'),
 'de': dict(
   title='Sauna & Spa Siders · Wallis – Salgesch, nahe Sitten & Visp',
   desc='Spa im Wallis: Sauna, Hammam & Jacuzzi in Salgesch – 5 Min. von Siders, 20 Min. von Visp und Sitten. Ab 25 CHF, Privat-Spa 120 CHF. Täglich offen.',
   kicker='Grau draussen? Warm drinnen.', h1='Sauna & Spa bei Siders im Wallis',
   lede='Finnische Sauna, Bio-Sauna, Hammam und Jacuzzi direkt neben unseren Plätzen — dein Rückzugsort nach der Piste, an nebligen Herbsttagen oder nach dem Match.',
-  chips=['Ab 25 CHF', 'Mo–Fr 14–22 · Sa–So 10–22 Uhr', 'In 1 Minute gebucht'],
+  chips=['Ab 25 CHF', 'Mo–Fr 12–23 · Sa–So 9–23 Uhr', 'In 1 Minute gebucht'],
   cta='Spa-Zeit buchen', cta2='Privat-Spa für deine Gruppe',
   moments_h='Gemacht für Tage wie diese',
   moments=[('⛷️','Nach der Piste','Schwere Beine vom Skifahren? 80 °C in der finnischen Sauna und die Blubberblasen im Jacuzzi lockern alles.'),
@@ -83,19 +83,74 @@ T = {
   private_cta='Privat-Spa anfragen', private_wa='Hola! Ich möchte das Privat-Spa buchen (2 Std., max. 8 Personen). Datum: ',
   prices_h='Preise & Abos', scroll='↔ Wischen für alle Preise',
   rows=[('1 Eintritt','25 CHF'),('Privat-Spa 2 Std. (max. 8 Pers.)','120 CHF'),('10+1 Eintritte','250 CHF'),('1 Monat','150 CHF'),('3 Monate','130 CHF / Monat'),('6 Monate','100 CHF / Monat'),('12 Monate','80 CHF / Monat')],
-  prices_note='Einzeleintritte und 10+1-Pakete bucht ihr auf Playtomic. Monats-, Quartals- und Jahresabos richten wir im Club ein — schreib uns auf WhatsApp.',
+  prices_note='Einzeleintritte fragst du hier ohne App an oder buchst sie direkt auf Playtomic. 10+1-Pakete bucht ihr auf Playtomic. Monats-, Quartals- und Jahresabos richten wir im Club ein — schreib uns auf WhatsApp.',
   member_cta='Abo per WhatsApp', member_wa='Hola! Ich interessiere mich für ein Spa-Abo.',
   near_h='Gleich um die Ecke', near_p='Unser Spa liegt in Salgesch, zwischen Siders und der Region Leuk — schnell erreichbar nach dem Skitag oder aus dem ganzen Mittelwallis.',
   near=[('Siders (Sierre)','≈ 5 Min.'),('Crans-Montana','≈ 20 Min.'),('Sitten (Sion)','≈ 18 Min.'),('Leuk','≈ 10 Min.')],
   faq_h='Gut zu wissen',
   faq=[('Gibt es eine Sauna in der Nähe von Crans-Montana?','Ja — unser Spa in Salgesch liegt rund 20 Autominuten von Crans-Montana entfernt. Ideal nach dem Skitag: finnische Sauna, Bio-Sauna, Hammam und Jacuzzi ab 25 CHF.'),
-       ('Wo gibt es eine Sauna bei Siders oder Sitten?','Das Spa der Rackets Academy liegt in Salgesch, rund 5 Minuten von Siders und 18 Minuten von Sitten. Mo–Fr 14–22 Uhr und am Wochenende 10–22 Uhr geöffnet, Eintritt auf Playtomic buchen.'),
+       ('Wo gibt es eine Sauna bei Siders oder Sitten?','Das Spa der Rackets Academy liegt in Salgesch, rund 5 Minuten von Siders und 18 Minuten von Sitten. Mo–Fr 12–23 Uhr und am Wochenende 9–23 Uhr geöffnet. Eintritt hier ohne App anfragen oder auf Playtomic buchen.'),
        ('Gibt es ein Spa in Sitten (Sion)?','Unser Spa liegt in Salgesch, rund 18 Autominuten von Sitten — Sauna, Bio-Sauna, Hammam und Jacuzzi ab 25 CHF. Unser Padelcenter in Sitten hat kein Spa.'),
        ('Kann man das Spa privat mieten?','Ja. Du kannst das ganze Spa für 2 Stunden für bis zu 8 Personen für 120 CHF mieten — perfekt für Geburtstage oder Team-Abende.')],
-  final_h='Deine Aufwärmrunde wartet.', final_p='Mo–Fr 14–22 · Sa–So 10–22 Uhr · Littenstrasse 30, 3970 Salgesch'),
+  final_h='Deine Aufwärmrunde wartet.', final_p='Mo–Fr 12–23 · Sa–So 9–23 Uhr · Littenstrasse 30, 3970 Salgesch'),
 }
-def body(t, pre):
-    img = lambda n: pre + 'images/spa/' + n + '.jpg'
+
+# Spa-Anfrage ohne App (Gutis Entscheid 03.12.2026): Formular -> spa-form.js -> Apps Script «Spa-Anfrage»
+# -> Mail an Phil und Mario + Sheet; das Team trägt von Hand in Playtomic ein und bestätigt.
+F = {
+'en': dict(h='Request your spa time — no app needed', lede='Pick a day and time. We enter your booking for you and confirm it personally.',
+  name='Your name', email='E-mail', phone='Mobile', contact_hint='E-mail or mobile — one is enough.',
+  date='Date', time='Start time', time_pick='Choose a date first', people='Number of people', loc='Location', loc_v='Salgesch · Littenstrasse 30',
+  notice_h='This is a request, not yet a booking.', notice='We confirm within 24 hours by e-mail or phone (weekends: next working day). If your time is full, we suggest the next free one. Price: 25 CHF per person.',
+  group='5 people or more? The private spa (2 h, up to 8 people) costs 120 CHF in total.',
+  btn='Send request', ok='Thank you! Your request has arrived. It is not confirmed yet — we will get back to you within 24 hours.',
+  ok_wa='WhatsApp has opened with your request. Please press send there — only then does it reach us.',
+  pt='Already on Playtomic? Book directly there, confirmed instantly →', privacy='We only use your details to handle this request.'),
+'fr': dict(h='Demande ton créneau spa — sans app', lede='Choisis le jour et l’heure. On saisit la réservation pour toi et on te la confirme personnellement.',
+  name='Ton nom', email='E-mail', phone='Mobile', contact_hint='E-mail ou mobile — l’un des deux suffit.',
+  date='Date', time='Heure d’arrivée', time_pick='Choisis d’abord une date', people='Nombre de personnes', loc='Site', loc_v='Salgesch · Littenstrasse 30',
+  notice_h='C’est une demande, pas encore une réservation.', notice='On te confirme sous 24 heures par e-mail ou téléphone (le week-end : le jour ouvrable suivant). Si le créneau est complet, on te propose le prochain libre. Prix : 25 CHF par personne.',
+  group='5 personnes ou plus ? Le spa privé (2 h, jusqu’à 8 personnes) coûte 120 CHF au total.',
+  btn='Envoyer la demande', ok='Merci ! Ta demande est bien arrivée. Elle n’est pas encore confirmée — on te répond sous 24 heures.',
+  ok_wa='WhatsApp s’est ouvert avec ta demande. Appuie sur envoyer — c’est seulement là qu’elle nous parvient.',
+  pt='Déjà sur Playtomic ? Réserve directement, confirmé tout de suite →', privacy='Tes données servent uniquement à traiter cette demande.'),
+'de': dict(h='Spa-Zeit anfragen — ohne App', lede='Wähl Tag und Uhrzeit. Wir tragen die Buchung für dich ein und bestätigen sie dir persönlich.',
+  name='Dein Name', email='E-Mail', phone='Handy', contact_hint='E-Mail oder Handy — eins von beiden reicht.',
+  date='Datum', time='Startzeit', time_pick='Zuerst Datum wählen', people='Anzahl Personen', loc='Standort', loc_v='Salgesch · Littenstrasse 30',
+  notice_h='Das ist eine Anfrage, noch keine Buchung.', notice='Wir bestätigen dir innert 24 Stunden per E-Mail oder Telefon (am Wochenende: am nächsten Werktag). Ist die Zeit voll, schlagen wir dir die nächste freie vor. Preis: 25 CHF pro Person.',
+  group='Ab 5 Personen? Das Privat-Spa (2 Std., bis 8 Personen) kostet 120 CHF für alle zusammen.',
+  btn='Anfrage senden', ok='Danke! Deine Anfrage ist angekommen. Sie ist noch nicht bestätigt — wir melden uns innert 24 Stunden.',
+  ok_wa='WhatsApp hat sich mit deiner Anfrage geöffnet. Bitte dort auf Senden drücken — erst dann kommt sie bei uns an.',
+  pt='Schon auf Playtomic? Dort direkt buchen, sofort bestätigt →', privacy='Deine Angaben brauchen wir nur für diese Anfrage.'),
+}
+STYLE = """<style id="spa-form-style">
+.spa-req{background:var(--paper,#f4f8fc)}
+.spa-req .wrap{max-width:640px;text-align:center}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-top:8px}
+.cform label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:700;color:var(--blue-dark)}
+.cform[hidden]{display:none}
+.cform .full{grid-column:1/-1}
+.cform input,.cform select{font:inherit;font-weight:400;font-size:1rem;padding:12px 14px;border:2px solid #d6e6f6;border-radius:14px;background:#fff;color:var(--ink);min-height:50px}
+.cform input:focus,.cform select:focus{outline:none;border-color:var(--blue)}
+.cform input[readonly]{background:#eef4fa;color:#4a5d72}
+.cform .hint{grid-column:1/-1;margin:-4px 0 0;font-size:.8rem;color:#5d7084}
+.cform .hint.err{color:#c0392b;font-weight:700}
+.cform button{grid-column:1/-1;justify-self:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
+.cform .hp{position:absolute;left:-5000px}
+.spa-notice{grid-column:1/-1;background:#e8f3ff;border-left:5px solid var(--blue,#0077de);border-radius:14px;padding:14px 16px;font-size:.95rem;color:var(--ink)}
+.spa-notice strong{display:block;color:var(--blue-dark);margin-bottom:4px}
+.spa-group{grid-column:1/-1;font-size:.9rem;font-weight:600;color:var(--blue-dark)}
+.spa-group[hidden]{display:none}
+.spa-group a{text-decoration:underline}
+.cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
+.cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
+.spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-decoration:underline}
+@media(max-width:560px){.cform{grid-template-columns:1fr}}
+</style>"""
+
+def body(t, pre, f):
+    import os
+    img = lambda n: pre + 'images/spa/' + n + ('.webp' if os.path.exists('images/spa/' + n + '.webp') else '.jpg')
     chips = ''.join(f'<span class="spa-chip">{c}</span>' for c in t['chips'])
     moments = ''.join(f'<div class="spa-moment"><span class="spa-emoji">{e}</span><h3>{h}</h3><p>{p}</p></div>' for e, h, p in t['moments'])
     gal = ''.join(f'<figure class="spa-shot"><img src="{img(n + "-sm")}" srcset="{img(n + "-sm")} 700w, {img(n)} 1400w" sizes="(max-width:760px) 100vw, 50vw" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for n, c in t['gallery'])
@@ -105,6 +160,7 @@ def body(t, pre):
     near = ''.join(f'<div class="spa-near-item"><strong>{c}</strong><span>{d}</span></div>' for c, d in t['near'])
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     pwa = WA + urllib.parse.quote(t['private_wa']); mwa = WA + urllib.parse.quote(t['member_wa'])
+    ppl = ''.join(f'<option value="{i}"{" selected" if i == 2 else ""}>{i}</option>' for i in range(1, 9))
     return f'''
 <section class="spa-hero" style="background-image:url('{img("spa-jacuzzi")}');">
   <div class="spa-hero-shade"></div>
@@ -114,7 +170,7 @@ def body(t, pre):
     <p class="lede">{t['lede']}</p>
     <div class="spa-chips">{chips}</div>
     <div class="hero-actions">
-      <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">{t['cta']}</a>
+      <a class="btn btn-green spa-cta" href="#anfrage">{t['cta']}</a>
       <a class="btn spa-cta-ghost" href="#private">{t['cta2']}</a>
     </div>
   </div>
@@ -167,11 +223,40 @@ def body(t, pre):
     </div>
     <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#045bab;">{t['prices_note']}</p>
     <div class="hero-actions" style="justify-content:center; margin-top:14px;">
-      <a class="btn btn-green" href="{PT}" target="_blank" rel="noopener">{t['cta']}</a>
+      <a class="btn btn-green" href="#anfrage">{t['cta']}</a>
+      <a class="btn" style="background:#fff; color:var(--blue); border:2px solid var(--blue);" href="{PT}" target="_blank" rel="noopener">Playtomic</a>
       <a class="btn" style="background:var(--blue); color:#fff;" href="{mwa}" target="_blank" rel="noopener">{t['member_cta']}</a>
     </div>
   </div>
 </section>
+
+<section class="section-tight spa-req" id="anfrage">
+  <div class="wrap">
+    <h2>{f['h']}</h2>
+    <p class="section-lede" style="margin-left:auto; margin-right:auto;">{f['lede']}</p>
+    <form id="spa-form" class="cform" novalidate>
+      <label class="full">{f['name']}<input name="name" required autocomplete="name"></label>
+      <label>{f['email']}<input name="email" type="email" autocomplete="email"></label>
+      <label>{f['phone']}<input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
+      <p class="hint" id="spa-contact-hint">{f['contact_hint']}</p>
+      <label>{f['date']}<input name="date" type="date" required></label>
+      <label>{f['time']}<select name="time" required disabled><option value="">{f['time_pick']}</option></select></label>
+      <label>{f['people']}<select name="people" required>{ppl}</select></label>
+      <label>{f['loc']}<input value="{f['loc_v']}" readonly tabindex="-1"></label>
+      <p class="spa-group" hidden><a href="#private">{f['group']}</a></p>
+      <div class="spa-notice"><strong>{f['notice_h']}</strong>{f['notice']}</div>
+      <input type="hidden" name="location" value="Salgesch">
+      <input type="hidden" name="source">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-green" type="submit">{f['btn']}</button>
+    </form>
+    <p id="spa-form-ok" class="cform-ok" hidden>{f['ok']}</p>
+    <p id="spa-form-wa" class="cform-ok" hidden>{f['ok_wa']}</p>
+    <a class="spa-pt" href="{PT}" target="_blank" rel="noopener">{f['pt']}</a>
+    <p class="cform-note">{f['privacy']}</p>
+  </div>
+</section>
+<script src="{pre}spa-form.js?v=1" defer></script>
 
 <section class="section-tight">
   <div class="wrap">
@@ -193,7 +278,7 @@ def body(t, pre):
   <div class="wrap spa-final-inner">
     <h2>{t['final_h']}</h2>
     <p>{t['final_p']}</p>
-    <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">{t['cta']}</a>
+    <a class="btn btn-green spa-cta" href="#anfrage">{t['cta']}</a>
   </div>
 </section>
 
@@ -204,7 +289,7 @@ for lang, t in T.items():
     s = open(f).read()
     a = s.index('</header>'); a = s.index('\n', s.index('</div>', a)) + 1
     b = s.index('<footer')
-    s = s[:a] + body(t, pre) + s[b:]
+    s = s[:a] + body(t, pre, F[lang]) + s[b:]
     s = re.sub(r'<title>.*?</title>', '<title>' + html.escape(t['title'], quote=False) + '</title>', s, count=1, flags=re.S)
     for k in ['name="description"', 'property="og:description"']:
         s = re.sub(r'<meta ' + k + ' content="[^"]*"', '<meta ' + k + ' content="' + html.escape(t['desc']) + '"', s)
@@ -215,10 +300,12 @@ for lang, t in T.items():
       {'@type': 'DaySpa', 'name': 'Rackets Academy Spa & Sauna', 'url': 'https://www.racketsacademy.ch/' + ('' if lang == 'en' else lang + '/') + 'spa-and-sauna.html',
        'image': 'https://www.racketsacademy.ch/images/spa/spa-jacuzzi.webp', 'telephone': '+41772780115', 'priceRange': 'CHF 25–120',
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
-       'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday'], 'opens': '14:00', 'closes': '22:00'}, {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Saturday','Sunday'], 'opens': '10:00', 'closes': '22:00'}],
+       'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday'], 'opens': '12:00', 'closes': '23:00'}, {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Saturday','Sunday'], 'opens': '09:00', 'closes': '23:00'}],
        'areaServed': ['Salgesch', 'Sierre', 'Siders', 'Sion', 'Sitten', 'Crans-Montana', 'Leuk', 'Valais', 'Wallis'],
        'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': x, 'value': True} for x in t['facilities']]},
       {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]}]}
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)
+    s = s.replace('</head>', STYLE + '\n</head>', 1)
     s = s.replace('</head>', '<script type="application/ld+json" id="ld-spa">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
     open(f, 'w').write(s); print(f, len(t['title']), len(t['desc']))
