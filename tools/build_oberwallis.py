@@ -108,7 +108,7 @@ for k in ['name="description"', 'property="og:description"']:
 s = re.sub(r'<meta property="og:title" content="[^"]*"', '<meta property="og:title" content="' + TITLE + '"', s)
 s = re.sub(r'<meta property="og:image" content="[^"]*"', '<meta property="og:image" content="https://www.racketsacademy.ch/images/photos/outdoor-salgesch.jpg"', s)
 ld = {'@context': 'https://schema.org', '@graph': [
-  {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch', 'url': URL, 'telephone': '+41762914369',
+  {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch', 'url': URL, 'telephone': '+41772780115',
    'image': 'https://www.racketsacademy.ch/images/photos/outdoor-salgesch.webp',
    'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
    'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], 'opens': '07:00', 'closes': '23:30'}],
