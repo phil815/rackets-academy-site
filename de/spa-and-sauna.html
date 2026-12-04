@@ -222,18 +222,17 @@
 <section class="section-tight spa-req" id="anfrage">
   <div class="wrap">
     <h2>Spa-Zeit buchen</h2>
-    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Dauer, Tag und Zeit wählen, online bezahlen, fertig. Ohne Konto, ohne App.</p>
     <div class="spa-pay">
     <form id="buy-modal-form" class="cform" method="POST" action="https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec" target="_blank" novalidate>
       <input type="hidden" name="formType" value="spa">
       <input type="hidden" name="duration" value="120"><input type="hidden" name="date"><input type="hidden" name="time"><input type="hidden" name="people" value="2">
-      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">Dauer</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur"><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="60">60 Min.<small>15 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="true" data-v="120">120 Min.<small>25 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="180">180 Min.<small>35 CHF</small></button></div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">Dauer</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur"><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="60">1 Std.<small>15 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="true" data-v="120">2 Std.<small>25 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="180">3 Std.<small>35 CHF</small></button></div></div>
       <div class="sb-step"><span class="sb-lbl" id="sb-l-day">Tag</span><div class="sb-days" role="radiogroup" aria-labelledby="sb-l-day" data-today="Heute" data-tomorrow="Morgen"></div></div>
-      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">Startzeit</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>Heute ist keine Zeit mehr frei, wähl einen anderen Tag.</p><p class="sb-first">Buchbar ab 2 Stunden im Voraus.</p></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">Startzeit</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>Heute ist keine Zeit mehr frei, wähl einen anderen Tag.</p></div>
       <div class="sb-step"><span class="sb-lbl" id="sb-l-ppl">Personen</span><div class="sb-stepper" aria-labelledby="sb-l-ppl"><button type="button" data-d="-1" aria-label="−1">−</button><output id="spa-people" aria-live="polite">2</output><button type="button" data-d="1" aria-label="+1">+</button></div></div>
       <label class="full">Dein Name<input name="buyerName" required maxlength="80" autocomplete="name"></label>
       <label>E-Mail <span class="opt">(für Buchung und Türcode)</span><input name="buyerEmail" type="email" required autocomplete="email"></label>
-      <label>Handy <span class="opt">(freiwillig)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
+      <label>Handy <span class="opt">(falls wir dich erreichen müssen)</span><input name="phone" type="tel" required minlength="9" autocomplete="tel" placeholder="+41 79 …"></label>
       <p class="spa-group" hidden><a href="#private">Ab 5 Personen für 2 Stunden? Das Privat-Spa (2 Std., bis 8 Personen) kostet 120 CHF für alle zusammen.</a></p>
       <p class="spa-sum full">Spa Salgesch, Littenstrasse 30<br><span id="spa-when">Wähl eine Startzeit</span><br>Total <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
       <div class="sb-next"><strong>So geht’s nach dem Bezahlen</strong><ol><li>Sofort: deine Zahlungsquittung von uns per E-Mail.</li><li>Danach: deine Buchungsbestätigung von Playtomic.</li><li>Und eine E-Mail von der Rackets Academy mit dem Code für die Tür.</li></ol></div>

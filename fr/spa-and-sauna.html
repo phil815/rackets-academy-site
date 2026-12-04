@@ -222,18 +222,17 @@
 <section class="section-tight spa-req" id="anfrage">
   <div class="wrap">
     <h2>Réserve ton créneau spa</h2>
-    <p class="section-lede" style="margin-left:auto; margin-right:auto;">Choisis la durée, le jour et l’heure, paie en ligne, c’est fait. Sans compte, sans app.</p>
     <div class="spa-pay">
     <form id="buy-modal-form" class="cform" method="POST" action="https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec" target="_blank" novalidate>
       <input type="hidden" name="formType" value="spa">
       <input type="hidden" name="duration" value="120"><input type="hidden" name="date"><input type="hidden" name="time"><input type="hidden" name="people" value="2">
-      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">Durée</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur"><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="60">60 min<small>15 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="true" data-v="120">120 min<small>25 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="180">180 min<small>35 CHF</small></button></div></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">Durée</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur"><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="60">1 h<small>15 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="true" data-v="120">2 h<small>25 CHF</small></button><button type="button" class="sb-chip" role="radio" aria-checked="false" data-v="180">3 h<small>35 CHF</small></button></div></div>
       <div class="sb-step"><span class="sb-lbl" id="sb-l-day">Jour</span><div class="sb-days" role="radiogroup" aria-labelledby="sb-l-day" data-today="Aujourd’hui" data-tomorrow="Demain"></div></div>
-      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">Heure d’arrivée</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>Plus d’horaire libre aujourd’hui, choisis un autre jour.</p><p class="sb-first">Réservable à partir de 2 heures à l’avance.</p></div>
+      <div class="sb-step"><span class="sb-lbl" id="sb-l-time">Heure d’arrivée</span><div class="sb-times" role="radiogroup" aria-labelledby="sb-l-time"></div><p class="sb-empty" hidden>Plus d’horaire libre aujourd’hui, choisis un autre jour.</p></div>
       <div class="sb-step"><span class="sb-lbl" id="sb-l-ppl">Personnes</span><div class="sb-stepper" aria-labelledby="sb-l-ppl"><button type="button" data-d="-1" aria-label="−1">−</button><output id="spa-people" aria-live="polite">2</output><button type="button" data-d="1" aria-label="+1">+</button></div></div>
       <label class="full">Ton nom<input name="buyerName" required maxlength="80" autocomplete="name"></label>
       <label>E-mail <span class="opt">(pour ta réservation et le code de la porte)</span><input name="buyerEmail" type="email" required autocomplete="email"></label>
-      <label>Mobile <span class="opt">(facultatif)</span><input name="phone" type="tel" autocomplete="tel" placeholder="+41 79 …"></label>
+      <label>Mobile <span class="opt">(si on doit te joindre)</span><input name="phone" type="tel" required minlength="9" autocomplete="tel" placeholder="+41 79 …"></label>
       <p class="spa-group" hidden><a href="#private">5 personnes ou plus pour 2 heures ? Le spa privé (2 h, jusqu’à 8 personnes) coûte 120 CHF au total.</a></p>
       <p class="spa-sum full">Spa Salgesch, Littenstrasse 30<br><span id="spa-when">Choisis une heure</span><br>Total <b id="spa-total">50 CHF</b> <span id="spa-calc">(2 × 25 CHF)</span></p>
       <div class="sb-next"><strong>Ce qui se passe après le paiement</strong><ol><li>Tout de suite : ta quittance de paiement par e-mail.</li><li>Ensuite : ta confirmation de réservation de Playtomic.</li><li>Et un e-mail de la Rackets Academy avec le code de la porte.</li></ol></div>
