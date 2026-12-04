@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll) liefert Ordner mit Punkt sonst nicht aus.
+# .well-known: Apple-Pay-Domainprüfung für SumUp (04.12.2026).
+include: [".well-known"]
