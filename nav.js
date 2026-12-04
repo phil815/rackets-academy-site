@@ -769,19 +769,72 @@ function raCheckoutParams(f) {
   if (pkg && pkg.value) p.content_category = pkg.value;
   return p;
 }
-// Back from the SumUp hosted payment page: ...?paid=<ref>&amount=<CHF> -> Purchase (once per ref).
+// Texte nach erfolgreicher Zahlung (Widget im Formular und Rückkehr von der SumUp-/Bankseite).
+// Spa: eigener Text mit Playtomic-Bestätigung und Türcode (Gutis Entscheid 04.12.2026).
+var RA_PAID_TXT = {
+  en: { checking: 'Checking your payment…', failOk: 'The payment did not go through', failText: 'Your bank or SumUp declined the payment, so nothing was booked. Please try again or use another card.', waitOk: 'We are still checking your payment', waitText: 'As soon as it is confirmed, you will get an email from us.', ok: 'Payment successful! 🎾', text: 'Thank you! You will receive a confirmation by email within a few minutes.',
+        spaOk: 'Your spa time is booked ✓', spaText: 'Thank you! You will get your payment receipt by email right away, then your booking confirmation from Playtomic and an email from us with the door code.',
+        hint: 'No email? Please check your spam folder or message us on WhatsApp.', close: 'OK' },
+  fr: { checking: 'Vérification du paiement…', failOk: 'Le paiement n’a pas abouti', failText: 'Ta banque ou SumUp a refusé le paiement, rien n’a donc été réservé. Réessaie ou utilise une autre carte.', waitOk: 'Nous vérifions encore ton paiement', waitText: 'Dès qu’il est confirmé, tu reçois un e-mail de notre part.', ok: 'Paiement réussi ! 🎾', text: 'Merci ! Tu recevras une confirmation par e-mail dans quelques minutes.',
+        spaOk: 'Ton moment spa est réservé ✓', spaText: 'Merci ! Tu reçois tout de suite ta quittance par e-mail, puis ta confirmation de réservation Playtomic et un e-mail de notre part avec le code de la porte.',
+        hint: 'Pas d’e-mail ? Regarde dans tes spams ou écris-nous sur WhatsApp.', close: 'OK' },
+  de: { checking: 'Zahlung wird geprüft…', failOk: 'Die Zahlung hat nicht geklappt', failText: 'Deine Bank oder SumUp hat die Zahlung abgelehnt, darum ist nichts gebucht. Bitte versuch es nochmal oder nimm eine andere Karte.', waitOk: 'Wir prüfen deine Zahlung noch', waitText: 'Sobald sie bestätigt ist, bekommst du eine E-Mail von uns.', ok: 'Zahlung erfolgreich! 🎾', text: 'Danke! Du bekommst in wenigen Minuten eine Bestätigung per E-Mail.',
+        spaOk: 'Deine Spa-Zeit ist gebucht ✓', spaText: 'Danke! Du bekommst gleich deine Zahlungsquittung per E-Mail, danach die Buchungsbestätigung von Playtomic und eine E-Mail von uns mit dem Code für die Tür.',
+        hint: 'Keine E-Mail? Schau bitte im Spam-Ordner nach oder schreib uns auf WhatsApp.', close: 'OK' }
+};
+function raPaidHtml(spa) {
+  var T = RA_PAID_TXT[(document.documentElement.lang || 'en').slice(0, 2)] || RA_PAID_TXT.en;
+  return '<div class="pay-done"><h3>' + (spa ? T.spaOk : T.ok) + '</h3><p>' + (spa ? T.spaText : T.text) +
+    '</p><p class="pay-hint">' + T.hint + '</p></div>';
+}
+// Back from the SumUp payment page / bank check (3-D Secure): ...?paid=<ref>&amount=<CHF>.
+// SumUp kommt auch nach ABGELEHNTER Zahlung hierher zurück (Testkauf Spa 04.12.2026). Darum erst beim Shop
+// nachfragen (Return.gs, ?action=status) und nur bei PAID «erfolgreich» zeigen und den Kauf zählen.
+var RA_SHOP_URL = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec';
 (function () {
   try {
-    var q = new URLSearchParams(location.search), ref = q.get('paid');
+    var q = new URLSearchParams(location.search), ref = q.get('paid'), amount = parseFloat(q.get('amount')) || 0;
     if (!ref) return;
-    var key = 'ra_paid_' + ref;
-    if (!localStorage.getItem(key)) {
-      raPixel('Purchase', { value: parseFloat(q.get('amount')) || 0, currency: 'CHF' }, false, ref);
-      if (typeof gtag === 'function') gtag('event', 'purchase', { value: parseFloat(q.get('amount')) || 0, currency: 'CHF', transaction_id: ref });
-      localStorage.setItem(key, '1');
-    }
-    q.delete('paid'); q.delete('amount');
+    q.delete('paid'); q.delete('amount'); q.delete('checkout_id');
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    var key = 'ra_paid_' + ref;
+    if (localStorage.getItem(key)) return;   // schon gezeigt und gezählt
+    var T = RA_PAID_TXT[(document.documentElement.lang || 'en').slice(0, 2)] || RA_PAID_TXT.en;
+    var spa = /spa-and-sauna/.test(location.pathname), box, tries = 0;
+    function card(html) {
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'paid-overlay'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+        box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'paid-close') box.remove(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box) box.remove(); });
+        document.body.appendChild(box);
+      }
+      box.innerHTML = '<div class="paid-card">' + html + '<button type="button" class="paid-close">' + T.close + '</button></div>';
+      box.querySelector('.paid-close').focus();
+    }
+    function done(status) {
+      if (status === 'PAID') {
+        card(raPaidHtml(spa));
+        raPixel('Purchase', { value: amount, currency: 'CHF' }, false, ref);
+        if (typeof gtag === 'function') gtag('event', 'purchase', { value: amount, currency: 'CHF', transaction_id: ref });
+        localStorage.setItem(key, '1');
+      } else if (status === 'FAILED') {
+        card('<div class="pay-done"><h3>' + T.failOk + '</h3><p>' + T.failText + '</p></div>');
+        localStorage.setItem(key, '1');
+      } else card('<div class="pay-done"><h3>' + T.waitOk + '</h3><p>' + T.waitText + '</p><p class="pay-hint">' + T.hint + '</p></div>');
+    }
+    function check() {
+      fetch(RA_SHOP_URL + '?action=status&ref=' + encodeURIComponent(ref))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var s = j && j.ok ? j.status : 'UNKNOWN';
+          if (s === 'PENDING' && ++tries < 5) return setTimeout(check, 3000);   // SumUp noch nicht fertig
+          done(s);
+        })
+        .catch(function () { if (++tries < 5) setTimeout(check, 3000); else done('UNKNOWN'); });
+    }
+    var start = function () { card('<div class="pay-done"><h3>' + T.checking + '</h3></div>'); check(); };
+    if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
   } catch (e) {}
 })();
 document.addEventListener('click', function (e) {
@@ -899,7 +952,7 @@ document.addEventListener('submit', function (e) {
           amount: j.amount ? String(j.amount) : undefined,
           onResponse: function (type, body) {
             if (type === 'success') {
-              pane.innerHTML = '<div class="pay-done"><h3>' + M.ok + '</h3><p>' + M.okText + '</p></div>';
+              pane.innerHTML = raPaidHtml(!!form.querySelector('input[name="formType"][value="spa"]'));
               var pref = j.ref || j.id; // same id as the ?paid=<ref> return from the SumUp page -> no double count
               if (typeof gtag === 'function') gtag('event', 'purchase', { value: Number(j.amount) || 0, currency: 'CHF', transaction_id: pref });
               raPixel('Purchase', { value: Number(j.amount) || 0, currency: 'CHF' }, false, pref);

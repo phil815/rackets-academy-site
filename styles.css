@@ -639,6 +639,10 @@ a.card-link.offer::after{
 .pay-note, .checkout-error{color:#c0392b; font-size:.9rem; margin:10px 0 0;}
 .pay-done{text-align:center; padding:18px 6px;}
 .pay-done h3{color:var(--blue-dark); margin:0 0 8px;}
+.pay-hint{font-size:.85rem; opacity:.75; margin:10px 0 0;}
+.paid-overlay{position:fixed; inset:0; z-index:9999; background:rgba(11,26,43,.55); display:flex; align-items:center; justify-content:center; padding:16px;}
+.paid-card{background:#fff; border-radius:16px; max-width:420px; width:100%; padding:10px 18px 20px; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.25);}
+.paid-close{background:var(--blue); color:#fff; border:0; border-radius:999px; padding:12px 32px; font:inherit; font-weight:800; cursor:pointer; min-width:140px;}
 .buy-modal{max-height:92vh; overflow-y:auto;}
 .racket-card.sold-out .racket-photo{opacity:.45; filter:grayscale(.6);}
 .racket-card.sold-out .buy-btn{background:#d7e0ea; color:#667; cursor:not-allowed;}
