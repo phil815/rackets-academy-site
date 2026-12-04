@@ -773,14 +773,14 @@ function raCheckoutParams(f) {
 // Spa: eigener Text mit Playtomic-Bestätigung und Türcode (Gutis Entscheid 04.12.2026).
 var RA_PAID_TXT = {
   en: { checking: 'Checking your payment…', failOk: 'The payment did not go through', failText: 'Your bank or SumUp declined the payment, so nothing was booked. Please try again or use another card.', waitOk: 'We are still checking your payment', waitText: 'As soon as it is confirmed, you will get an email from us.', ok: 'Payment successful! 🎾', text: 'Thank you! You will receive a confirmation by email within a few minutes.',
-        spaOk: 'Your spa time is booked ✓', spaText: 'Thank you! You will get your payment receipt by email right away, then your booking confirmation from Playtomic and an email from us with the door code.',
-        hint: 'No email? Please check your spam folder or message us on WhatsApp.', close: 'OK' },
+        spaOk: 'Your spa time is booked ✓', spaText: 'Thank you! You will get an email from us with your booking within a few minutes, then your booking confirmation from Playtomic and an email from us with the door code.',
+        hint: 'No email? Please check your spam folder or message us on <a href="https://wa.me/41772780115" target="_blank" rel="noopener">WhatsApp</a>.', close: 'OK' },
   fr: { checking: 'Vérification du paiement…', failOk: 'Le paiement n’a pas abouti', failText: 'Ta banque ou SumUp a refusé le paiement, rien n’a donc été réservé. Réessaie ou utilise une autre carte.', waitOk: 'Nous vérifions encore ton paiement', waitText: 'Dès qu’il est confirmé, tu reçois un e-mail de notre part.', ok: 'Paiement réussi ! 🎾', text: 'Merci ! Tu recevras une confirmation par e-mail dans quelques minutes.',
-        spaOk: 'Ton moment spa est réservé ✓', spaText: 'Merci ! Tu reçois tout de suite ta quittance par e-mail, puis ta confirmation de réservation Playtomic et un e-mail de notre part avec le code de la porte.',
-        hint: 'Pas d’e-mail ? Regarde dans tes spams ou écris-nous sur WhatsApp.', close: 'OK' },
+        spaOk: 'Ton moment spa est réservé ✓', spaText: 'Merci ! Tu reçois dans les minutes qui suivent un e-mail de notre part avec ta réservation, puis ta confirmation de réservation Playtomic et un e-mail de notre part avec le code de la porte.',
+        hint: 'Pas d’e-mail ? Regarde dans tes spams ou écris-nous sur <a href="https://wa.me/41772780115" target="_blank" rel="noopener">WhatsApp</a>.', close: 'OK' },
   de: { checking: 'Zahlung wird geprüft…', failOk: 'Die Zahlung hat nicht geklappt', failText: 'Deine Bank oder SumUp hat die Zahlung abgelehnt, darum ist nichts gebucht. Bitte versuch es nochmal oder nimm eine andere Karte.', waitOk: 'Wir prüfen deine Zahlung noch', waitText: 'Sobald sie bestätigt ist, bekommst du eine E-Mail von uns.', ok: 'Zahlung erfolgreich! 🎾', text: 'Danke! Du bekommst in wenigen Minuten eine Bestätigung per E-Mail.',
-        spaOk: 'Deine Spa-Zeit ist gebucht ✓', spaText: 'Danke! Du bekommst gleich deine Zahlungsquittung per E-Mail, danach die Buchungsbestätigung von Playtomic und eine E-Mail von uns mit dem Code für die Tür.',
-        hint: 'Keine E-Mail? Schau bitte im Spam-Ordner nach oder schreib uns auf WhatsApp.', close: 'OK' }
+        spaOk: 'Deine Spa-Zeit ist gebucht ✓', spaText: 'Danke! Du bekommst in den nächsten Minuten eine E-Mail von uns mit deiner Buchung, danach die Buchungsbestätigung von Playtomic und eine E-Mail von uns mit dem Code für die Tür.',
+        hint: 'Keine E-Mail? Schau bitte im Spam-Ordner nach oder schreib uns auf <a href="https://wa.me/41772780115" target="_blank" rel="noopener">WhatsApp</a>.', close: 'OK' }
 };
 function raPaidHtml(spa) {
   var T = RA_PAID_TXT[(document.documentElement.lang || 'en').slice(0, 2)] || RA_PAID_TXT.en;
@@ -802,7 +802,7 @@ var RA_SHOP_URL = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKji
     var T = RA_PAID_TXT[(document.documentElement.lang || 'en').slice(0, 2)] || RA_PAID_TXT.en;
     var spa = /spa-and-sauna/.test(location.pathname), box, tries = 0;
     function card(html) {
-      if (!box) {
+      if (!box || !box.isConnected) {   // auch nach «OK» während der Prüfung das Ergebnis wieder zeigen (Gegenleser G2)
         box = document.createElement('div');
         box.className = 'paid-overlay'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
         box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'paid-close') box.remove(); });

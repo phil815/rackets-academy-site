@@ -22,7 +22,7 @@ T = {
   private_h='Private spa for your group', private_p='Book the whole spa for 2 hours for up to 8 people — 120 CHF, that is from 15 CHF per person. Perfect for birthdays, team evenings or a girls’ night after skiing.',
   private_cta='Request private spa', private_wa='Hola! I would like to book the private spa (2h, max 8 people). Date: ',
   prices_h='Prices & memberships', scroll='↔ Scroll to see all prices',
-  rows=[('1 hour','15 CHF'),('2 hours','25 CHF'),('3 hours','35 CHF'),('Private spa 2h (max 8 people)','120 CHF'),('10+1 entries','250 CHF'),('1 month','150 CHF'),('3 months','130 CHF / month'),('6 months','100 CHF / month'),('12 months','80 CHF / month')],
+  rows=[('1 hour per person','15 CHF'),('2 hours per person','25 CHF'),('3 hours per person','35 CHF'),('Private spa 2h (max 8 people)','120 CHF'),('10+1 entries','250 CHF'),('1 month','150 CHF'),('3 months','130 CHF / month'),('6 months','100 CHF / month'),('12 months','80 CHF / month')],
   prices_note='Single entries: book them here without an app, or on Playtomic. 10+1 packs are booked on Playtomic. Monthly, quarterly and yearly memberships are set up at the club — message us on WhatsApp.',
   member_cta='Membership on WhatsApp', member_wa='Hola! I am interested in a spa membership.',
   near_h='Just around the corner', near_p='Our spa is in Salgesch, right between Sierre and the Leuk region — quick to reach after a ski day or from anywhere in Central Valais.',
@@ -56,7 +56,7 @@ T = {
   private_h='Spa privé pour ton groupe', private_p="Réserve tout le spa pendant 2 heures pour 8 personnes max — 120 CHF, soit dès 15 CHF par personne. Idéal pour un anniversaire, une soirée d'équipe ou entre amies après le ski.",
   private_cta='Demander le spa privé', private_wa="Hola ! J'aimerais réserver le spa privé (2h, 8 personnes max). Date : ",
   prices_h='Prix & abonnements', scroll='↔ Faire défiler pour voir tous les prix',
-  rows=[('1 heure','15 CHF'),('2 heures','25 CHF'),('3 heures','35 CHF'),('Spa privé 2h (8 pers. max)','120 CHF'),('10+1 entrées','250 CHF'),('1 mois','150 CHF'),('3 mois','130 CHF / mois'),('6 mois','100 CHF / mois'),('12 mois','80 CHF / mois')],
+  rows=[('1 heure par personne','15 CHF'),('2 heures par personne','25 CHF'),('3 heures par personne','35 CHF'),('Spa privé 2h (8 pers. max)','120 CHF'),('10+1 entrées','250 CHF'),('1 mois','150 CHF'),('3 mois','130 CHF / mois'),('6 mois','100 CHF / mois'),('12 mois','80 CHF / mois')],
   prices_note="Entrées simples : réserve-les ici sans app, ou sur Playtomic. Les packs 10+1 se réservent sur Playtomic. Les abonnements mensuels, trimestriels et annuels se font au club — écris-nous sur WhatsApp.",
   member_cta='Abonnement via WhatsApp', member_wa="Hola ! Je suis intéressé(e) par un abonnement spa.",
   near_h='Tout près de chez toi', near_p="Notre spa se trouve à Salgesch, entre Sierre et la région de Loèche — vite accessible après une journée de ski ou depuis tout le Valais central.",
@@ -90,7 +90,7 @@ T = {
   private_h='Privat-Spa für deine Gruppe', private_p='Buch das ganze Spa für 2 Stunden für bis zu 8 Personen — 120 CHF, also ab 15 CHF pro Person. Perfekt für Geburtstage, Team-Abende oder den Mädelsabend nach dem Skitag.',
   private_cta='Privat-Spa anfragen', private_wa='Hola! Ich möchte das Privat-Spa buchen (2 Std., max. 8 Personen). Datum: ',
   prices_h='Preise & Abos', scroll='↔ Wischen für alle Preise',
-  rows=[('1 Std.','15 CHF'),('2 Std.','25 CHF'),('3 Std.','35 CHF'),('Privat-Spa 2 Std. (max. 8 Pers.)','120 CHF'),('10+1 Eintritte','250 CHF'),('1 Monat','150 CHF'),('3 Monate','130 CHF / Monat'),('6 Monate','100 CHF / Monat'),('12 Monate','80 CHF / Monat')],
+  rows=[('1 Std. pro Person','15 CHF'),('2 Std. pro Person','25 CHF'),('3 Std. pro Person','35 CHF'),('Privat-Spa 2 Std. (max. 8 Pers.)','120 CHF'),('10+1 Eintritte','250 CHF'),('1 Monat','150 CHF'),('3 Monate','130 CHF / Monat'),('6 Monate','100 CHF / Monat'),('12 Monate','80 CHF / Monat')],
   prices_note='Einzeleintritte buchst du hier ohne App oder auf Playtomic. 10+1-Pakete bucht ihr auf Playtomic. Monats-, Quartals- und Jahresabos richten wir im Club ein — schreib uns auf WhatsApp.',
   member_cta='Abo per WhatsApp', member_wa='Hola! Ich interessiere mich für ein Spa-Abo.',
   near_h='Gleich um die Ecke', near_p='Unser Spa liegt in Salgesch, zwischen Siders und der Region Leuk — schnell erreichbar nach dem Skitag oder aus dem ganzen Mittelwallis.',
@@ -119,7 +119,7 @@ F = {
   date='Day', time='Start time', dur='Duration', min='min', hr='h', people='People', today='Today', tomorrow='Tomorrow',
   first='Bookable from 2 hours ahead.', nodays='No times left today, choose another day.',
   pick='Choose a start time', total='Total',
-  next_h='What happens after you pay', next=['Right away: your payment receipt from us by e-mail.', 'Then: your booking confirmation from Playtomic.', 'And an e-mail from Rackets Academy with the code for the door.'],
+  next_h='What happens after you pay', next=['Within a few minutes: an e-mail from us with your booking.', 'Then: your booking confirmation from Playtomic.', 'And an e-mail from Rackets Academy with the code for the door.'],
   group='5 or more people for 2 hours? The private spa (2 h, up to 8 people) costs 120 CHF in total.',
   btn='Book and pay', pt='Prefer the Playtomic app? Book there →', privacy='Secure payment via SumUp. We only use your details for this booking.'),
 'fr': dict(h='Réserve ton créneau spa', lede='Choisis la durée, le jour et l’heure, paie en ligne, c’est fait. Sans compte, sans app.',
@@ -127,7 +127,7 @@ F = {
   date='Jour', time='Heure d’arrivée', dur='Durée', min='min', hr='h', people='Personnes', today='Aujourd’hui', tomorrow='Demain',
   first='Réservable à partir de 2 heures à l’avance.', nodays='Plus d’horaire libre aujourd’hui, choisis un autre jour.',
   pick='Choisis une heure', total='Total',
-  next_h='Ce qui se passe après le paiement', next=['Tout de suite : ta quittance de paiement par e-mail.', 'Ensuite : ta confirmation de réservation de Playtomic.', 'Et un e-mail de la Rackets Academy avec le code de la porte.'],
+  next_h='Ce qui se passe après le paiement', next=['Dans les minutes qui suivent : un e-mail de notre part avec ta réservation.', 'Ensuite : ta confirmation de réservation de Playtomic.', 'Et un e-mail de la Rackets Academy avec le code de la porte.'],
   group='5 personnes ou plus pour 2 heures ? Le spa privé (2 h, jusqu’à 8 personnes) coûte 120 CHF au total.',
   btn='Réserver et payer', pt='Tu préfères l’app Playtomic ? Réserve là-bas →', privacy='Paiement sécurisé via SumUp. Tes données servent uniquement à cette réservation.'),
 'de': dict(h='Spa-Zeit buchen', lede='Dauer, Tag und Zeit wählen, online bezahlen, fertig. Ohne Konto, ohne App.',
@@ -135,7 +135,7 @@ F = {
   date='Tag', time='Startzeit', dur='Dauer', min='Min.', hr='Std.', people='Personen', today='Heute', tomorrow='Morgen',
   first='Buchbar ab 2 Stunden im Voraus.', nodays='Heute ist keine Zeit mehr frei, wähl einen anderen Tag.',
   pick='Wähl eine Startzeit', total='Total',
-  next_h='So geht’s nach dem Bezahlen', next=['Sofort: deine Zahlungsquittung von uns per E-Mail.', 'Danach: deine Buchungsbestätigung von Playtomic.', 'Und eine E-Mail von der Rackets Academy mit dem Code für die Tür.'],
+  next_h='So geht’s nach dem Bezahlen', next=['In den nächsten Minuten: eine E-Mail von uns mit deiner Buchung.', 'Danach: deine Buchungsbestätigung von Playtomic.', 'Und eine E-Mail von der Rackets Academy mit dem Code für die Tür.'],
   group='Ab 5 Personen für 2 Stunden? Das Privat-Spa (2 Std., bis 8 Personen) kostet 120 CHF für alle zusammen.',
   btn='Buchen und bezahlen', pt='Lieber mit der Playtomic-App? Dort buchen →', privacy='Sichere Zahlung über SumUp. Deine Angaben brauchen wir nur für diese Buchung.'),
 }
@@ -210,7 +210,7 @@ def body(t, pre, f):
     <p class="lede">{t['lede']}</p>
     <div class="spa-chips">{chips}</div>
     <div class="hero-actions">
-      <a class="btn btn-green spa-cta" href="#anfrage">{t['cta']}</a>
+      <a class="btn btn-green spa-cta" href="#book">{t['cta']}</a>
       <a class="btn spa-cta-ghost" href="#private">{t['cta2']}</a>
     </div>
   </div>
@@ -263,19 +263,20 @@ def body(t, pre, f):
     </div>
     <p style="text-align:center; margin-top:20px; font-size:0.88rem; color:#045bab;">{t['prices_note']}</p>
     <div class="hero-actions" style="justify-content:center; margin-top:14px;">
-      <a class="btn btn-green" href="#anfrage">{t['cta']}</a>
+      <a class="btn btn-green" href="#book">{t['cta']}</a>
       <a class="btn" style="background:#fff; color:var(--blue); border:2px solid var(--blue);" href="{PT}" target="_blank" rel="noopener">Playtomic</a>
       <a class="btn" style="background:var(--blue); color:#fff;" href="{mwa}" target="_blank" rel="noopener">{t['member_cta']}</a>
     </div>
   </div>
 </section>
 
-<section class="section-tight spa-req" id="anfrage">
+<section class="section-tight spa-req" id="book">
   <div class="wrap">
     <h2>{f['h']}</h2>
     <div class="spa-pay">
     <form id="buy-modal-form" class="cform" method="POST" action="{SHOP}" target="_blank" novalidate>
       <input type="hidden" name="formType" value="spa">
+      <input type="hidden" name="lang" value="{f['lc']}">
       <input type="hidden" name="duration" value="120"><input type="hidden" name="date"><input type="hidden" name="time"><input type="hidden" name="people" value="2">
       <div class="sb-step"><span class="sb-lbl" id="sb-l-dur">{f['dur']}</span><div class="sb-chips" role="radiogroup" aria-labelledby="sb-l-dur">{durs}</div></div>
       <div class="sb-step"><span class="sb-lbl" id="sb-l-day">{f['date']}</span><div class="sb-days" role="radiogroup" aria-labelledby="sb-l-day" data-today="{f['today']}" data-tomorrow="{f['tomorrow']}"></div></div>
@@ -296,7 +297,7 @@ def body(t, pre, f):
     <p class="cform-note">{f['privacy']}</p>
   </div>
 </section>
-<script src="{pre}spa-form.js?v=4" defer></script>
+<script src="{pre}spa-form.js?v=5" defer></script>
 
 <section class="section-tight">
   <div class="wrap">
@@ -318,11 +319,12 @@ def body(t, pre, f):
   <div class="wrap spa-final-inner">
     <h2>{t['final_h']}</h2>
     <p>{t['final_p']}</p>
-    <a class="btn btn-green spa-cta" href="#anfrage">{t['cta']}</a>
+    <a class="btn btn-green spa-cta" href="#book">{t['cta']}</a>
   </div>
 </section>
 
 '''
+for _k in F: F[_k]['lc'] = _k   # Sprache fürs Formular (Fallback ohne JS, Gegenleser G8)
 for lang, t in T.items():
     f = ('' if lang == 'en' else lang + '/') + 'spa-and-sauna.html'
     pre = '' if lang == 'en' else '../'

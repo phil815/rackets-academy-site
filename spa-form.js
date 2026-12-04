@@ -127,7 +127,7 @@
   // Handy-Leiste unten (nav.js): «Spa buchen» führt hier zum Formular statt zu Playtomic, ohne nav.js zu ändern
   function stickyToForm() {
     var a = document.querySelector('.sb-court[href*="playtomic"]');
-    if (a) { a.href = '#anfrage'; a.removeAttribute('target'); a.removeAttribute('rel'); }
+    if (a) { a.href = '#book'; a.removeAttribute('target'); a.removeAttribute('rel'); }
   }
   stickyToForm(); window.addEventListener('load', stickyToForm);
 })();
