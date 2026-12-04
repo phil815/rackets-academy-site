@@ -14,7 +14,7 @@ T = {
   promo=('🎾 COURTS OPEN NOW — ', 'Courts open now — '), promo_a=('Book Now on Playtomic', 'Book now on Playtomic'),
   aria='Book a court', wo='Where', was='What', wann='When', today='Today', tomorrow='Tomorrow', weekend='Weekend',
   free_lead='Free padel courts', free_parts='Morning|Afternoon|Evening', free_one='1 court free', free_n='{n} courts free', free_full='Fully booked', free_asof='As of {t}',
-  cta='See free slots', note='You book securely on Playtomic', note_sion='Pickleball and tennis are in Salgesch',
+  cta='See free slots', note='You book securely on Playtomic', note_sion='Pickleball and tennis are in Salgesch', cta_spa='Book spa time', note_spa='Spa in Salgesch · from 15 CHF · no app needed',
   more='Also here: <a href="company.html#discount">Company discount</a> · <a href="gift-vouchers.html">Gift vouchers</a>',
   tiles=[('Play', 'Padel, tennis and pickleball. Pick your court and book directly, from CHF 17 per person.'),
          ('Courses &amp; Training', 'Group courses for kids and adults from 19.– per session, plus private lessons.'),
@@ -29,7 +29,7 @@ T = {
   promo=('🎾 COURTS OUVERTS — ', 'Courts ouverts — '), promo_a=None,
   aria='Réserver un court', wo='Où', was='Quoi', wann='Quand', today="Aujourd'hui", tomorrow='Demain', weekend='Week-end',
   free_lead='Courts de padel libres', free_parts='Matin|Après-midi|Soir', free_one='1 court libre', free_n='{n} courts libres', free_full='Complet', free_asof='État à {t}',
-  cta='Voir les créneaux libres', note='Tu réserves en toute sécurité sur Playtomic', note_sion='Pickleball et tennis sont à Salgesch',
+  cta='Voir les créneaux libres', note='Tu réserves en toute sécurité sur Playtomic', note_sion='Pickleball et tennis sont à Salgesch', cta_spa='Réserver le spa', note_spa='Spa à Salgesch · dès 15 CHF · sans app',
   more='Aussi chez nous : <a href="company.html#discount">Rabais entreprise</a> · <a href="gift-vouchers.html">Bons cadeaux</a>',
   tiles=[('Jouer', 'Padel, tennis et pickleball. Choisis ton terrain et réserve directement, dès 17 CHF par personne.'),
          ('Cours &amp; entraînement', 'Cours en groupe pour enfants et adultes dès 19.– la séance, et cours privés.'),
@@ -44,7 +44,7 @@ T = {
   promo=('🎾 PLÄTZE JETZT OFFEN — ', 'Plätze jetzt offen — '), promo_a=None,
   aria='Platz buchen', wo='Wo', was='Was', wann='Wann', today='Heute', tomorrow='Morgen', weekend='Wochenende',
   free_lead='Freie Padel-Plätze', free_parts='Vormittag|Nachmittag|Abend', free_one='1 Platz frei', free_n='{n} Plätze frei', free_full='Ausgebucht', free_asof='Stand {t}',
-  cta='Freie Zeiten ansehen', note='Du buchst sicher über Playtomic', note_sion='Pickleball und Tennis gibt es in Salgesch',
+  cta='Freie Zeiten ansehen', note='Du buchst sicher über Playtomic', note_sion='Pickleball und Tennis gibt es in Salgesch', cta_spa='Spa-Zeit buchen', note_spa='Spa in Salgesch · ab 15 CHF · ohne App',
   more='Auch bei uns: <a href="company.html#discount">Firmenrabatt</a> · <a href="gift-vouchers.html">Geschenkgutscheine</a>',
   tiles=[('Spielen', 'Padel, Tennis und Pickleball. Platz wählen und direkt buchen, ab 17 CHF pro Person.'),
          ('Kurse &amp; Training', 'Gruppenkurse für Kinder und Erwachsene ab 19.– pro Lektion, plus Privatstunden.'),
@@ -86,13 +86,13 @@ def book_html(t):
       <div class="hv2-group"><p class="hv2-label" id="hv2-wo">%(wo)s</p><div class="hv2-pills" role="group" aria-labelledby="hv2-wo">%(clubs)s</div></div>
       <div class="hv2-group"><p class="hv2-label" id="hv2-was">%(was)s</p><div class="hv2-pills" role="group" aria-labelledby="hv2-was">%(sports)s</div></div>
       <div class="hv2-group"><p class="hv2-label" id="hv2-wann">%(wann)s</p><div class="hv2-pills" role="group" aria-labelledby="hv2-wann">%(days)s</div></div>
-      <div class="hv2-go"><a class="btn btn-green hv2-cta" href="https://playtomic.com/clubs/rackets-academy-salgesch?sport=PADEL" target="_blank" rel="noopener">%(cta)s</a><p class="hv2-note" data-std="%(note)s" data-sion="%(note_sion)s">%(note)s</p></div>
+      <div class="hv2-go"><a class="btn btn-green hv2-cta" href="https://playtomic.com/clubs/rackets-academy-salgesch?sport=PADEL" target="_blank" rel="noopener" data-std="%(cta)s" data-spa="%(cta_spa)s">%(cta)s</a><p class="hv2-note" data-std="%(note)s" data-sion="%(note_sion)s" data-spa="%(note_spa)s">%(note)s</p></div>
       <div class="hv2-free" hidden aria-live="polite" data-lead="%(free_lead)s" data-parts="%(free_parts)s" data-one="%(free_one)s" data-n="%(free_n)s" data-full="%(free_full)s" data-asof="%(free_asof)s"></div>
     </div>
   </div>
 </section>''' % dict(t, free_url=FREE_URL,
         clubs=pill('data-club="salgesch"', 'Salgesch', True) + pill('data-club="sion"', 'Sion'),
-        sports=pill('data-sport="PADEL"', 'Padel', True) + pill('data-sport="PICKLEBALL"', 'Pickleball') + pill('data-sport="TENNIS"', 'Tennis'),
+        sports=pill('data-sport="PADEL"', 'Padel', True) + pill('data-sport="PICKLEBALL"', 'Pickleball') + pill('data-sport="TENNIS"', 'Tennis') + pill('data-sport="SPA"', 'Spa'),   # Spa: Gutis OK 04.12.2026, führt zum Spa-Formular
         days=pill('data-day="0"', t['today'], True) + pill('data-day="1"', t['tomorrow']) + pill('data-day="we"', t['weekend']))
 
 

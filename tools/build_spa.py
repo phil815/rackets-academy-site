@@ -297,7 +297,7 @@ def body(t, pre, f):
     <p class="cform-note">{f['privacy']}</p>
   </div>
 </section>
-<script src="{pre}spa-form.js?v=5" defer></script>
+<script src="{pre}spa-form.js?v=6" defer></script>
 
 <section class="section-tight">
   <div class="wrap">

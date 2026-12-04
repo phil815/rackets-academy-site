@@ -118,6 +118,8 @@
     }
     if (!f.checkValidity()) { e.preventDefault(); e.stopPropagation(); f.reportValidity(); }
   });
+  var qd = new URLSearchParams(location.search).get('date');   // aus dem Buchungsfenster (Startseite): Tag vorwählen
+  if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) el.date.value = qd;
   buildDays();
 
   var qs = new URLSearchParams(location.search), src = qs.get('src') || qs.get('utm_source') || '';

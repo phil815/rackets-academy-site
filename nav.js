@@ -449,12 +449,13 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!T) return;
   // Texte des Buchungsblocks im Fenster (gleich wie auf der Startseite, siehe tools/ux_home_v2.py)
   var B = {
-    en: { h: 'Book a court', wo: 'Where', was: 'What', wann: 'When', d0: 'Today', d1: 'Tomorrow', we: 'Weekend', lead: 'Free padel courts', parts: 'Morning|Afternoon|Evening', one: '1 court free', n: '{n} courts free', full: 'Fully booked', asof: 'As of {t}', cta: 'See free slots', note: 'You book securely on Playtomic', sion: 'Pickleball and tennis are in Salgesch' },
-    fr: { h: 'Réserver un court', wo: 'Où', was: 'Quoi', wann: 'Quand', d0: "Aujourd'hui", d1: 'Demain', we: 'Week-end', lead: 'Courts de padel libres', parts: 'Matin|Après-midi|Soir', one: '1 court libre', n: '{n} courts libres', full: 'Complet', asof: 'État à {t}', cta: 'Voir les créneaux libres', note: 'Tu réserves en toute sécurité sur Playtomic', sion: 'Pickleball et tennis sont à Salgesch' },
-    de: { h: 'Platz buchen', wo: 'Wo', was: 'Was', wann: 'Wann', d0: 'Heute', d1: 'Morgen', we: 'Wochenende', lead: 'Freie Padel-Plätze', parts: 'Vormittag|Nachmittag|Abend', one: '1 Platz frei', n: '{n} Plätze frei', full: 'Ausgebucht', asof: 'Stand {t}', cta: 'Freie Zeiten ansehen', note: 'Du buchst sicher über Playtomic', sion: 'Pickleball und Tennis gibt es in Salgesch' }
+    en: { h: 'Book a court', wo: 'Where', was: 'What', wann: 'When', d0: 'Today', d1: 'Tomorrow', we: 'Weekend', lead: 'Free padel courts', parts: 'Morning|Afternoon|Evening', one: '1 court free', n: '{n} courts free', full: 'Fully booked', asof: 'As of {t}', cta: 'See free slots', note: 'You book securely on Playtomic', sion: 'Pickleball and tennis are in Salgesch', ctaSpa: 'Book spa time', noteSpa: 'Spa in Salgesch · from 15 CHF · no app needed' },
+    fr: { h: 'Réserver un court', wo: 'Où', was: 'Quoi', wann: 'Quand', d0: "Aujourd'hui", d1: 'Demain', we: 'Week-end', lead: 'Courts de padel libres', parts: 'Matin|Après-midi|Soir', one: '1 court libre', n: '{n} courts libres', full: 'Complet', asof: 'État à {t}', cta: 'Voir les créneaux libres', note: 'Tu réserves en toute sécurité sur Playtomic', sion: 'Pickleball et tennis sont à Salgesch', ctaSpa: 'Réserver le spa', noteSpa: 'Spa à Salgesch · dès 15 CHF · sans app' },
+    de: { h: 'Platz buchen', wo: 'Wo', was: 'Was', wann: 'Wann', d0: 'Heute', d1: 'Morgen', we: 'Wochenende', lead: 'Freie Padel-Plätze', parts: 'Vormittag|Nachmittag|Abend', one: '1 Platz frei', n: '{n} Plätze frei', full: 'Ausgebucht', asof: 'Stand {t}', cta: 'Freie Zeiten ansehen', note: 'Du buchst sicher über Playtomic', sion: 'Pickleball und Tennis gibt es in Salgesch', ctaSpa: 'Spa-Zeit buchen', noteSpa: 'Spa in Salgesch · ab 15 CHF · ohne App' }
   }[L];
   // Web-App «Free slots» (Apps Script). Dieselbe Adresse wie FREE_URL in tools/ux_home_v2.py.
   var FREE_URL = 'https://script.google.com/macros/s/AKfycbyhaXT98MOSUwf7W7f09CfWK21OaJP3MDpi2dZMk09LLelhNF_Hp5gKe68cpekoxryCEA/exec';
+  var SPA_PAGE = '/' + (L === 'en' ? '' : L + '/') + 'spa-and-sauna.html';
   var CLUBS = { salgesch: 'https://playtomic.com/clubs/rackets-academy-salgesch', sion: 'https://playtomic.com/clubs/rackets-academy-sion' };
 
   // Buchungsblock: baut aus Standort, Sport und Tag den Playtomic-Link und zeigt freie Padel-Plätze.
@@ -514,8 +515,18 @@ document.addEventListener('DOMContentLoaded', function () {
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (b.dataset.sport && b.dataset.sport !== 'PADEL') b.disabled = sionOnly;
       });
-      cta.href = CLUBS[state.club] + '?date=' + dateFor(state.day) + '&sport=' + state.sport;
-      if (note) note.textContent = sionOnly ? note.dataset.sion : note.dataset.std;
+      var spa = state.sport === 'SPA';   // Spa (nur Salgesch): führt zum Spa-Formular mit gewähltem Tag (Gutis OK 04.12.2026)
+      if (spa) {
+        cta.href = SPA_PAGE + '?date=' + dateFor(state.day) + '&src=bookcard#book';
+        cta.removeAttribute('target'); cta.removeAttribute('rel');
+      } else {
+        cta.href = CLUBS[state.club] + '?date=' + dateFor(state.day) + '&sport=' + state.sport;
+        cta.target = '_blank'; cta.rel = 'noopener';
+      }
+      if (cta.dataset.std) cta.textContent = spa ? cta.dataset.spa : cta.dataset.std;
+      if (note) note.textContent = spa ? (note.dataset.spa || '') : (sionOnly ? note.dataset.sion : note.dataset.std);
+      var tip = card.parentNode && card.parentNode.querySelector('.loc-tip');   // Schlägermiete/Storno passt nicht zum Spa
+      if (tip) tip.hidden = spa;
       if (opts.onChange) opts.onChange(state);
       loadFree();
     }
@@ -561,10 +572,10 @@ document.addEventListener('DOMContentLoaded', function () {
           '<h3 id="bk-title">' + B.h + '</h3>' +
           '<div class="hv2-card" data-hv2-book data-free-url="' + FREE_URL + '">' +
             '<div class="hv2-group"><p class="hv2-label" id="bk-wo">' + B.wo + '</p><div class="hv2-pills" role="group" aria-labelledby="bk-wo">' + pill('data-club="salgesch"', 'Salgesch') + pill('data-club="sion"', 'Sion') + '</div><p class="bk-info"></p></div>' +
-            '<div class="hv2-group"><p class="hv2-label" id="bk-was">' + B.was + '</p><div class="hv2-pills" role="group" aria-labelledby="bk-was">' + pill('data-sport="PADEL"', 'Padel') + pill('data-sport="PICKLEBALL"', 'Pickleball') + pill('data-sport="TENNIS"', 'Tennis') + '</div></div>' +
+            '<div class="hv2-group"><p class="hv2-label" id="bk-was">' + B.was + '</p><div class="hv2-pills" role="group" aria-labelledby="bk-was">' + pill('data-sport="PADEL"', 'Padel') + pill('data-sport="PICKLEBALL"', 'Pickleball') + pill('data-sport="TENNIS"', 'Tennis') + pill('data-sport="SPA"', 'Spa') + '</div></div>' +
             '<div class="hv2-group"><p class="hv2-label" id="bk-wann">' + B.wann + '</p><div class="hv2-pills" role="group" aria-labelledby="bk-wann">' + pill('data-day="0"', B.d0) + pill('data-day="1"', B.d1) + pill('data-day="we"', B.we) + '</div></div>' +
             '<div class="hv2-free" hidden aria-live="polite" data-lead="' + B.lead + '" data-parts="' + B.parts + '" data-one="' + B.one + '" data-n="' + B.n + '" data-full="' + B.full + '" data-asof="' + B.asof + '"></div>' +
-            '<div class="hv2-go"><a class="btn btn-green hv2-cta" href="' + CLUBS.salgesch + '?sport=PADEL" target="_blank" rel="noopener">' + B.cta + '</a><p class="hv2-note" data-std="' + B.note + '" data-sion="' + B.sion + '">' + B.note + '</p></div>' +
+            '<div class="hv2-go"><a class="btn btn-green hv2-cta" href="' + CLUBS.salgesch + '?sport=PADEL" target="_blank" rel="noopener" data-std="' + B.cta + '" data-spa="' + B.ctaSpa + '">' + B.cta + '</a><p class="hv2-note" data-std="' + B.note + '" data-sion="' + B.sion + '" data-spa="' + B.noteSpa + '">' + B.note + '</p></div>' +
           '</div>' +
           '<p class="loc-tip">' + T.tip + '</p>' +
         '</div>';
