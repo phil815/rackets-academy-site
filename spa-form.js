@@ -3,12 +3,12 @@
    das Shop-Apps-Script (Spa.gs, formType=spa) legt die Zahlung an und mailt nach PAID an Person und Team.
    Diese Datei: Auswahl wie Playtomic (Dauer, Tag, Startzeit als Knöpfe, Personen +/−), Total, Hinweis Privat-Spa, Handy-Leiste.
    Zeiten wie Playtomic: Mo–Fr 12–23, Sa–So 9–23 Uhr; der Besuch muss bis 23 Uhr enden.
-   Frühester Start = jetzt + 2 Std. (Zeit fürs Team, in Playtomic einzutragen); wer zwischen 21 und 8 Uhr bucht,
+   Startzeiten im 30-Min.-Takt (Playtomic kann halbe Stunden, Guti 04.12.). Frühester Start = jetzt + 2 Std. (Zeit fürs Team, in Playtomic einzutragen); wer zwischen 21 und 8 Uhr bucht,
    kann frühestens um 10 Uhr starten (Gutis Entscheid 04.12.2026). Dieselbe Regel prüft Spa.gs.
    Preise pro Person wie Playtomic: 60 Min 15, 120 Min 25, 180 Min 35 CHF (auch in Spa.gs und build_spa.py). */
 (function () {
   var SPA_PRICES = { 60: 15, 120: 25, 180: 35 };
-  var OPEN = { week: 12, weekend: 9 }, CLOSE = 23, DAYS = 30, LEAD_H = 2, NIGHT_FROM = 21, DAY_FROM = 8, MAX_PEOPLE = 8;
+  var OPEN = { week: 12, weekend: 9 }, CLOSE = 23, STEP = 30, DAYS = 30, LEAD_H = 2, NIGHT_FROM = 21, DAY_FROM = 8, MAX_PEOPLE = 8;
   var f = document.getElementById('buy-modal-form');
   if (!f || !f.querySelector('input[name="formType"][value="spa"]')) return;
   var lang = (document.documentElement.lang || 'en').slice(0, 2);
@@ -26,15 +26,16 @@
     if (h >= NIGHT_FROM) { b.setDate(b.getDate() + 1); b.setHours(DAY_FROM, 0, 0, 0); }
     else if (h < DAY_FROM) b.setHours(DAY_FROM, 0, 0, 0);
     b = new Date(b.getTime() + LEAD_H * 3600e3);
-    if (b.getMinutes() || b.getSeconds() || b.getMilliseconds()) { b.setHours(b.getHours() + 1, 0, 0, 0); }
+    var m = b.getMinutes() + (b.getSeconds() || b.getMilliseconds() ? 1 : 0);   // auf die nächste halbe Stunde
+    if (m > 30) b.setHours(b.getHours() + 1, 0, 0, 0); else if (m > 0) b.setMinutes(30, 0, 0);
     return b;
   }
   function slots(dayIso) {
     var d = new Date(dayIso + 'T00:00:00'), wd = d.getDay(), first = earliest(), out = [];
-    var from = (wd === 0 || wd === 6) ? OPEN.weekend : OPEN.week, last = CLOSE - (+el.duration.value / 60);
-    for (var h = from; h <= last; h++) {
-      var s = new Date(dayIso + 'T' + pad(h) + ':00:00');
-      if (s >= first) out.push(pad(h) + ':00');
+    var from = ((wd === 0 || wd === 6) ? OPEN.weekend : OPEN.week) * 60, last = CLOSE * 60 - +el.duration.value;
+    for (var m = from; m <= last; m += STEP) {
+      var t = pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+      if (new Date(dayIso + 'T' + t + ':00') >= first) out.push(t);
     }
     return out;
   }
@@ -82,9 +83,9 @@
     f.querySelector('.spa-group').hidden = !(dur === 120 && n * pp > 120);
     var when = document.getElementById('spa-when');
     if (el.date.value && el.time.value) {
-      var d = new Date(el.date.value + 'T12:00:00'), h = +el.time.value.slice(0, 2);
+      var d = new Date(el.date.value + 'T12:00:00'), end = +el.time.value.slice(0, 2) * 60 + +el.time.value.slice(3, 5) + dur;
       when.textContent = d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' +
-        el.time.value + '–' + pad(h + dur / 60) + ':00 · ' + n + ' ' + (PERS[lang] || PERS.en)[n === 1 ? 0 : 1];
+        el.time.value + '–' + pad(Math.floor(end / 60)) + ':' + pad(end % 60) + ' · ' + n + ' ' + (PERS[lang] || PERS.en)[n === 1 ? 0 : 1];
       err.hidden = true;
     } else when.textContent = err.dataset.pick;
   }

@@ -31,7 +31,11 @@ T = {
   faq=[('Is there a sauna near Crans-Montana?','Yes — our spa in Salgesch is about 20 minutes by car from Crans-Montana. Ideal after a day on the slopes: Finnish sauna, bio-sauna, hammam and jacuzzi from 25 CHF.'),
        ('Where can I go to the sauna near Sierre or Sion?','Rackets Academy Spa is in Salgesch, about 5 minutes from Sierre and 18 minutes from Sion. Open Mon–Fri 12:00–23:00 and weekends 9:00–23:00. Book your entry here without an app, or on Playtomic.'),
        ('Is there a spa in Sion?','Our spa is in Salgesch, about 18 minutes by car from Sion — sauna, bio-sauna, hammam and jacuzzi from 25 CHF. Our padel centre in Sion has no spa.'),
-       ('Can I book the spa privately?','Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings.')],
+       ('Can I book the spa privately?','Yes. You can privatise the whole spa for 2 hours for up to 8 people for 120 CHF — perfect for birthdays or team evenings.'),
+       ('Swimsuit or not?',"As you like: with or without a swimsuit. The sauna has 8 places, so please respect the choice of others. Important: always sit on a towel."),
+       ('Do I need to bring a towel?',"Yes, please bring your own towel. Forgot it? You can rent one on site for 5 CHF."),
+       ('Can children come?',"Not during normal spa hours. Children come only with their parents, in the privatised spa."),
+       ('Can I bring my own drinks?',"Please don’t bring your own drinks, glass bottles or cans. You’ll find drinks at our bar.")],
   final_h='Your warm-up is waiting.', final_p='Mon–Fri 12:00–23:00 · Sat–Sun 9:00–23:00 · Littenstrasse 30, 3970 Salgesch'),
 'fr': dict(
   title='Sauna & spa Sierre – près de Sion, Valais · hammam & jacuzzi',
@@ -61,7 +65,11 @@ T = {
   faq=[('Y a-t-il un sauna près de Crans-Montana ?',"Oui — notre spa à Salgesch est à environ 20 minutes en voiture de Crans-Montana. Idéal après les pistes : sauna finlandais, bio-sauna, hammam et jacuzzi dès 25 CHF."),
        ('Où aller au sauna près de Sierre ou de Sion ?',"Le spa de la Rackets Academy est à Salgesch, à environ 5 minutes de Sierre et 18 minutes de Sion. Ouvert en semaine de 12h à 23h et le week-end de 9h à 23h. Réserve ton entrée ici sans app, ou sur Playtomic."),
        ('Y a-t-il un spa à Sion ?',"Notre spa se trouve à Salgesch, à environ 18 minutes de Sion en voiture — sauna, bio-sauna, hammam et jacuzzi dès 25 CHF. Notre centre de padel à Sion n’a pas de spa."),
-       ('Peut-on privatiser le spa ?',"Oui. Tu peux privatiser tout le spa pendant 2 heures pour 8 personnes max pour 120 CHF — idéal pour un anniversaire ou une soirée d'équipe.")],
+       ('Peut-on privatiser le spa ?',"Oui. Tu peux privatiser tout le spa pendant 2 heures pour 8 personnes max pour 120 CHF — idéal pour un anniversaire ou une soirée d'équipe."),
+       ('Maillot de bain ou sans ?',"Comme tu préfères : avec ou sans maillot. Le sauna compte 8 places, alors respecte le choix des autres. Important : assieds-toi toujours sur une serviette."),
+       ('Faut-il apporter une serviette ?',"Oui, apporte ta serviette. Tu l’as oubliée ? Tu peux en louer une sur place pour 5 CHF."),
+       ('Les enfants peuvent-ils venir ?',"Pas pendant les heures normales du spa. Les enfants viennent uniquement avec leurs parents, dans le spa privatisé."),
+       ('Puis-je apporter mes boissons ?',"Merci de ne pas apporter tes propres boissons, ni bouteilles en verre ou canettes. Tu trouves des boissons à notre bar.")],
   final_h="Ta pause chaleur t'attend.", final_p='Lun–ven 12h–23h · sam–dim 9h–23h · Littenstrasse 30, 3970 Salgesch'),
 'de': dict(
   title='Sauna & Spa Siders · Wallis – Salgesch, nahe Sitten & Visp',
@@ -91,7 +99,11 @@ T = {
   faq=[('Gibt es eine Sauna in der Nähe von Crans-Montana?','Ja — unser Spa in Salgesch liegt rund 20 Autominuten von Crans-Montana entfernt. Ideal nach dem Skitag: finnische Sauna, Bio-Sauna, Hammam und Jacuzzi ab 25 CHF.'),
        ('Wo gibt es eine Sauna bei Siders oder Sitten?','Das Spa der Rackets Academy liegt in Salgesch, rund 5 Minuten von Siders und 18 Minuten von Sitten. Mo–Fr 12–23 Uhr und am Wochenende 9–23 Uhr geöffnet. Eintritt hier ohne App oder auf Playtomic buchen.'),
        ('Gibt es ein Spa in Sitten (Sion)?','Unser Spa liegt in Salgesch, rund 18 Autominuten von Sitten — Sauna, Bio-Sauna, Hammam und Jacuzzi ab 25 CHF. Unser Padelcenter in Sitten hat kein Spa.'),
-       ('Kann man das Spa privat mieten?','Ja. Du kannst das ganze Spa für 2 Stunden für bis zu 8 Personen für 120 CHF mieten — perfekt für Geburtstage oder Team-Abende.')],
+       ('Kann man das Spa privat mieten?','Ja. Du kannst das ganze Spa für 2 Stunden für bis zu 8 Personen für 120 CHF mieten — perfekt für Geburtstage oder Team-Abende.'),
+       ('Mit Badekleid oder ohne?',"Wie du magst: mit oder ohne Badekleid. Die Sauna hat 8 Plätze, also respektiere bitte die Wahl der anderen. Wichtig: immer auf einem Handtuch sitzen."),
+       ('Muss ich ein Handtuch mitbringen?',"Ja, bring bitte dein eigenes Handtuch mit. Vergessen? Vor Ort kannst du eins für 5 CHF mieten."),
+       ('Dürfen Kinder mit?',"Im normalen Spa-Betrieb nicht. Kinder kommen nur mit ihren Eltern ins Privat-Spa."),
+       ('Darf ich eigene Getränke mitnehmen?',"Bitte keine eigenen Getränke, keine Glasflaschen und keine Dosen. Getränke gibt es bei uns an der Bar.")],
   final_h='Deine Aufwärmrunde wartet.', final_p='Mo–Fr 12–23 · Sa–So 9–23 Uhr · Littenstrasse 30, 3970 Salgesch'),
 }
 
@@ -284,7 +296,7 @@ def body(t, pre, f):
     <p class="cform-note">{f['privacy']}</p>
   </div>
 </section>
-<script src="{pre}spa-form.js?v=3" defer></script>
+<script src="{pre}spa-form.js?v=4" defer></script>
 
 <section class="section-tight">
   <div class="wrap">
