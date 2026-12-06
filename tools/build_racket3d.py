@@ -29,16 +29,31 @@ hy, hx = max(((y, r) for y, r in rows if len(r)), key=lambda t: t[1].max() - t[1
 head_w = hx.max() - hx.min(); axis = int((hx.max() + hx.min()) / 2)
 cut = min(by, int(ty + 1.80 * head_w))
 solid[cut + 1:] = 0
-gh = int(0.095 * head_w)                       # halbe Griffbreite mit Rand (Griff ca. 4 cm bei 26 cm Kopf)
+gh = int(0.11 * head_w)                        # halbe Griffbreite mit Rand (Griff ca. 4 cm bei 26 cm Kopf)
 g0 = int(ty + 1.27 * head_w)                    # ab hier nur noch Griff
-solid[g0:, :max(0, axis - gh)] = 0
-solid[g0:, axis + gh + 1:] = 0
+# Achse pro Zeile: Fotos sind oft leicht schräg, darum Gerade durch Kopfmitte und Griffmitte (Gegenleser 6.12.: Griff links zu schmal)
+def run_mid(y, a):
+    r = solid[y]; a = int(np.clip(a, 0, W - 1))
+    if not r[a]:
+        xs_ = np.nonzero(r[max(0, a - gh):a + gh + 1])[0]
+        if not len(xs_): return None
+        a = max(0, a - gh) + xs_[np.argmin(abs(xs_ + max(0, a - gh) - a))]
+    l = a; rr = a
+    while l > 0 and r[l - 1]: l -= 1
+    while rr < W - 1 and r[rr + 1]: rr += 1
+    return (l + rr) / 2 if rr - l <= 2.6 * gh else None   # breiter = Schlaufe hängt dran, nicht verwenden
+gm = [m for m in (run_mid(y, axis) for y in range(int(ty + 1.30 * head_w), int(ty + 1.45 * head_w), 4)) if m is not None]
+gy = ty + 1.375 * head_w
+gx = float(np.median(gm)) if gm else float(axis)
+def ax(y): return int(round(axis + (gx - axis) * (y - hy) / (gy - hy)))
+for y in range(g0, cut + 1):
+    a = ax(y); solid[y, :max(0, a - gh)] = 0; solid[y, a + gh + 1:] = 0
 for y in range(int(ty + 0.9 * head_w), cut + 1):  # Schläger ist symmetrisch, die Schlaufe hängt nur auf einer Seite
     xs_ = np.nonzero(solid[y])[0]
     if not len(xs_): continue
-    half = min(axis - xs_.min(), xs_.max() - axis)
+    a = ax(y); half = min(a - xs_.min(), xs_.max() - a)
     if half < 0: solid[y] = 0; continue
-    solid[y, :axis - half] = 0; solid[y, axis + half + 1:] = 0
+    solid[y, :a - half] = 0; solid[y, a + half + 1:] = 0
 solid = cv2.morphologyEx(solid, cv2.MORPH_OPEN, k(9))
 cs, _ = cv2.findContours(solid, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 outer_px = max(cs, key=cv2.contourArea)[:, 0, :].astype(np.float64)
@@ -46,21 +61,84 @@ fill = np.zeros((H, W), np.uint8); cv2.drawContours(fill, [outer_px.astype(np.in
 
 # ---------- Löcher ----------
 inner = cv2.erode(fill, k(31))
-cand = cv2.morphologyEx(((img.min(axis=2) > 232) & (inner > 0)).astype(np.uint8), cv2.MORPH_OPEN, k(7))
-hs, _ = cv2.findContours(cand, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+mn = img.min(axis=2)
+def find_cand(thr):
+    c = cv2.morphologyEx(((mn > thr) & (inner > 0)).astype(np.uint8), cv2.MORPH_OPEN, k(7))
+    return c, cv2.findContours(c, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]
+def circ_of(c):
+    a = cv2.contourArea(c); p = cv2.arcLength(c, True)
+    return a, (4 * math.pi * a / (p * p) if p else 0)
+# Helligkeit in den Löchern messen (Fotohintergrund): weisse Rahmenteile (ca. 242) dürfen nicht mit Herzöffnungen (255)
+# verschmelzen (Gegenleser 6.12.: offenes Herz bei Counter/Air zu, Löcher fehlten). Grund weiss -> Schwelle knapp darunter.
+cand, hs = find_cand(232)
+lv = [float(np.median(mn[cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1) > 0])) for c in hs
+      if circ_of(c)[1] > 0.68 and 500 * S * S < circ_of(c)[0] < 9000 * S * S]
+thr_hi = max(232, int(np.median(lv)) - 8) if lv else 232
+# Herzöffnungen: bei reinweissem Fotogrund nur fast reines Weiss (weisse Rahmen liegen bei 242-250, Viper Technical)
+thr_t = 251 if lv and np.median(lv) >= 253 else thr_hi
+cand_hi, hs_hi = find_cand(thr_hi)
+cand_t, hs_t = find_cand(thr_t) if thr_t != thr_hi else (cand_hi, [])
 x0, y0, bw, bh = cv2.boundingRect(outer_px.astype(np.int32))
 holes = []                                   # Liste von Punktlisten (Pixel)
-for c in hs:
-    a = cv2.contourArea(c); p = cv2.arcLength(c, True)
-    if a < 500 * S * S or p == 0: continue
-    circ = 4 * math.pi * a / (p * p)
+rr = [math.sqrt(circ_of(c)[0] / math.pi) * 1.04 for c in hs if circ_of(c)[1] > 0.68 and 500 * S * S < circ_of(c)[0] < 9000 * S * S]
+r_med = float(np.median(rr)) if rr else 0
+def ring(cx, cy, r, N=14): return np.array([[cx + r * math.cos(2 * math.pi * i / N), cy + r * math.sin(2 * math.pi * i / N)] for i in range(N)])
+def blob_med(c): return float(np.median(mn[cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1) > 0]))
+edge_d = cv2.distanceTransform(fill, cv2.DIST_L2, 5)
+for c in hs:                                 # runde Löcher (Schwelle 232), nur in der Schlagfläche
+    a, circ = circ_of(c)
+    if a < 120 * S * S: continue
     (cx, cy), r = cv2.minEnclosingCircle(c)
-    if circ > 0.72 and a < 9000 * S * S:      # rundes Loch -> sauberer Kreis
-        r = math.sqrt(a / math.pi) * 1.04
-        N = 14
-        holes.append(('c', np.array([[cx + r * math.cos(2 * math.pi * i / N), cy + r * math.sin(2 * math.pi * i / N)] for i in range(N)])))
-    elif a > 3000 * S * S and circ > 0.3:    # Öffnungen im Herz
-        holes.append(('t', c[:, 0, :].astype(np.float64)))
+    if cy > ty + 1.1 * head_w: continue      # Hals/Griff: helle Spiegelung, kein Loch (Defy White)
+    if circ > 0.68 and 500 * S * S <= a < 9000 * S * S:      # rundes Loch -> sauberer Kreis
+        holes.append(('c', ring(cx, cy, math.sqrt(a / math.pi) * 1.04)))
+    elif r_med and 0.75 * r_med <= r <= 1.3 * r_med and a / (math.pi * r * r) > 0.6:
+        # fast rundes Loch, Rand leicht angefressen (Viper Technical: Loch am Silberstreifen)
+        holes.append(('c', ring(cx, cy, min(r, 1.1 * r_med))))
+    elif (r_med and 0.7 * r_med <= r <= 1.25 * r_med and a < 9000 * S * S and a / (math.pi * r * r) > 0.12
+          and blob_med(c) >= thr_hi and edge_d[int(cy), int(cx)] >= 1.6 * r_med):   # nicht am Rahmen (Blade: Rahmenkante)
+        # schräg fotografiertes Loch am Rand: nur eine Sichel Hintergrund sichtbar -> Kreis in Lochgrösse
+        holes.append(('c', ring(cx, cy, r_med)))
+# zweiter Durchgang: Loch, das einen hellen Streifen berührt, ist bei 232 mit ihm verschmolzen (Viper Technical).
+# Im Fleck einen runden Kern in Lochgrösse suchen, der rundum frei steht (Ring knapp ausserhalb grösstenteils nicht hell).
+have = [P.mean(axis=0) for _, P in holes]
+if r_med:
+    ang = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+    for c in hs:
+        a, circ = circ_of(c)
+        if a < 1.2 * math.pi * r_med ** 2 or (circ > 0.68 and a < 9000 * S * S): continue
+        x_, y_, w_, h_ = cv2.boundingRect(c)
+        m_ = cv2.drawContours(np.zeros((h_ + 2, w_ + 2), np.uint8), [c - [x_ - 1, y_ - 1]], -1, 1, -1)
+        dt = cv2.distanceTransform(m_, cv2.DIST_L2, 5)
+        for _ in range(6):
+            yy, xx = np.unravel_index(np.argmax(dt), dt.shape)
+            if dt[yy, xx] < 0.8 * r_med: break
+            dt[max(0, yy - int(1.5 * r_med)):yy + int(1.5 * r_med), max(0, xx - int(1.5 * r_med)):xx + int(1.5 * r_med)] = 0
+            cx, cy = xx + x_ - 1, yy + y_ - 1
+            if dt.shape and cy > ty + 1.1 * head_w: continue
+            ring_in = [m_[int(np.clip(yy + 1.4 * r_med * math.sin(t), 0, h_ + 1)), int(np.clip(xx + 1.4 * r_med * math.cos(t), 0, w_ + 1))] for t in ang]
+            if np.mean(ring_in) > 0.35: continue
+            if all(math.hypot(cx - hx_, cy - hy_) > 1.5 * r_med for hx_, hy_ in have):
+                holes.append(('c', ring(cx, cy, r_med))); have.append(np.array([cx, cy]))
+def t_ok(c, amin):
+    a, circ = circ_of(c)
+    solid_r = a / max(cv2.contourArea(cv2.convexHull(c)), 1)
+    # schmale, längliche Schlitze (Endure) sind wenig rund, aber glatt und gefüllt (Gegenleser 6.12.)
+    return a > amin and (circ > 0.3 or (circ > 0.12 and solid_r > 0.8)) and not (circ > 0.68 and a < 9000 * S * S)
+t_list = [c for c in hs_hi if t_ok(c, 2000 * S * S)]
+# zweiter Durchgang auf reinem Weiss: Öffnungen, die bei thr_hi mit weissem Rahmen verschmolzen sind (Viper Technical)
+for c in hs_t:
+    if not t_ok(c, 1000 * S * S): continue
+    (cx, cy), _ = cv2.minEnclosingCircle(c)
+    if any(cv2.pointPolygonTest(q, (float(cx), float(cy)), False) >= 0 for q in t_list): continue
+    t_list.append(c)
+for c in t_list:                             # Öffnungen im Herz
+    holes.append(('t', c[:, 0, :].astype(np.float64)))
+# Kreise, die in einer Herzöffnung liegen oder sie berühren, sind keine eigenen Löcher
+tc = [P.astype(np.float32).reshape(-1, 1, 2) for t, P in holes if t == 't']
+holes = [(t, P) for t, P in holes if t == 't' or all(
+    cv2.pointPolygonTest(q, (float(P[:, 0].mean()), float(P[:, 1].mean())), True) < -1.2 * max(r_med, 1) for q in tc)]
+cand = cand_hi | cand_t | cv2.drawContours(np.zeros((H, W), np.uint8), [c for c in hs if circ_of(c)[0] < 9000 * S * S], -1, 1, -1)
 
 def smooth_closed(P, n_out, sigma):
     """Geschlossene Kurve gleichmässig abtasten und glätten."""
@@ -177,7 +255,9 @@ json.dump(out, open(f'{out_dir}/{slug}.json', 'w'), separators=(',', ':'))
 # ---------- Textur: Hintergrund und Löcher mit nächster Schlägerfarbe füllen ----------
 keep = cv2.erode(fill, k(17)) & (1 - cv2.dilate(cand, k(9)))
 band = fill & (1 - cv2.erode(fill, k(75)))                    # Randzone: helle Stellen sind Seitenschrift/Reflexe, nicht die Fläche
-keep &= 1 - (band & (img.min(axis=2) > 150).astype(np.uint8))
+# nur wo der Rand selbst dunkel ist; weisse Rahmen, Herzstege und Griffe bleiben weiss (Gegenleser 6.12.: grau verschmiert)
+local = cv2.blur(np.where(fill > 0, mn, 0).astype(np.float32), (int(121 * S) | 1,) * 2) / np.maximum(cv2.blur(fill.astype(np.float32), (int(121 * S) | 1,) * 2), 1e-3)
+keep &= 1 - (band & (mn > 150) & (local < 120)).astype(np.uint8)
 _, (iy, ix) = ndimage.distance_transform_edt(keep == 0, return_indices=True)
 tex = img[iy, ix]
 tex = cv2.resize(tex, (1024, 1024), interpolation=cv2.INTER_AREA)
