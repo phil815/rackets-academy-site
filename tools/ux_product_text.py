@@ -192,6 +192,7 @@ def page_info(slug, lang):
     p = ('' if lang == 'en' else lang + '/') + 'rackets/' + slug + '.html'
     if not os.path.exists(p): return None
     s = open(p).read()
+    if '<h1>' not in s: return None                  # Weiterleitungsseite (z. B. wilson-bela-pro.html)
     name = html.unescape(re.search(r'<h1>(.*?)</h1>', s).group(1))
     price = re.search(r'product-buy[^>]*>.*?<span class="racket-price">(\d+)', s, re.S).group(1)
     sold = bool(re.search(r'class="racket-card product-buy[^"]*(sold-out|coming)', s))

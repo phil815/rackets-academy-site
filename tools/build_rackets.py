@@ -11,19 +11,19 @@ BASE = 'https://www.racketsacademy.ch/'
 WA = '41772780115'
 T = {
  'en': dict(test_h='Test it first', test_p='Rent this racket for 10 CHF and play a real match with it. If you buy it, we credit the 10 CHF to the price — completely risk-free.',
-            facts=['Official {brand} reseller', 'Pick up in Salgesch or Sion, or free shipping by post', 'Test for 10 CHF — credited when you buy', 'Returns within 30 days if new and in original packaging'],
+            facts=['Official {brand} reseller', 'From Switzerland: prices in CHF, no customs or import fees', 'Pick up in Salgesch or Sion, or free shipping by post', 'Test for 10 CHF — credited when you buy', 'Returns within 30 days if new and in original packaging'],
             test_btn='Book a test on WhatsApp', back='← Back to shop', wa="Hola! I'd like to test the {label}.",
             suffix=' – test & buy', similar='You might also like', brand_suffix=' | Rackets Academy', pickup='Pick up in Salgesch or Sion (next day) · or free shipping in 1–2 working days',
             avail='New 2027 collection · in store from {day}',
             meta='{label} for {price} CHF at Rackets Academy in Valais. Test it for 10 CHF first — credited when you buy. Pick up in Salgesch or Sion or shipping by post.'),
  'fr': dict(test_h="Teste-la d'abord", test_p="Loue cette raquette pour 10 CHF et joue un vrai match avec. Si tu l'achètes, on déduit les 10 CHF du prix — sans aucun risque.",
-            facts=['Revendeur officiel {brand}', "Retrait à Salgesch ou Sion, ou envoi gratuit par la Poste", 'Test à 10 CHF — déduit si tu achètes', "Retour sous 30 jours si neuve et dans l'emballage d'origine"],
+            facts=['Revendeur officiel {brand}', "Depuis la Suisse : prix en CHF, sans douane ni frais d'importation", "Retrait à Salgesch ou Sion, ou envoi gratuit par la Poste", 'Test à 10 CHF — déduit si tu achètes', "Retour sous 30 jours si neuve et dans l'emballage d'origine"],
             test_btn='Réserver un test sur WhatsApp', back='← Retour à la boutique', wa="Hola ! J'aimerais tester la {label}.",
             suffix=' – tester & acheter', similar='Tu aimeras aussi', brand_suffix=' | Rackets Academy', pickup='Retrait à Salgesch ou Sion (dès le lendemain) · ou envoi gratuit en 1–2 jours ouvrables',
             avail='Nouvelle collection 2027 · en magasin dès le {day}',
             meta="{label} à {price} CHF à la Rackets Academy en Valais. Teste-la d'abord pour 10 CHF, déduits si tu achètes. Retrait à Salgesch ou Sion ou envoi par la Poste."),
  'de': dict(test_h='Erst testen', test_p='Miete dieses Racket für 10 CHF und spiel damit ein echtes Match. Kaufst du es, schreiben wir dir die 10 CHF gut — ganz ohne Risiko.',
-            facts=['Offizieller {brand}-Händler', 'Abholung in Salgesch oder Sion, oder Gratis-Versand per Post', 'Test für 10 CHF — beim Kauf angerechnet', 'Rückgabe innert 30 Tagen, wenn neu und originalverpackt'],
+            facts=['Offizieller {brand}-Händler', 'Aus der Schweiz: Preise in CHF, kein Zoll, keine Importgebühren', 'Abholung in Salgesch oder Sion, oder Gratis-Versand per Post', 'Test für 10 CHF — beim Kauf angerechnet', 'Rückgabe innert 30 Tagen, wenn neu und originalverpackt'],
             test_btn='Test per WhatsApp buchen', back='← Zurück zum Shop', wa='Hola! Ich möchte das {label} testen.',
             suffix=' – testen & kaufen', similar='Das könnte dir auch gefallen', brand_suffix=' | Rackets Academy', pickup='Abholung in Salgesch oder Sion (ab dem nächsten Tag) · oder Gratis-Versand in 1–2 Werktagen',
             avail='Neue Kollektion 2027 · im Laden ab {day}',
@@ -103,7 +103,7 @@ def build(lang):
         # HD-Bilder (Guti 28.10.2026): bis zu 3 Ansichten, 1000 px für die Seite, 2000 px für Google
         gal = [n for n in (1, 2, 3) if os.path.exists('images/rackets/' + slug + '-' + str(n) + '.jpg')]
         img_dir = re.sub(r'[^/]*$', '', img_rel.split('?')[0])
-        gal_rel = [img_dir + slug + '-' + str(n) + '.jpg?v=3' for n in gal]
+        gal_rel = [img_dir + slug + '-' + str(n) + '.jpg?v=4' for n in gal]
         hd_abs = [BASE + 'images/rackets/hd/' + slug + '-' + str(n) + '.jpg' for n in gal if os.path.exists('images/rackets/hd/' + slug + '-' + str(n) + '.jpg')]
         page_top = top
         page_top = re.sub(r'<title>.*?</title>', '<title>' + html.escape(title, quote=False) + '</title>', page_top, flags=re.S)
@@ -186,7 +186,11 @@ def build(lang):
 </section>
 
 '''
-        open(pre + 'rackets/' + slug + '.html', 'w').write(patch_text(patch_3d(page_top + body + bottom, slug, lang), slug, lang))
+        out_p = pre + 'rackets/' + slug + '.html'
+        page = patch_3d(page_top + body + bottom, slug, lang)
+        open(out_p, 'w').write(page)                  # erst schreiben: patch_text liest die eigene Seite (Preis, Name)
+        page = patch_text(page, slug, lang)
+        open(out_p, 'w').write(page)
         urls.append(url)
     return urls, items
 

@@ -1093,10 +1093,12 @@ document.addEventListener('submit', function (e) {
           offers: {
             '@type': 'Offer', price: price, priceCurrency: 'CHF',
             availability: card.classList.contains('sold-out') ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-            url: location.href.split('#')[0] + '#rackets',
+            url: location.href.split('#')[0].replace(/shop\.html.*$/, 'rackets/' + model + '.html'),
             itemCondition: 'https://schema.org/NewCondition',
-            hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CH', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' },
-            shippingDetails: { '@type': 'OfferShippingDetails', doesNotShip: true, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CH' } },
+            // gleich wie auf den Schläger-Seiten (build_rackets.py): 30 Tage Rückgabe, Gratis-Versand CH in 1–2 Werktagen
+            hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'CH', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 30, returnMethod: ['https://schema.org/ReturnInStore', 'https://schema.org/ReturnByMail'], returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' },
+            shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'CHF' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'CH' },
+              deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 1, unitCode: 'DAY' } } },
             seller: { '@type': 'Organization', name: 'Rackets Academy' }
           }
         }

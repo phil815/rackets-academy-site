@@ -20,6 +20,26 @@ solid = 1 - outside
 k = lambda d: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(d * S) | 1, int(d * S) | 1))
 solid = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, k(61))      # weisse Schrift am Rand schliessen
 solid = cv2.morphologyEx(solid, cv2.MORPH_OPEN, k(9))
+# Handschlaufe weg (Guti 6.12.2026: Ränder sauber): Länge aus der Kopfbreite (Padel ca. 26 x 46 cm, Fotos 1.73-1.77),
+# alles darunter weg; im Griffbereich pro Zeile nur das Stück behalten, das die Mittelachse trifft.
+ys, xs = np.nonzero(solid)
+ty, by = ys.min(), ys.max()
+rows = [(y, np.nonzero(solid[y])[0]) for y in range(ty, ty + int((by - ty) * 0.5), 3)]
+hy, hx = max(((y, r) for y, r in rows if len(r)), key=lambda t: t[1].max() - t[1].min())
+head_w = hx.max() - hx.min(); axis = int((hx.max() + hx.min()) / 2)
+cut = min(by, int(ty + 1.80 * head_w))
+solid[cut + 1:] = 0
+gh = int(0.095 * head_w)                       # halbe Griffbreite mit Rand (Griff ca. 4 cm bei 26 cm Kopf)
+g0 = int(ty + 1.27 * head_w)                    # ab hier nur noch Griff
+solid[g0:, :max(0, axis - gh)] = 0
+solid[g0:, axis + gh + 1:] = 0
+for y in range(int(ty + 0.9 * head_w), cut + 1):  # Schläger ist symmetrisch, die Schlaufe hängt nur auf einer Seite
+    xs_ = np.nonzero(solid[y])[0]
+    if not len(xs_): continue
+    half = min(axis - xs_.min(), xs_.max() - axis)
+    if half < 0: solid[y] = 0; continue
+    solid[y, :axis - half] = 0; solid[y, axis + half + 1:] = 0
+solid = cv2.morphologyEx(solid, cv2.MORPH_OPEN, k(9))
 cs, _ = cv2.findContours(solid, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
 outer_px = max(cs, key=cv2.contourArea)[:, 0, :].astype(np.float64)
 fill = np.zeros((H, W), np.uint8); cv2.drawContours(fill, [outer_px.astype(np.int32)], -1, 1, -1)
