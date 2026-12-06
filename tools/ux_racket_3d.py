@@ -5,7 +5,7 @@ Einbauen:         python3 tools/ux_racket_3d.py      (mehrfach ausführbar; buil
 Lädt erst auf Klick (racket3d.js, ohne Fremdbibliothek). Stile nur auf diesen Seiten, styles.css bleibt unberührt."""
 import re, os, glob, html
 
-V = '3'   # hochzählen, wenn racket3d.js oder ein Modell geändert wird
+V = '4'   # hochzählen, wenn racket3d.js oder ein Modell geändert wird
 T3D = {'en': ('View in 3D', 'Drag to rotate', 'Zoom', '3D view of the {l}'),
        'fr': ('Voir en 3D', 'Fais glisser pour tourner', 'Zoom', 'Vue 3D de la {l}'),
        'de': ('In 3D ansehen', 'Ziehen zum Drehen', 'Zoom', '3D-Ansicht des {l}')}
