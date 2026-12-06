@@ -5,12 +5,12 @@ WA = 'https://wa.me/41762914369?text=' + urllib.parse.quote('Hola Philip! Ich ko
 MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Littenstrasse+30+3970+Salgesch'
 URL = 'https://www.racketsacademy.ch/de/padel-oberwallis.html'
 TITLE = 'Padel im Oberwallis – Salgesch | Rackets Academy'
-DESC = 'Das grösste Padelzentrum im Wallis: 20 Min. ab Visp, 30 Min. ab Brig. Padel, Pickleball, Tennis, Spa und Bar in Salgesch, täglich 07:00–23:30.'
+DESC = 'Das grösste Padelzentrum im Wallis: 20 Min. ab Visp, 30 Min. ab Brig. Padel, Pickleball, Tennis, Spa und Bar in Salgesch; Plätze täglich 07:00–23:30.'
 FAC = [('🎾', 'Padel', '4 Plätze indoor, 2 outdoor', 'Täglich 07:00–23:30'),
        ('🏓', 'Pickleball', '3 Plätze indoor, Schlägermiete 2 CHF', 'Täglich 07:00–23:30'),
        ('🎾', 'Tennis', '2 Plätze indoor', 'Täglich 07:00–23:30'),
-       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Mo–Fr 14:00–22:00 · Sa–So 10:00–22:00'),
-       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 10:00–22:00 · Sa–So 10:00–20:00')]
+       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Täglich 07:00–23:00'),
+       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 08:00–22:00 · Sa–So 10:00–18:00')]
 MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute aus dem ganzen Wallis.', 'racketero.html'),
         ('🎓', 'Training auf Deutsch', 'Einzel- oder Gruppentrainings, mit deutschsprachigen Coaches in Salgesch.', 'training.html'),
         ('🎂', 'Kindergeburtstag', '2 Stunden Padel mit Coach und Mini-Turnier, bis 12 Kinder.', 'kids-birthday.html'),
