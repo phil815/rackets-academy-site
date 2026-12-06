@@ -9,8 +9,8 @@ DESC = 'Padel ab Visp in 20 Min.: 4 Indoor- + 2 Outdoor-Plätze in Salgesch, ab 
 FAC = [('🎾', 'Padel', '4 Plätze indoor, 2 outdoor', 'Täglich 07:00–23:30'),
        ('🏓', 'Pickleball', '3 Plätze indoor, Schlägermiete 2 CHF', 'Täglich 07:00–23:30'),
        ('🎾', 'Tennis', '2 Plätze indoor', 'Täglich 07:00–23:30'),
-       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Mo–Fr 14:00–22:00 · Sa–So 10:00–22:00'),
-       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 10:00–22:00 · Sa–So 10:00–20:00')]
+       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Täglich 07:00–23:00'),
+       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 08:00–22:00 · Sa–So 10:00–18:00')]
 MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute aus dem ganzen Wallis.', 'racketero.html'),
         ('🎓', 'Training auf Deutsch', 'Einzel- oder Gruppentrainings, mit deutschsprachigen Coaches in Salgesch.', 'training.html'),
         ('☀️', 'Feriencamps für Kinder', '6–14 Jahre, Januar, Februar, Ostern und Sommer — online buchen.', 'kids-camp.html'),

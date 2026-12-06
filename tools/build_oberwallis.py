@@ -9,8 +9,8 @@ DESC = 'Das grösste Padelzentrum im Wallis: 20 Min. ab Visp, 30 Min. ab Brig. P
 FAC = [('🎾', 'Padel', '4 Plätze indoor, 2 outdoor', 'Täglich 07:00–23:30'),
        ('🏓', 'Pickleball', '3 Plätze indoor, Schlägermiete 2 CHF', 'Täglich 07:00–23:30'),
        ('🎾', 'Tennis', '2 Plätze indoor', 'Täglich 07:00–23:30'),
-       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Mo–Fr 14:00–22:00 · Sa–So 10:00–22:00'),
-       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 10:00–22:00 · Sa–So 10:00–20:00')]
+       ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Täglich 07:00–23:00'),
+       ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 08:00–22:00 · Sa–So 10:00–18:00')]
 MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute aus dem ganzen Wallis.', 'racketero.html'),
         ('🎓', 'Training auf Deutsch', 'Einzel- oder Gruppentrainings, mit deutschsprachigen Coaches in Salgesch.', 'training.html'),
         ('🎂', 'Kindergeburtstag', '2 Stunden Padel mit Coach und Mini-Turnier, bis 12 Kinder.', 'kids-birthday.html'),

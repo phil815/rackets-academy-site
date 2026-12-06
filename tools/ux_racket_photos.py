@@ -18,9 +18,20 @@ D = os.environ.get('RACKET_DIR', 'images/rackets/')
 HEAD_W, TOP, BOTTOM_MAX, SIDE_H = 0.46, 0.09, 0.965, 0.80
 
 
+def backdrop_min(im):
+    """Hellster Kanal-Tiefstwert in einer Zeile ganz oben (1 %), mittig: 255 = weisser Grund, ~237 = beiger Kasten."""
+    w, h = im.size
+    return min(min(im.getpixel((x, int(h * 0.01)))) for x in range(int(w * .35), int(w * .65), 5))
+
+
 def bg_mask(im):
-    """255 = Hintergrund (heller, wenig gesättigter Bereich, der mit dem Rand verbunden ist)."""
-    light = Image.eval(im.convert('L'), lambda v: 255 if v >= 222 else 0)
+    """255 = Hintergrund (heller, wenig gesättigter Bereich, der mit dem Rand verbunden ist).
+    Bei weissem Grund streng (nur fast reines Weiss), sonst verschwinden weisse Rahmenteile (Guti 6.12.: Defy White).
+    Nur bei farbigem Grund (beiger Kasten) auch hellgraue/beige Töne."""
+    thr = 250 if backdrop_min(im) >= 248 else 222
+    r, g, b = im.split()
+    mn = ImageChops.darker(ImageChops.darker(r, g), b)
+    light = Image.eval(mn, lambda v: 255 if v >= thr else 0)
     lowsat = Image.eval(im.convert('HSV').split()[1], lambda v: 255 if v < 40 else 0)
     m = ImageChops.multiply(light, lowsat)
     w, h = m.size
@@ -95,7 +106,7 @@ def main(dry=False):
             skipped.append((name, why)); continue
         out, s, ox, oy = normalise(im, a)
         w = im.size[0]
-        if abs(s - 1) < 0.015 and abs(ox) <= w * 0.004 and abs(oy) <= w * 0.004:
+        if abs(s - 1) < 0.07 and abs(ox) <= w * 0.01 and abs(oy) <= w * 0.01:   # schon vereinheitlicht: nicht nochmals skalieren (Gegenleser G7)
             skipped.append((name, 'passt schon')); continue
         done.append((name, round(s, 2)))
         if dry:

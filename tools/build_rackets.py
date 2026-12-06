@@ -15,19 +15,19 @@ T = {
             test_btn='Book a test on WhatsApp', back='← Back to shop', wa="Hola! I'd like to test the {label}.",
             suffix=' – test & buy', similar='You might also like', brand_suffix=' | Rackets Academy', pickup='Pick up in Salgesch or Sion (next day) · or free shipping in 1–2 working days',
             avail='New 2027 collection · in store from {day}',
-            meta='{label} for {price} CHF at Rackets Academy in Valais. Test it for 10 CHF first — credited when you buy. Pick up in Salgesch or Sion or shipping by post.'),
+            meta="{label} for {price} CHF. Ships from Switzerland in 1–2 working days, no customs. Test it for 10 CHF first, credited when you buy. Pick up in Salgesch or Sion (Valais)."),
  'fr': dict(test_h="Teste-la d'abord", test_p="Loue cette raquette pour 10 CHF et joue un vrai match avec. Si tu l'achètes, on déduit les 10 CHF du prix — sans aucun risque.",
             facts=['Revendeur officiel {brand}', "Depuis la Suisse : prix en CHF, sans douane ni frais d'importation", "Retrait à Salgesch ou Sion, ou envoi gratuit par la Poste", 'Test à 10 CHF — déduit si tu achètes', "Retour sous 30 jours si neuve et dans l'emballage d'origine"],
             test_btn='Réserver un test sur WhatsApp', back='← Retour à la boutique', wa="Hola ! J'aimerais tester la {label}.",
             suffix=' – tester & acheter', similar='Tu aimeras aussi', brand_suffix=' | Rackets Academy', pickup='Retrait à Salgesch ou Sion (dès le lendemain) · ou envoi gratuit en 1–2 jours ouvrables',
             avail='Nouvelle collection 2027 · en magasin dès le {day}',
-            meta="{label} à {price} CHF à la Rackets Academy en Valais. Teste-la d'abord pour 10 CHF, déduits si tu achètes. Retrait à Salgesch ou Sion ou envoi par la Poste."),
+            meta="{label} à {price} CHF. Envoi depuis la Suisse en 1–2 jours ouvrables, sans douane. Teste-la d'abord pour 10 CHF, déduits si tu achètes. Retrait à Salgesch ou Sion (Valais)."),
  'de': dict(test_h='Erst testen', test_p='Miete dieses Racket für 10 CHF und spiel damit ein echtes Match. Kaufst du es, schreiben wir dir die 10 CHF gut — ganz ohne Risiko.',
             facts=['Offizieller {brand}-Händler', 'Aus der Schweiz: Preise in CHF, kein Zoll, keine Importgebühren', 'Abholung in Salgesch oder Sion, oder Gratis-Versand per Post', 'Test für 10 CHF — beim Kauf angerechnet', 'Rückgabe innert 30 Tagen, wenn neu und originalverpackt'],
             test_btn='Test per WhatsApp buchen', back='← Zurück zum Shop', wa='Hola! Ich möchte das {label} testen.',
             suffix=' – testen & kaufen', similar='Das könnte dir auch gefallen', brand_suffix=' | Rackets Academy', pickup='Abholung in Salgesch oder Sion (ab dem nächsten Tag) · oder Gratis-Versand in 1–2 Werktagen',
             avail='Neue Kollektion 2027 · im Laden ab {day}',
-            meta='{label} für {price} CHF bei der Rackets Academy im Wallis. Erst für 10 CHF testen, beim Kauf angerechnet. Abholung in Salgesch oder Sion oder Versand per Post.'),
+            meta="{label} für {price} CHF. Versand aus der Schweiz in 1–2 Werktagen, kein Zoll. Erst für 10 CHF testen, beim Kauf angerechnet. Abholung in Salgesch oder Sion (Wallis)."),
 }
 CARD_RE = re.compile(r'<div class="racket-card[^"]*">\n.*?\n      </div>\n', re.S)
 
@@ -103,7 +103,7 @@ def build(lang):
         # HD-Bilder (Guti 28.10.2026): bis zu 3 Ansichten, 1000 px für die Seite, 2000 px für Google
         gal = [n for n in (1, 2, 3) if os.path.exists('images/rackets/' + slug + '-' + str(n) + '.jpg')]
         img_dir = re.sub(r'[^/]*$', '', img_rel.split('?')[0])
-        gal_rel = [img_dir + slug + '-' + str(n) + '.jpg?v=4' for n in gal]
+        gal_rel = [img_dir + slug + '-' + str(n) + '.jpg?v=5' for n in gal]
         hd_abs = [BASE + 'images/rackets/hd/' + slug + '-' + str(n) + '.jpg' for n in gal if os.path.exists('images/rackets/hd/' + slug + '-' + str(n) + '.jpg')]
         page_top = top
         page_top = re.sub(r'<title>.*?</title>', '<title>' + html.escape(title, quote=False) + '</title>', page_top, flags=re.S)

@@ -5,7 +5,7 @@ Einbauen:         python3 tools/ux_racket_3d.py      (mehrfach ausführbar; buil
 Lädt erst auf Klick (racket3d.js, ohne Fremdbibliothek). Stile nur auf diesen Seiten, styles.css bleibt unberührt."""
 import re, os, glob, html
 
-V = '2'   # hochzählen, wenn racket3d.js oder ein Modell geändert wird
+V = '3'   # hochzählen, wenn racket3d.js oder ein Modell geändert wird
 T3D = {'en': ('View in 3D', 'Drag to rotate', 'Zoom', '3D view of the {l}'),
        'fr': ('Voir en 3D', 'Fais glisser pour tourner', 'Zoom', 'Vue 3D de la {l}'),
        'de': ('In 3D ansehen', 'Ziehen zum Drehen', 'Zoom', '3D-Ansicht des {l}')}
@@ -22,6 +22,7 @@ CSS = """<style id="r3d-css">
 .r3d-open{position:absolute; right:12px; bottom:12px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border-radius:999px; border:0; background:var(--blue); color:#fff; font:inherit; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,119,222,.28);}
 .r3d-open svg{width:20px; height:20px;}
 .r3d-open[hidden], .r3d-thumb[hidden]{display:none;}
+@media (max-width:600px){ .r3d-zoom{top:auto; bottom:68px;} }   /* Handy: Versand-Schild oben deckte den Zoom-Knopf ab (Gegenleser 6.12.) */
 .product-thumb.r3d-thumb{display:flex; align-items:center; justify-content:center; color:var(--blue); font-weight:800; font-size:18px;}
 </style>
 """
