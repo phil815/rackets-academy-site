@@ -5,7 +5,7 @@ WA = 'https://wa.me/41762914369?text=' + urllib.parse.quote('Hola Philip! Ich ko
 MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Littenstrasse+30+3970+Salgesch'
 URL = 'https://www.racketsacademy.ch/de/padel-visp.html'
 TITLE = 'Padel Visp & Brig – 6 Plätze ab 17 CHF, 20 Min. | Rackets Academy'
-DESC = 'Padel ab Visp in 20 Min.: 4 Indoor- + 2 Outdoor-Plätze in Salgesch, ab 17 CHF p. P., Kurse auf Deutsch, Leihschläger fürs 1. Spiel gratis. Täglich 07–23:30.'
+DESC = 'Padel ab Visp in 20 Min.: 4 Indoor- + 2 Outdoor-Plätze in Salgesch, ab 17 CHF p. P., Kurse auf Deutsch, Leihschläger ab 3 CHF. Täglich 07–23:30.'
 FAC = [('🎾', 'Padel', '4 Plätze indoor, 2 outdoor', 'Täglich 07:00–23:30'),
        ('🏓', 'Pickleball', '3 Plätze indoor, Schlägermiete 2 CHF', 'Täglich 07:00–23:30'),
        ('🎾', 'Tennis', '2 Plätze indoor', 'Täglich 07:00–23:30'),
@@ -17,7 +17,7 @@ MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute au
         ('🏔️', 'Padel im Oberwallis', 'Alles für Leuk, Raron, Gampel, Naters und Umgebung.', 'padel-oberwallis.html')]
 FAQ = [('Wo kann man in Visp Padel spielen?', 'In Visp selbst gibt es zwei Padelfelder in der Sportarena. Das grösste Padelzentrum im Wallis liegt 20 Minuten entfernt: die Rackets Academy in Salgesch mit 4 Indoor- und 2 Outdoor-Plätzen, Kursen, Spa und Bar, täglich 07:00–23:30.'),
        ('Wie komme ich von Visp nach Salgesch?', 'Mit dem Auto über die A9 in rund 20 Minuten, ab Brig in rund 30 Minuten. Parkplätze direkt vor der Halle. Mit dem Zug bis Leuk oder Salgesch.'),
-       ('Brauche ich einen eigenen Schläger?', 'Nein. Für dein erstes Spiel bekommst du einen Leihschläger gratis.'),
+       ('Brauche ich einen eigenen Schläger?', 'Nein. Miete einen im Club für 3, 5 oder 10 CHF (Einsteiger / Fortgeschritten / Profi), bezahlbar mit Twint.'),
        ('Gibt es Training auf Deutsch?', 'Ja, in Salgesch trainieren dich auch deutschsprachige Coaches — einzeln oder in der Gruppe.'),
        ('Was kostet Padel in Salgesch?', 'Ein 90-Minuten-Spiel indoor kostet 17 CHF pro Person Mo–Fr vor 17 Uhr und 20 CHF pro Person ab 17 Uhr und am Wochenende. Vor 17 Uhr ist es also günstiger — ideal bei Schichtarbeit, Teilzeit oder freien Nachmittagen.')]
 
@@ -32,7 +32,7 @@ def body():
     <p class="spa-kicker">Padel für Visp &amp; Brig · Salgesch</p>
     <h1>Padel für Visp und Brig — 20 Minuten nach Salgesch.</h1>
     <p class="lede">Das grösste Padelzentrum im Wallis: 6 Plätze, Kurse auf Deutsch, Spa und Bar — und die beste Padel-Community im Oberwallis.</p>
-    <div class="spa-chips"><span class="spa-chip">🚗 20 Min. ab Visp</span><span class="spa-chip">🚗 30 Min. ab Brig</span><span class="spa-chip">Ab 17 CHF pro Person</span><span class="spa-chip">Gratis Leihschläger fürs erste Spiel</span></div>
+    <div class="spa-chips"><span class="spa-chip">🚗 20 Min. ab Visp</span><span class="spa-chip">🚗 30 Min. ab Brig</span><span class="spa-chip">Ab 17 CHF pro Person</span><span class="spa-chip">Leihschläger ab 3 CHF</span></div>
     <div class="hero-actions">
       <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">Platz in Salgesch buchen</a>
       <a class="btn spa-cta-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp an Philip</a>
@@ -81,7 +81,7 @@ def body():
 <section class="spa-final" style="background-image:url('../images/photos/visp-player.webp'); background-position:center 30%;">
   <div class="spa-hero-shade"></div>
   <div class="wrap spa-final-inner">
-    <h2>Dein erstes Spiel? Der Schläger geht auf uns.</h2>
+    <h2>Dein erstes Spiel? Einen Schläger kannst du im Club mieten.</h2>
     <p>Buch auf Playtomic oder schreib Philip: +41 76 291 43 69</p>
     <div class="hero-actions" style="justify-content:center;">
       <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">Platz buchen</a>

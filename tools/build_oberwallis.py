@@ -16,7 +16,7 @@ MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute au
         ('🎂', 'Kindergeburtstag', '2 Stunden Padel mit Coach und Mini-Turnier, bis 12 Kinder.', 'kids-birthday.html'),
         ('📍', 'Padel für Visp & Brig', 'Anfahrt, Preise und Kurse für Spieler aus Visp und Brig.', 'padel-visp.html')]
 FAQ = [('Wo kann man im Oberwallis Padel spielen?', 'In der Rackets Academy in Salgesch — dem grössten Padelzentrum im Wallis, 20 Minuten von Visp und 30 Minuten von Brig. 4 Indoor- und 2 Outdoor-Plätze, täglich 07:00–23:30.'),
-       ('Brauche ich einen eigenen Schläger?', 'Nein. Für dein erstes Spiel bekommst du einen Leihschläger gratis.'),
+       ('Brauche ich einen eigenen Schläger?', 'Nein. Miete einen im Club für 3, 5 oder 10 CHF (Einsteiger / Fortgeschritten / Profi), bezahlbar mit Twint.'),
        ('Gibt es Training auf Deutsch?', 'Ja, in Salgesch trainieren dich auch deutschsprachige Coaches — einzeln oder in der Gruppe.'),
        ('Wann ist es am günstigsten?', 'Vor 17 Uhr spielst du günstiger — ideal bei Schichtarbeit, Teilzeit oder freien Nachmittagen.')]
 
@@ -31,7 +31,7 @@ def body():
     <p class="spa-kicker">Padel im Oberwallis · Salgesch</p>
     <h1>Das grösste Padelzentrum im Wallis.</h1>
     <p class="lede">Padel, Pickleball, Tennis, Spa und Bar — und die beste Community im Wallis. Gleich um die Ecke.</p>
-    <div class="spa-chips"><span class="spa-chip">🚗 20 Min. ab Visp</span><span class="spa-chip">🚗 30 Min. ab Brig</span><span class="spa-chip">Gratis Leihschläger fürs erste Spiel</span></div>
+    <div class="spa-chips"><span class="spa-chip">🚗 20 Min. ab Visp</span><span class="spa-chip">🚗 30 Min. ab Brig</span><span class="spa-chip">Leihschläger ab 3 CHF</span></div>
     <div class="hero-actions">
       <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">Platz in Salgesch buchen</a>
       <a class="btn spa-cta-ghost" href="{WA}" target="_blank" rel="noopener">WhatsApp an Philip</a>
@@ -80,7 +80,7 @@ def body():
 <section class="spa-final" style="background-image:url('../images/photos/oberwallis-player.webp'); background-position:center 30%;">
   <div class="spa-hero-shade"></div>
   <div class="wrap spa-final-inner">
-    <h2>Dein erstes Spiel? Der Schläger geht auf uns.</h2>
+    <h2>Dein erstes Spiel? Einen Schläger kannst du im Club mieten.</h2>
     <p>Buch auf Playtomic oder schreib Philip: +41 76 291 43 69</p>
     <div class="hero-actions" style="justify-content:center;">
       <a class="btn btn-green spa-cta" href="{PT}" target="_blank" rel="noopener">Platz buchen</a>
