@@ -78,14 +78,14 @@ T = {
   faq_h='Good to know',
   faq=[('Where does the Ski &Padel weekend take place?', 'At Rackets Academy in Salgesch, Valais (Switzerland). Padel, spa and lodging are in the same building; we ski where the conditions are best: Crans-Montana, Leukerbad, Grimentz-Zinal or the 4 Vallées, all within reach by car. Transport to the slopes is included.'),
        ('How do I get there from London, Paris or Berlin?', 'Fly to Geneva or Zurich. From Geneva Airport the train takes about 2.5 hours, from Zurich Airport about 3 hours. Salgesch station is a 15-minute walk from the Academy, and there is free parking if you come by car.'),
-       ('Can I join on my own?', 'Yes. An individual place costs 1\'199 CHF. Rooms are for two, so we pair you with another guest. Groups of 4 pay 999 CHF per person.'),
+       ('Can I join on my own?', 'Yes. An individual place costs 1\'274 CHF. Rooms are for two, so we pair you with another guest. Groups of 4 pay 1'074 CHF per person.'),
        ('What level do I need?', 'Skiing: confident parallel turns on all pistes, including red runs — there are no beginner lessons. Padel: Playtomic level 1.5 or higher, so you know the rules and can keep a rally going.'),
        ('What is included and what is not?', 'Included: 3-day ski pass for the resort of the day (Crans-Montana, Leukerbad, Grimentz-Zinal or 4 Vallées), rental skis, poles and boots, daily transport, padel sessions with a coach and a tournament, rental rackets, unlimited spa, 3 nights of lodging, breakfast and dinner. Not included: lunch on the slopes, drinks at the bar and travel to Salgesch.'),
        ('Is the lodging a hotel?', 'No. You stay in simple, sporty shared rooms for two at WYN Skillpark, right next to the courts and the spa. No hotel service, but an unbeatable location.')],
   title='Ski &amp;Padel Weekends Switzerland · Feb 2027 | Rackets Academy',
-  desc='Ski &amp;Padel weekends in Valais, 18–21 and 25–28 February 2027: 3 days skiing in the best Valais resorts, padel, spa, lodging and meals. 1199 CHF, groups of 4: 999 CHF per person.',
+  desc='Ski &amp;Padel weekends in Valais, 18–21 and 25–28 February 2027: 3 days skiing in the best Valais resorts, padel, spa, lodging and meals. 1274 CHF, groups of 4: 1'074 CHF per person.',
   h1='Ski &amp;Padel weekends in the Swiss Alps', lede='Skiing wherever the snow is best every morning, padel every afternoon, spa every evening. Two long weekends in February 2027 — 12 places each.',
-  chips=['Thu–Sun · 3 nights', '12 places per weekend', 'From 999 CHF'], cta='Choose your weekend',
+  chips=['Thu–Sun · 3 nights', '12 places per weekend', 'From 1'074 CHF'], cta='Choose your weekend',
   mon='Feb', dlabel='Thu {a} – Sun {b} Feb 2027', dsub='Thursday to Sunday · 3 nights · 3 ski days',
   book_h='Book your weekend', s1='1. Pick your weekend', s2='2. Individual, duo or crew of 4?',
   duo='Duo', duo_note='Two places, one room for the two of you. 2\'398 CHF total.',
@@ -120,14 +120,14 @@ T = {
   faq_h='Bon à savoir',
   faq=[('Où a lieu le week-end Ski &Padel ?', 'À la Rackets Academy à Salgesch, en Valais (Suisse). Padel, spa et logement sont dans le même bâtiment ; on skie là où les conditions sont les meilleures : Crans-Montana, Loèche-les-Bains, Grimentz-Zinal ou les 4 Vallées, toutes accessibles en voiture. Le transport aux pistes est inclus.'),
        ('Comment venir depuis Paris, Londres ou Berlin ?', 'En avion jusqu\'à Genève ou Zurich. Depuis l\'aéroport de Genève, le train met environ 2h30, depuis l\'aéroport de Zurich environ 3 heures. La gare de Salgesch est à 15 minutes à pied de l\'Academy, parking gratuit si tu viens en voiture.'),
-       ('Puis-je venir seul·e ?', 'Oui. Une place individuelle coûte 1\'199 CHF. Les chambres sont pour deux, on te met avec un autre participant. Les groupes de 4 paient 999 CHF par personne.'),
+       ('Puis-je venir seul·e ?', 'Oui. Une place individuelle coûte 1\'274 CHF. Les chambres sont pour deux, on te met avec un autre participant. Les groupes de 4 paient 1'074 CHF par personne.'),
        ('Quel niveau faut-il ?', 'Ski : virages parallèles sûrs sur toutes les pistes, y compris les rouges — pas de cours débutant. Padel : niveau Playtomic 1.5 ou plus, tu connais les règles et tu tiens un échange.'),
        ('Qu\'est-ce qui est inclus ou non ?', 'Inclus : forfait 3 jours pour la station du jour (Crans-Montana, Loèche-les-Bains, Grimentz-Zinal ou 4 Vallées), skis, bâtons et chaussures de location, transport quotidien, sessions de padel avec coach et tournoi, raquettes, spa illimité, 3 nuits, petit-déjeuner et souper. Non inclus : le dîner sur les pistes, les boissons au bar et le voyage jusqu\'à Salgesch.'),
        ('Le logement est-il un hôtel ?', 'Non. Tu dors dans des chambres simples et sportives pour deux au WYN Skillpark, juste à côté des terrains et du spa. Pas de service hôtelier, mais un emplacement imbattable.')],
   title='Week-end Ski &amp;Padel en Suisse · février 2027 | Rackets Academy',
-  desc='Week-ends Ski &amp;Padel en Valais, 18–21 et 25–28 février 2027 : 3 jours de ski dans les meilleures stations du Valais, padel, spa, logement et repas. 1199 CHF, groupe de 4 : 999 CHF par personne.',
+  desc='Week-ends Ski &amp;Padel en Valais, 18–21 et 25–28 février 2027 : 3 jours de ski dans les meilleures stations du Valais, padel, spa, logement et repas. 1274 CHF, groupe de 4 : 1'074 CHF par personne.',
   h1='Week-ends Ski &amp;Padel dans les Alpes suisses', lede='Ski le matin là où la neige est la meilleure, padel l\'après-midi, spa le soir. Deux longs week-ends en février 2027 — 12 places chacun.',
-  chips=['Jeu–dim · 3 nuits', '12 places par week-end', 'Dès 999 CHF'], cta='Choisir mon week-end',
+  chips=['Jeu–dim · 3 nuits', '12 places par week-end', 'Dès 1'074 CHF'], cta='Choisir mon week-end',
   mon='fév', dlabel='Jeu {a} – dim {b} février 2027', dsub='Du jeudi au dimanche · 3 nuits · 3 jours de ski',
   book_h='Réserve ton week-end', s1='1. Choisis ton week-end', s2='2. Individuel, duo ou bande de 4 ?',
   duo='Duo', duo_note='Deux places, une chambre pour vous deux. 2\'398 CHF au total.',
@@ -162,14 +162,14 @@ T = {
   faq_h='Gut zu wissen',
   faq=[('Wo findet das Ski &Padel Wochenende statt?', 'In der Rackets Academy in Salgesch, Wallis (Schweiz). Padel, Spa und Unterkunft sind im selben Gebäude; Skifahren dort, wo die Bedingungen am besten sind: Crans-Montana, Leukerbad, Grimentz-Zinal oder 4 Vallées, alles gut mit dem Auto erreichbar. Der Transport zur Piste ist inklusive.'),
        ('Wie komme ich aus Berlin, London oder Paris hin?', 'Flug nach Genf oder Zürich. Ab Flughafen Genf dauert die Zugfahrt rund 2,5 Stunden, ab Flughafen Zürich rund 3 Stunden. Der Bahnhof Salgesch liegt 15 Gehminuten von der Academy, mit dem Auto gibt es gratis Parkplätze.'),
-       ('Kann ich alleine mitkommen?', 'Ja. Ein Einzelplatz kostet 1\'199 CHF. Die Zimmer sind für zwei, wir teilen dich mit einem anderen Gast ein. 4er-Gruppen zahlen 999 CHF pro Person.'),
+       ('Kann ich alleine mitkommen?', 'Ja. Ein Einzelplatz kostet 1\'274 CHF. Die Zimmer sind für zwei, wir teilen dich mit einem anderen Gast ein. 4er-Gruppen zahlen 1'074 CHF pro Person.'),
        ('Welches Niveau brauche ich?', 'Ski: sicher parallel auf allen Pisten, auch auf roten — es gibt keinen Anfängerkurs. Padel: Playtomic-Level 1.5 oder höher, du kennst die Regeln und kannst einen Ballwechsel halten.'),
        ('Was ist inklusive, was nicht?', 'Inklusive: 3-Tages-Skipass für das jeweilige Skigebiet (Crans-Montana, Leukerbad, Grimentz-Zinal oder 4 Vallées), Mietski, Stöcke und Schuhe, täglicher Transport, Padel-Sessions mit Coach und Turnier, Rackets, unbegrenzt Spa, 3 Nächte, Frühstück und Abendessen. Nicht inklusive: Mittagessen auf der Piste, Getränke an der Bar und die Anreise nach Salgesch.'),
        ('Ist die Unterkunft ein Hotel?', 'Nein. Du schläfst in einfachen, sportlichen Zimmern für zwei im WYN Skillpark, direkt neben den Courts und dem Spa. Kein Hotelservice, dafür eine unschlagbare Lage.')],
   title='Ski &amp;Padel Wochenende Schweiz · Feb. 2027 | Rackets Academy',
-  desc='Ski &amp;Padel Wochenenden im Wallis, 18.–21. und 25.–28. Februar 2027: 3 Tage Skifahren in den besten Walliser Skigebieten, Padel, Spa, Unterkunft und Essen. 1199 CHF, 4er-Gruppe: 999 CHF pro Person.',
+  desc='Ski &amp;Padel Wochenenden im Wallis, 18.–21. und 25.–28. Februar 2027: 3 Tage Skifahren in den besten Walliser Skigebieten, Padel, Spa, Unterkunft und Essen. 1274 CHF, 4er-Gruppe: 1'074 CHF pro Person.',
   h1='Ski &amp;Padel Wochenenden in den Schweizer Alpen', lede='Morgens Skifahren, wo der Schnee am besten ist, nachmittags Padel, abends Spa. Zwei lange Wochenenden im Februar 2027 — je 12 Plätze.',
-  chips=['Do–So · 3 Nächte', '12 Plätze pro Wochenende', 'Ab 999 CHF'], cta='Wochenende wählen',
+  chips=['Do–So · 3 Nächte', '12 Plätze pro Wochenende', 'Ab 1'074 CHF'], cta='Wochenende wählen',
   mon='Feb', dlabel='Do {a}. – So {b}. Februar 2027', dsub='Donnerstag bis Sonntag · 3 Nächte · 3 Skitage',
   book_h='Wochenende buchen', s1='1. Wochenende wählen', s2='2. Einzelplatz, Duo oder 4er-Crew?',
   duo='Duo', duo_note='Zwei Plätze, ein gemeinsames Zimmer. 2\'398 CHF total.',
@@ -252,7 +252,7 @@ def body(t, pre):
         <input type="radio" name="pack" value="single" checked>
         <span class="camp-tile">
           <span class="camp-pack-name">{t['solo']}</span>
-          <span class="camp-pack-price">1'199 CHF <small>{t['pp']}</small></span>
+          <span class="camp-pack-price">1'274 CHF <small>{t['pp']}</small></span>
           <span class="camp-pack-note">{t['solo_note']}</span>
         </span>
       </label>
@@ -260,7 +260,7 @@ def body(t, pre):
         <input type="radio" name="pack" value="duo">
         <span class="camp-tile">
           <span class="camp-pack-name">{t['duo']}</span>
-          <span class="camp-pack-price">1'199 CHF <small>{t['pp']}</small></span>
+          <span class="camp-pack-price">1'274 CHF <small>{t['pp']}</small></span>
           <span class="camp-pack-note">{t['duo_note']}</span>
         </span>
       </label>
@@ -268,7 +268,7 @@ def body(t, pre):
         <input type="radio" name="pack" value="group4">
         <span class="camp-tile">
           <span class="camp-pack-name">{t['grp']}</span>
-          <span class="camp-pack-price">999 CHF <small>{t['pp']}</small></span>
+          <span class="camp-pack-price">1'074 CHF <small>{t['pp']}</small></span>
           <span class="camp-pack-note">{t['grp_note']} {t['grp_total']}.</span>
           <span class="camp-save">{t['save']}</span>
         </span>
@@ -394,8 +394,8 @@ for lang, t in T.items():
            'maximumAttendeeCapacity': 12, 'image': IMG + '96f05bf2d108.jpg', 'description': t['desc'].replace('&amp;', '&'),
            'location': {'@type': 'Place', 'name': 'Rackets Academy Salgesch', 'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'}},
            'organizer': {'@type': 'Organization', 'name': 'Rackets Academy', 'url': 'https://www.racketsacademy.ch/'},
-           'offers': [{'@type': 'Offer', 'price': '1199', 'priceCurrency': 'CHF', 'url': url + '#camp-book', 'availability': 'https://schema.org/InStock', 'validFrom': '2026-10-01'},
-                      {'@type': 'Offer', 'name': 'Group of 4 (per person)', 'price': '999', 'priceCurrency': 'CHF', 'url': url + '#camp-book', 'availability': 'https://schema.org/InStock', 'validFrom': '2026-10-01'}]}
+           'offers': [{'@type': 'Offer', 'price': '1274', 'priceCurrency': 'CHF', 'url': url + '#camp-book', 'availability': 'https://schema.org/InStock', 'validFrom': '2026-10-01'},
+                      {'@type': 'Offer', 'name': 'Group of 4 (per person)', 'price': '1074', 'priceCurrency': 'CHF', 'url': url + '#camp-book', 'availability': 'https://schema.org/InStock', 'validFrom': '2026-10-01'}]}
           for cid, a2, b2 in CAMPS]
     ev.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in t['faq']]})
     ev.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Rackets Academy', 'item': 'https://www.racketsacademy.ch/' + ('' if lang == 'en' else lang + '/')}, {'@type': 'ListItem', 'position': 2, 'name': 'Ski &Padel', 'item': url}]})
