@@ -13,9 +13,10 @@ for f, pre in [('shop.html', ''), ('fr/shop.html', '../'), ('de/shop.html', '../
            '.hero.shop-hero{background:linear-gradient(90deg, rgba(11,26,43,.94) 0%, rgba(11,26,43,.72) 42%, rgba(11,26,43,0) 72%), '
            "url('" + pre + "images/photos/shop-wilson-defy-wide.webp') right center/cover no-repeat #06070a;}\n"
            '@media (min-width:1440px){.hero.shop-hero{background-size:auto, auto 100%;}}\n'
-           '@media (min-width:821px) and (max-width:1199px){.hero.shop-hero{background-position:0 0, right -150px center;}}\n'
+           '@media (min-width:821px) and (max-width:1439px){.hero.shop-hero{background-position:0 0, right -150px center;} .hero.shop-hero .hero-inner{max-width:52%;}}\n'
+           '@media (min-width:821px) and (max-width:1099px){.hero.shop-hero{background-position:0 0, right -190px center;} .hero.shop-hero .hero-inner{max-width:47%;}}\n'
            '@media (max-width:820px){.hero.shop-hero{background:linear-gradient(180deg, rgba(11,26,43,.62) 0%, rgba(11,26,43,.88) 100%), '
-           "url('" + pre + "images/photos/shop-wilson-defy-tall.webp') center/cover no-repeat #06070a;}}\n"
+           "url('" + pre + "images/photos/shop-wilson-defy-tall.webp') center 28%/cover no-repeat #06070a;}}\n"
            '</style>\n')
     s2, n = re.subn(r'<section class="hero" style="[^"]*visp-player\.webp[^"]*">', '<section class="hero shop-hero">', s, count=1)
     assert n == 1, f
