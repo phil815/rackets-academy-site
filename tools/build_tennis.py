@@ -1,6 +1,7 @@
 """Tennis landing page (EN/FR/DE): tennis.html, built from the spa page shell (like build_pickleball.py).
 Facts (Phil 21.11.2026): indoor tennis in Salgesch only (none in Sion), from 15 CHF p.p., 20 min from Sion, 20 min from Visp;
 goal: be found for tennis everywhere between Sion and Brig. 2 indoor courts as in our Playtomic club text.
+Titel mit «20 min de Sion» (Wochenlauf 07.12.2026: «tennis sion» 61 Impr./28 T, Pos. 7,5; ehrlich: Tennis nur in Salgesch).
 Rerun: python3 tools/build_tennis.py (from repo root), then tools/ux_nav.py."""
 import re, json, urllib.parse
 SLUG = 'tennis.html'
@@ -9,7 +10,7 @@ PT = 'https://playtomic.com/clubs/rackets-academy-salgesch'
 WA_SA = '41772780115'
 IMG = 'images/photos/tennis-lesson.jpg'
 T = {
-'en': dict(title='Indoor tennis near Sierre, Valais – 2 courts from 15 CHF | Rackets Academy',
+'en': dict(title='Indoor tennis near Sierre, 20 min from Sion – 2 courts from 15 CHF | Rackets Academy',
   desc='Indoor tennis in Valais: 2 covered courts in Salgesch, 5 min from Sierre, 20 min from Sion and Visp, 30 min from Brig. From 15 CHF per person, book online, open daily 7:00–23:30.',
   kicker='Tennis Valais · Salgesch', h1='Indoor tennis in Valais — between Sion and Brig.',
   lede='Two covered courts in Salgesch, playable all year whatever the weather. 5 min from Sierre, 20 min from Sion, 20 min from Visp.',
@@ -32,7 +33,7 @@ T = {
      ('Can I play in the evening or on Sunday?', 'Yes. The hall is open every day from 7:00 to 23:30.')],
   more_h='More at Rackets Academy', more=[('🎾', 'Padel', 'The biggest padel centre in Valais.', 'index.html'), ('🏓', 'Pickleball', '3 indoor courts in the same hall.', 'pickleball.html'), ('🧖', 'Spa & sauna', 'Sauna, hammam and jacuzzi after the match.', 'spa-and-sauna.html')],
   final_h='Fancy a set?', final_p='Salgesch · 2 indoor courts · daily 7:00–23:30'),
-'fr': dict(title='Tennis indoor près de Sierre, Valais – 2 courts dès 15 CHF | Rackets Academy',
+'fr': dict(title='Tennis indoor près de Sierre, à 20 min de Sion – dès 15 CHF | Rackets Academy',
   desc='Tennis indoor en Valais : 2 courts couverts à Salgesch, à 5 min de Sierre, 20 min de Sion et de Viège, 30 min de Brigue. Dès 15 CHF par personne, réservation en ligne, ouvert tous les jours de 7h à 23h30.',
   kicker='Tennis Valais · Salgesch', h1='Le tennis indoor en Valais — entre Sion et Brigue.',
   lede='Deux courts couverts à Salgesch, jouables toute l’année par tous les temps. À 5 min de Sierre, 20 min de Sion, 20 min de Viège.',
@@ -55,7 +56,7 @@ T = {
      ('Peut-on jouer le soir ou le dimanche ?', 'Oui. La halle est ouverte tous les jours de 7h à 23h30.')],
   more_h='Aussi à la Rackets Academy', more=[('🎾', 'Padel', 'Le plus grand centre de padel du Valais.', 'index.html'), ('🏓', 'Pickleball', '3 courts indoor dans la même halle.', 'pickleball.html'), ('🧖', 'Spa & sauna', 'Sauna, hammam et jacuzzi après le match.', 'spa-and-sauna.html')],
   final_h='Envie d’un set ?', final_p='Salgesch · 2 courts couverts · tous les jours 7h–23h30'),
-'de': dict(title='Tennishalle Wallis bei Siders – 2 Hallenplätze ab 15 CHF | Rackets Academy',
+'de': dict(title='Tennishalle Wallis bei Siders, 20 Min. ab Sion – ab 15 CHF | Rackets Academy',
   desc='Tennishalle im Wallis: 2 Hallenplätze in Salgesch, 5 Min. ab Siders, 20 Min. ab Sion und Visp, 30 Min. ab Brig. Ab 15 CHF pro Person, online buchen, täglich 07:00–23:30 offen.',
   kicker='Tennis Wallis · Salgesch', h1='Tennishalle im Wallis — zwischen Sion und Brig.',
   lede='Zwei Hallenplätze in Salgesch, das ganze Jahr und bei jedem Wetter bespielbar. 5 Min. ab Siders, 20 Min. ab Sion, 20 Min. ab Visp.',
@@ -164,6 +165,7 @@ for lang, t in T.items():
     head = head.replace('spa-and-sauna.html', SLUG).replace(f'href="{SLUG}" class="active"', 'href="spa-and-sauna.html"')   # canonical/hreflang/lang menu -> this page; nav Spa link stays
     s = head + body(t, pre) + tail
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)   # Spa-Buchungsformular gibt es hier nicht
     s = re.sub(r'<title>.*?</title>', '<title>' + t['title'] + '</title>', s, count=1, flags=re.S)
     esc = lambda x: x.replace('"', '&quot;')
     for k in ['name="description"', 'property="og:description"']:

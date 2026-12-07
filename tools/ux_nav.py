@@ -54,6 +54,11 @@ def fix(path):
         else: s = re.sub(r'(<div class="footer-bottom">\s*)', lambda x: x.group(1) + more, s, count=1)
     # Footer Salgesch: Pickleball und Tennis als Links (Wochenlauf 23.11.2026, interne Links zu den Prio-Produkten)
     s = s.replace('<p>Padel · Pickleball · Tennis · Spa</p>', '<p>Padel · <a class="foot-sport" href="pickleball.html">Pickleball</a> · <a class="foot-sport" href="tennis.html">Tennis</a> · Spa</p>')
+    # Footer: «Padel» in beiden Standortzeilen verlinkt auf padel-valais.html (Wochenlauf 07.12.2026: nur 2 von 47 FR-Seiten verlinkten die Seite;
+    # «padel valais» Pos. 6,8, fr/padel-valais.html einzeln 22,6). Kein neues Element, nur das vorhandene Wort wird Link.
+    PV = '<a class="foot-sport" href="padel-valais.html">Padel</a>'
+    s = s.replace('<p>Padel · <a class="foot-sport" href="pickleball.html">', '<p>' + PV + ' · <a class="foot-sport" href="pickleball.html">')
+    s = re.sub(r'(<h4>Sion</h4><a [^>]*>[^<]*</a>)<p>Padel</p>', lambda m: m.group(1) + '<p>' + PV + '</p>', s)
     # Vorschaubilder (og:image, JSON-LD) bleiben JPG/PNG: nicht jede Plattform zeigt WebP
     def orig(m):
         base = m.group(2)
