@@ -149,7 +149,7 @@ STYLE = """<style id="spa-form-style">
 .cform input,.cform select{font:inherit;font-weight:400;font-size:1rem;padding:12px 14px;border:2px solid #d6e6f6;border-radius:14px;background:#fff;color:var(--ink);min-height:50px}
 .cform input:focus,.cform select:focus{outline:none;border-color:var(--blue)}
 .cform input[readonly]{background:#eef4fa;color:#4a5d72}
-.cform .opt{font-weight:400;opacity:.7}
+.cform .opt{font-weight:400;color:#4a5d72}
 .spa-sum{grid-column:1/-1;margin:4px 0 0;font-size:1.05rem;color:var(--ink)}
 .spa-sum b{color:var(--blue-dark);font-size:1.25rem}
 .spa-sum span{color:#5d7084;font-size:.9rem}
@@ -162,7 +162,7 @@ STYLE = """<style id="spa-form-style">
 .sb-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .sb-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .cform .sb-chip{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;background:#fff;border:2px solid #d6e6f6;border-radius:14px;padding:10px 8px;font-family:inherit;font-weight:700;font-size:1rem;color:var(--ink);line-height:1.2;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.cform .sb-chip small{font-weight:400;font-size:.8rem;color:#5d7084}
+.cform .sb-chip small{font-weight:400;font-size:.8rem;color:#4a5d72}
 .cform .sb-chip:hover{border-color:var(--blue)}
 .cform .sb-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cform .sb-chip[aria-checked="true"]{background:var(--blue,#0077de);border-color:var(--blue,#0077de);color:#fff}
@@ -183,7 +183,7 @@ STYLE = """<style id="spa-form-style">
 .spa-group a{text-decoration:underline}
 .cform-note{font-size:.8rem;color:#5d7084;margin-top:12px}
 .cform-ok{background:#eaffd9;border-radius:18px;padding:22px;font-weight:600;color:var(--ink)}
-.spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-decoration:underline}
+.spa-pt{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue-dark);text-decoration:underline}
 @media(max-width:560px){.cform{grid-template-columns:minmax(0,1fr)}}
 </style>"""
 

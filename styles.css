@@ -203,7 +203,7 @@ h2{font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:800; letter-spacing:-0.01
 }
 .price-table td{padding:14px; border-bottom:1px solid #e7edf5;}
 .price-table .lead{font-weight:700;}
-.price-table .sub{display:block; font-size:0.78rem; color:#4a90d9; font-weight:400;}
+.price-table .sub{display:block; font-size:0.78rem; color:#1d64b0; font-weight:400;}
 .badge-discount{
   display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
   width:104px; height:104px; border-radius:50%; background:var(--green); color:var(--blue-dark);
@@ -359,7 +359,7 @@ a.card-link.offer::after{
 
 /* scroll hint for horizontally-scrollable tables */
 .scroll-hint{
-  display:none; align-items:center; gap:6px; font-size:0.78rem; color:#4a90d9;
+  display:none; align-items:center; gap:6px; font-size:0.78rem; color:#1d64b0;
   margin-bottom:6px; font-weight:600;
 }
 @media (max-width:700px){
@@ -439,7 +439,7 @@ a.card-link.offer::after{
 .rating-block{text-align:center;}
 .rating-stars{display:block; color:#f5a623; font-size:1.3rem; letter-spacing:2px;}
 .rating-number{display:block; font-size:1.8rem; font-weight:800; color:var(--blue-dark); margin-top:2px;}
-.rating-count{display:block; font-size:0.82rem; color:var(--blue-dark); opacity:.7; margin-top:2px;}
+.rating-count{display:block; font-size:0.82rem; color:#4a5d72; margin-top:2px;}
 
 /* Shop page */
 .shop-form{margin-top:20px;}
@@ -650,7 +650,7 @@ a.card-link.offer::after{
 /* ---------- racket product pages + pop-up ---------- */
 .racket-link{display:block; width:100%; cursor:zoom-in;}
 .product-page{padding:28px 0 60px;}
-.product-back{display:inline-block; margin-bottom:18px; color:var(--blue-dark); font-weight:700; text-decoration:none;}
+.product-back{display:inline-block; padding:10px 0; margin-bottom:8px; color:var(--blue-dark); font-weight:700; text-decoration:none;}
 .product-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start;}
 @media (max-width:760px){ .product-grid{grid-template-columns:1fr; gap:18px;} }
 .racket-card.product-card{border:0; padding:0; background:var(--white); border-radius:18px;}
@@ -663,7 +663,7 @@ a.card-link.offer::after{
 .product-info h1{font-size:clamp(1.6rem,4vw,2.4rem); margin:4px 0 14px; color:var(--blue-dark);}
 .racket-card.product-buy{border:0; padding:0; background:none; align-items:flex-start; text-align:left;}
 .product-buy .racket-price, .pm-price{font-size:1.8rem; font-weight:800; color:var(--blue-dark);}
-.product-pickup{display:block; font-size:.85rem; opacity:.75; margin:2px 0 10px; color:var(--blue-dark);}
+.product-pickup{display:block; font-size:.85rem; margin:2px 0 10px; color:#4a5d72;}
 .product-buy .buy-btn, .pm-buy{max-width:320px; font-size:1rem; padding:13px 18px;}
 .product-test{margin-top:24px; background:var(--paper); border-radius:16px; padding:18px 20px;}
 .product-test h2, .product-test h3{margin:0 0 6px; font-size:1.15rem; color:var(--blue-dark);}
@@ -932,7 +932,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .camp-rules{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
 .camp-rule{background:var(--blue); color:#fff; border-radius:var(--radius-md); padding:24px;}
 .camp-rule h3{color:#fff; margin:0 0 10px; font-size:1.2rem;}
-.camp-rule p{margin:0; opacity:.95;}
+.camp-rule p{margin:0;}
 .camp-rule .camp-level{display:inline-block; background:var(--green); color:var(--blue-dark); font-weight:800; border-radius:8px; padding:4px 10px; margin:0 0 12px;}
 .camp-stay{margin-top:16px; border:2px dashed var(--blue); border-radius:var(--radius-md); padding:22px 24px; background:#fff;}
 .camp-stay h3{margin:0 0 8px; color:var(--blue-dark);}
@@ -1262,7 +1262,7 @@ details.card > summary{padding:10px 0; min-height:40px; box-sizing:border-box;}
   .nav-toggle-word .nt-bars b{background:#fff;}
   .nav-toggle-word em{color:#fff;}
   .navlinks{background:#0077de; border-top:0; padding:10px 24px 36px; min-height:calc(100vh - 140px); box-shadow:0 18px 30px rgba(11,26,43,.3);}
-  .navlinks a{color:#fff; font-size:1.55rem; font-weight:800; letter-spacing:-.01em; padding:17px 0; border-bottom:1px solid rgba(255,255,255,.28);}
+  .navlinks a{color:#fff; font-size:1.35rem; font-weight:800; letter-spacing:-.01em; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.28);}
   .navlinks a.active{color:#6ffd1d; border-bottom:1px solid rgba(255,255,255,.28);}
   .navlinks .nav-cta-mobile{color:#0b1a2b; font-size:1.1rem; letter-spacing:0; border-bottom:0; padding:16px; margin-top:22px;}
 }

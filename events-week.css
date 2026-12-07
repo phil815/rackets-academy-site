@@ -84,8 +84,8 @@ a.evw-card.theme-oakberry:focus-visible{outline-color:#fff;}
 
 .evw-note{font-size:.9rem; color:rgba(255,255,255,.85); margin:4px 0 0;}
 .evw-msg{background:rgba(255,255,255,.12); border-radius:20px; padding:20px 22px; font-size:1rem; line-height:1.5;}
-.evw-msg a{color:var(--evw-green); font-weight:800;}
-.evw-own{margin:24px 0 0; font-size:.95rem; color:rgba(255,255,255,.9);}
+.evw-msg a{color:#fff; font-weight:800; text-decoration:underline; text-decoration-color:var(--evw-green); text-underline-offset:3px;}
+.evw-own{margin:24px 0 0; font-size:.95rem; color:#fff;}
 .evw-own a{color:#fff; font-weight:700;}
 .evw-skel{height:150px; border-radius:22px; background:rgba(255,255,255,.12);}
 
