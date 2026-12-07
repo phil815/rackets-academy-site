@@ -222,6 +222,15 @@ for typ, Ppx in loops:
         yy = Ppx[:, 1]
         g = np.clip((yy - (grip_top - 30 * S)) / (60 * S), 0, 1)       # 0 Kopf .. 1 Griff
         b = (8.0 + g * 8.5) * px_mm
+        # Öffnung nah am Rand (Siux Pegasus: Seitenschlitze 10-16 px vom Rand): Rundung dort schmaler, sonst deckt sie die Öffnung zu
+        hp = [Q for t_, Q in loops if t_ != 'o']
+        if hp:
+            dmin = cv2.distanceTransform((1 - cv2.drawContours(np.zeros((H, W), np.uint8),
+                   [Q.astype(np.int32).reshape(-1, 1, 2) for Q in hp], -1, 1, -1)).astype(np.uint8), cv2.DIST_L2, 5)
+            d = dmin[np.clip(Ppx[:, 1].astype(int), 0, H - 1), np.clip(Ppx[:, 0].astype(int), 0, W - 1)]
+            if (d < b).any():                    # nur wo die Rundung die Öffnung wirklich erreicht
+                bc = np.where(d < 2.5 * b, np.minimum(b, 0.4 * d), b)
+                b = ndimage.minimum_filter1d(bc, 9, mode='wrap')
         steps = [0.0, 0.25, 0.5, 0.75, 1.0]
         shade = 0.92
     else:
