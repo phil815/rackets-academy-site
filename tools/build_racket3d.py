@@ -70,10 +70,13 @@ def circ_of(c):
     return a, (4 * math.pi * a / (p * p) if p else 0)
 # Helligkeit in den Löchern messen (Fotohintergrund): weisse Rahmenteile (ca. 242) dürfen nicht mit Herzöffnungen (255)
 # verschmelzen (Gegenleser 6.12.: offenes Herz bei Counter/Air zu, Löcher fehlten). Grund weiss -> Schwelle knapp darunter.
-cand, hs = find_cand(232)
-lv = [float(np.median(mn[cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1) > 0])) for c in hs
-      if circ_of(c)[1] > 0.68 and 500 * S * S < circ_of(c)[0] < 9000 * S * S]
-thr_hi = max(232, int(np.median(lv)) - 8) if lv else 232
+# Löcher im Foto meist reinweiss; bei manchen Fotos hellgrau (Wilson Defy: ca. 236) -> dann tiefer suchen
+for thr0 in (232, 220, 208):
+    cand, hs = find_cand(thr0)
+    lv = [float(np.median(mn[cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1) > 0])) for c in hs
+          if circ_of(c)[1] > 0.68 and 500 * S * S < circ_of(c)[0] < 9000 * S * S]
+    if len(lv) >= 5: break
+thr_hi = max(thr0, int(np.median(lv)) - 8) if lv else thr0
 # Herzöffnungen: bei reinweissem Fotogrund nur fast reines Weiss (weisse Rahmen liegen bei 242-250, Viper Technical)
 thr_t = 251 if lv and np.median(lv) >= 253 else thr_hi
 cand_hi, hs_hi = find_cand(thr_hi)
@@ -120,6 +123,16 @@ if r_med:
             if np.mean(ring_in) > 0.35: continue
             if all(math.hypot(cx - hx_, cy - hy_) > 1.5 * r_med for hx_, hy_ in have):
                 holes.append(('c', ring(cx, cy, r_med))); have.append(np.array([cx, cy]))
+# dritter Durchgang: Loch in weisser Fläche (Blade LS Rosa: Loch im weissen W) trennt sich erst auf reinem Weiss
+for c in (list(hs_hi) + list(hs_t)) if r_med else []:
+    a, circ = circ_of(c)
+    (cx, cy), r = cv2.minEnclosingCircle(c)
+    if cy > ty + 1.1 * head_w: continue
+    if circ > 0.68 and 500 * S * S <= a < 9000 * S * S: rad = math.sqrt(a / math.pi) * 1.04
+    elif 0.75 * r_med <= r <= 1.3 * r_med and a / (math.pi * r * r) > 0.6: rad = min(r, 1.1 * r_med)
+    else: continue
+    if all(math.hypot(cx - hx_, cy - hy_) > 1.5 * r_med for hx_, hy_ in have):
+        holes.append(('c', ring(cx, cy, rad))); have.append(np.array([cx, cy]))
 def t_ok(c, amin):
     a, circ = circ_of(c)
     solid_r = a / max(cv2.contourArea(cv2.convexHull(c)), 1)
@@ -141,6 +154,16 @@ def sym_of(c):
     return float(cand_ht[ys_[ok], mx[ok]].mean()) if ok.any() else 0.0
 rej_t = [c for c in t_list if sym_of(c) < 0.6]   # verworfene Stege: in der Textur nicht als Loch auffüllen (Gegenleser 7.12. G1)
 t_list = [c for c in t_list if sym_of(c) >= 0.6]
+# kleine Öffnungen im Herz (Siux Fenix: Seitendreiecke): nur wenn glatt gefüllt und deutlich spiegelgleich
+for c in hs_hi:
+    a, circ = circ_of(c)
+    (cx, cy), _ = cv2.minEnclosingCircle(c)
+    if cy < ty + 0.95 * head_w or circ <= 0.12 or (circ > 0.68 and a < 9000 * S * S): continue
+    if any(c is q for q in t_list): continue
+    if any(cv2.pointPolygonTest(q, (float(cx), float(cy)), False) >= 0 for q in t_list): continue
+    sol = a / max(cv2.contourArea(cv2.convexHull(c)), 1)
+    if a > 1000 * S * S and sol > 0.8 and sym_of(c) >= 0.75:
+        t_list.append(c)
 for c in t_list:                             # Öffnungen im Herz
     holes.append(('t', c[:, 0, :].astype(np.float64)))
 # Kreise, die in einer Herzöffnung liegen oder sie berühren, sind keine eigenen Löcher
