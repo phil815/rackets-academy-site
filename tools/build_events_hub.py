@@ -25,11 +25,11 @@ CARDS = [
 ]
 # Prices (Phil, 07.10.2026). Per person unless stated otherwise.
 PRICE = {
- 'en': {'nto24': '249 CHF', 'dine': 'from 59 CHF', 'ski': 'from 1'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
+ 'en': {'nto24': '249 CHF', 'dine': 'from 59 CHF', 'ski': 'from 1\'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
         'paella': '35 CHF', 'wine': '35 CHF', 'beer': '50 CHF', 'fitness': '30 CHF', 'swiss': '45 CHF', 'rivella': '30 CHF · sign-up for 2027 opens in January'},
- 'fr': {'nto24': '249 CHF', 'dine': 'dès 59 CHF', 'ski': 'dès 1'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
+ 'fr': {'nto24': '249 CHF', 'dine': 'dès 59 CHF', 'ski': 'dès 1\'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
         'paella': '35 CHF', 'wine': '35 CHF', 'beer': '50 CHF', 'fitness': '30 CHF', 'swiss': '45 CHF', 'rivella': '30 CHF · inscriptions 2027 en janvier'},
- 'de': {'nto24': '249 CHF', 'dine': 'ab 59 CHF', 'ski': 'ab 1'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
+ 'de': {'nto24': '249 CHF', 'dine': 'ab 59 CHF', 'ski': 'ab 1\'074 CHF', 'racketero': '30 CHF', 'rackemix': '30 CHF', 'pickle': '10 CHF',
         'paella': '35 CHF', 'wine': '35 CHF', 'beer': '50 CHF', 'fitness': '30 CHF', 'swiss': '45 CHF', 'rivella': '30 CHF · Anmeldung 2027 ab Januar'},
 }
 PP = {'en': 'per person', 'fr': 'par personne', 'de': 'pro Person'}
