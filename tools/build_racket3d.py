@@ -139,6 +139,7 @@ def sym_of(c):
     ys_, xs_ = np.nonzero(cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1))
     mx = np.array([2 * ax(y) - x for y, x in zip(ys_, xs_)]); ok = (mx >= 0) & (mx < W)
     return float(cand_ht[ys_[ok], mx[ok]].mean()) if ok.any() else 0.0
+rej_t = [c for c in t_list if sym_of(c) < 0.6]   # verworfene Stege: in der Textur nicht als Loch auffüllen (Gegenleser 7.12. G1)
 t_list = [c for c in t_list if sym_of(c) >= 0.6]
 for c in t_list:                             # Öffnungen im Herz
     holes.append(('t', c[:, 0, :].astype(np.float64)))
@@ -147,6 +148,7 @@ tc = [P.astype(np.float32).reshape(-1, 1, 2) for t, P in holes if t == 't']
 holes = [(t, P) for t, P in holes if t == 't' or all(
     cv2.pointPolygonTest(q, (float(P[:, 0].mean()), float(P[:, 1].mean())), True) < -1.2 * max(r_med, 1) for q in tc)]
 cand = cand_hi | cand_t | cv2.drawContours(np.zeros((H, W), np.uint8), [c for c in hs if circ_of(c)[0] < 9000 * S * S], -1, 1, -1)
+cand &= 1 - cv2.drawContours(np.zeros((H, W), np.uint8), rej_t, -1, 1, -1)
 
 def smooth_closed(P, n_out, sigma):
     """Geschlossene Kurve gleichmässig abtasten und glätten."""
