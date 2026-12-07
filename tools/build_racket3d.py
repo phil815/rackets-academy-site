@@ -286,7 +286,9 @@ out = dict(n=int(len(V)), t=int(len(I)),
 json.dump(out, open(f'{out_dir}/{slug}.json', 'w'), separators=(',', ':'))
 
 # ---------- Textur: Hintergrund und Löcher mit nächster Schlägerfarbe füllen ----------
-keep = cv2.erode(fill, k(17)) & (1 - cv2.dilate(cand, k(9)))
+# nur echte Löcher auffüllen, nicht jede helle Fläche (Gegenleser 7.12. R2: weisser SIUX-Schriftzug zerstört)
+holes_m = cv2.drawContours(np.zeros((H, W), np.uint8), [P.astype(np.int32).reshape(-1, 1, 2) for _, P in holes], -1, 1, -1)
+keep = cv2.erode(fill, k(17)) & (1 - cv2.dilate(holes_m, k(15)))
 band = fill & (1 - cv2.erode(fill, k(75)))                    # Randzone: helle Stellen sind Seitenschrift/Reflexe, nicht die Fläche
 # nur wo der Rand selbst dunkel ist; weisse Rahmen, Herzstege und Griffe bleiben weiss (Gegenleser 6.12.: grau verschmiert)
 local = cv2.blur(np.where(fill > 0, mn, 0).astype(np.float32), (int(121 * S) | 1,) * 2) / np.maximum(cv2.blur(fill.astype(np.float32), (int(121 * S) | 1,) * 2), 1e-3)
