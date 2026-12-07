@@ -1,12 +1,15 @@
 """Baut aus dem Frontfoto eines Schlägers ein 3D-Modell (Umriss + Löcher + Dicke) fürs Web.
-Aufruf: python build_racket3d.py <front.jpg> <out_dir> <slug>
-Ergebnis: <slug>.json (Netz, base64) und <slug>.webp (Textur 1024 px)."""
+Aufruf: python build_racket3d.py <front.jpg> <out_dir> <slug> [<rueckseite.jpg>]
+Ergebnis: <slug>.json (Netz, base64) und <slug>.webp (Textur 1024 px).
+Mit Rückseitenfoto (Schläger hinten anders gestaltet, z. B. Viper Lebron): Textur 2048 x 1024,
+links Vorderseite, rechts Rückseite; ohne bleibt die Rückseite die gespiegelte Vorderseite."""
 import sys, json, base64, math
 import numpy as np, cv2
 from scipy import ndimage
 import mapbox_earcut as earcut
 
 src, out_dir, slug = sys.argv[1:4]
+back_src = sys.argv[4] if len(sys.argv) > 4 else None
 img = cv2.imread(src)                       # BGR
 H, W = img.shape[:2]
 S = W / 2000.0                              # Pixelmasse unten gelten für 2000 px
@@ -278,6 +281,9 @@ scale = bh / 2.0                              # Modell auf [-1,1] in der Länge
 pos = np.clip(np.round(V[:, :3] / scale * 32767), -32767, 32767).astype('<i2')
 nrm = V[:, 3:6] / (np.linalg.norm(V[:, 3:6], axis=1, keepdims=True) + 1e-9)
 nb = np.c_[np.round(nrm * 127), np.round(V[:, 8] * 127)].astype('i1')
+if back_src:                                 # Atlas: Vorderseite links, Rückseite rechts (Rückseitenfoto liegt gespiegelt auf dem Frontfoto)
+    u = u / 2.0
+    u[nV:] = 0.5 + ((-V[nV:, 6] + cx_axis) / W) / 2.0
 uv = np.clip(np.round(np.c_[u, v] * 65535), 0, 65535).astype('<u2')
 assert len(V) < 65536, len(V)
 out = dict(n=int(len(V)), t=int(len(I)),
@@ -296,6 +302,36 @@ keep &= 1 - (band & (mn > 150) & (local < 120)).astype(np.uint8)
 _, (iy, ix) = ndimage.distance_transform_edt(keep == 0, return_indices=True)
 tex = img[iy, ix]
 tex = cv2.resize(tex, (1024, 1024), interpolation=cv2.INTER_AREA)
+if back_src:
+    bimg = cv2.flip(cv2.resize(cv2.imread(back_src), (W, H), interpolation=cv2.INTER_AREA), 1)
+    def head_mask(im):
+        b = (im.min(axis=2) > 243).astype(np.uint8)
+        _, lb = cv2.connectedComponents(b, connectivity=4)
+        bd = set(np.unique(np.concatenate([lb[0], lb[-1], lb[:, 0], lb[:, -1]]))) - {0}
+        sm = cv2.morphologyEx((1 - np.isin(lb, list(bd))).astype(np.uint8), cv2.MORPH_CLOSE, k(61))
+        yy, xx = np.nonzero(sm); t_ = yy.min()
+        rw = [(y, np.nonzero(sm[y])[0]) for y in range(t_, t_ + int((yy.max() - t_) * 0.5), 3)]
+        y_, r_ = max(((y, r) for y, r in rw if len(r)), key=lambda q: q[1].max() - q[1].min())
+        w_ = r_.max() - r_.min(); sm[int(t_ + 1.0 * w_):] = 0    # nur Kopf: Griff und Schlaufe hängen verschieden
+        return sm, t_, w_, (r_.max() + r_.min()) / 2.0
+    mf, tf, wf, af = head_mask(img); mb, tb, wb, ab = head_mask(bimg)
+    sc = 4.0                                  # Ausrichtung auf verkleinerten Masken
+    small = lambda m: cv2.GaussianBlur(cv2.resize(m.astype(np.float32), (int(W / sc), int(H / sc))), (0, 0), 3)
+    s_ = wb / wf
+    warp = np.array([[s_, 0, (ab - af * s_) / sc], [0, s_, (tb - tf * s_) / sc]], np.float32)
+    _, warp = cv2.findTransformECC(small(mf), small(mb), warp, cv2.MOTION_AFFINE,
+                                   (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    warp[:, 2] *= sc
+    bal = cv2.warpAffine(bimg, warp, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=(255, 255, 255))
+    mbal = cv2.warpAffine(mb, warp, (W, H), flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP)
+    iou = (mf & mbal).sum() / max((mf | mbal).sum(), 1)
+    print('rueckseite: Kopf-Deckung', round(float(iou), 3))
+    bmn = bal.min(axis=2)
+    # Löcher liegen nach dem Ausrichten übereinander; nur reinweisse Flecken an den Löchern zusätzlich weg, weisse Schrift bleibt
+    near = cv2.dilate(holes_m, k(21))          # Löcher vorne/hinten nach Ausrichtung ≤ 3 px versetzt (Lebron)
+    keepb = keep & (1 - ((bmn > 245) & (near > 0)).astype(np.uint8))
+    _, (iy, ix) = ndimage.distance_transform_edt(keepb == 0, return_indices=True)
+    tex = np.hstack([tex, cv2.resize(bal[iy, ix], (1024, 1024), interpolation=cv2.INTER_AREA)])
 cv2.imwrite(f'{out_dir}/{slug}.webp', tex, [cv2.IMWRITE_WEBP_QUALITY, 84])
 
 # Kontrolle
