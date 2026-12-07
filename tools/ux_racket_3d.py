@@ -1,6 +1,7 @@
 """3D-Ansicht auf Schläger-Seiten (Guti 1.12.2026, Test).
 Erscheint auf jeder Produktseite, für die images/rackets/3d/<modell>.json existiert (EN/FR/DE).
 Modell erzeugen:  python tools/build_racket3d.py images/rackets/hd/<modell>-1.jpg images/rackets/3d <modell>
+                  Hinten anders gestaltet (z. B. babolat-viper-2026-lebron): Rückseitenfoto als 4. Argument, z. B. images/rackets/hd/<modell>-3.jpg
 Einbauen:         python3 tools/ux_racket_3d.py      (mehrfach ausführbar; build_rackets.py ruft patch() selbst auf)
 Lädt erst auf Klick (racket3d.js, ohne Fremdbibliothek). Stile nur auf diesen Seiten, styles.css bleibt unberührt."""
 import re, os, glob, html

@@ -326,6 +326,8 @@ if back_src:
     mbal = cv2.warpAffine(mb, warp, (W, H), flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP)
     iou = (mf & mbal).sum() / max((mf | mbal).sum(), 1)
     print('rueckseite: Kopf-Deckung', round(float(iou), 3))
+    if iou < 0.97:                           # Foto passt nicht sauber (schräg, anderer Ausschnitt): lieber gespiegelte Vorderseite
+        sys.exit('Rückseitenfoto deckt den Kopf nicht genug (< 0.97), Modell ohne Rückseitenfoto bauen')
     bmn = bal.min(axis=2)
     # Löcher liegen nach dem Ausrichten übereinander; nur reinweisse Flecken an den Löchern zusätzlich weg, weisse Schrift bleibt
     near = cv2.dilate(holes_m, k(21))          # Löcher vorne/hinten nach Ausrichtung ≤ 3 px versetzt (Lebron)
