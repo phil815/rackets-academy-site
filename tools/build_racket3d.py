@@ -132,6 +132,14 @@ for c in hs_t:
     (cx, cy), _ = cv2.minEnclosingCircle(c)
     if any(cv2.pointPolygonTest(q, (float(cx), float(cy)), False) >= 0 for q in t_list): continue
     t_list.append(c)
+# Herzöffnungen sind spiegelgleich zur Achse (mittig oder als Paar). Ein heller Steg auf nur einer Seite ist keine
+# Öffnung (Gegenleser 6.12., Viper Counter: Steg links 0.22, echte Öffnungen aller Modelle 0.83-1.0)
+cand_ht = (cand_hi | cand_t) > 0
+def sym_of(c):
+    ys_, xs_ = np.nonzero(cv2.drawContours(np.zeros((H, W), np.uint8), [c], -1, 1, -1))
+    mx = np.array([2 * ax(y) - x for y, x in zip(ys_, xs_)]); ok = (mx >= 0) & (mx < W)
+    return float(cand_ht[ys_[ok], mx[ok]].mean()) if ok.any() else 0.0
+t_list = [c for c in t_list if sym_of(c) >= 0.6]
 for c in t_list:                             # Öffnungen im Herz
     holes.append(('t', c[:, 0, :].astype(np.float64)))
 # Kreise, die in einer Herzöffnung liegen oder sie berühren, sind keine eigenen Löcher
