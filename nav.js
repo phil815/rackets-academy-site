@@ -953,6 +953,13 @@ document.addEventListener('submit', function (e) {
     if (alt) alt.addEventListener('click', function () {
       raPixel('AddPaymentInfo', { value: Number(j.amount) || 0, currency: 'CHF', content_name: 'sumup_hosted' });
     });
+    function onPaid() {
+      pane.innerHTML = raPaidHtml(!!form.querySelector('input[name="formType"][value="spa"]'));
+      var pref = j.ref || j.id; // same id as the ?paid=<ref> return from the SumUp page -> no double count
+      if (typeof gtag === 'function') gtag('event', 'purchase', { value: Number(j.amount) || 0, currency: 'CHF', transaction_id: pref });
+      raPixel('Purchase', { value: Number(j.amount) || 0, currency: 'CHF' }, false, pref);
+      try { localStorage.setItem('ra_paid_' + pref, '1'); } catch (x) {}
+    }
     loadSdk(function () {
       try {
         window.SumUpCard.mount({
@@ -962,16 +969,26 @@ document.addEventListener('submit', function (e) {
           currency: 'CHF',
           amount: j.amount ? String(j.amount) : undefined,
           onResponse: function (type, body) {
-            if (type === 'success') {
-              pane.innerHTML = raPaidHtml(!!form.querySelector('input[name="formType"][value="spa"]'));
-              var pref = j.ref || j.id; // same id as the ?paid=<ref> return from the SumUp page -> no double count
-              if (typeof gtag === 'function') gtag('event', 'purchase', { value: Number(j.amount) || 0, currency: 'CHF', transaction_id: pref });
-              raPixel('Purchase', { value: Number(j.amount) || 0, currency: 'CHF' }, false, pref);
-              try { localStorage.setItem('ra_paid_' + pref, '1'); } catch (x) {}
-            } else if (type === 'fail' || type === 'error') {
-              var n = pane.querySelector('.pay-note') || document.createElement('p');
-              n.className = 'pay-note'; n.textContent = M.fail;
-              pane.insertBefore(n, pane.querySelector('#sumup-card'));
+            if (type === 'success') onPaid();
+            else if (type === 'fail' || type === 'error') {
+              // 09.12.2026: Nach fail/error zurück zum Formular (Angaben bleiben stehen); «Bezahlen» legt dann einen
+              // neuen Checkout an. Der alte kann bei SumUp offen bleiben, checkPendingOrders prüft ihn weiter.
+              // Vorher beim Shop nachfragen: «error» heisst nicht sicher, dass nichts bezahlt wurde (Gegenleser G1).
+              var back = function () {
+                pane.remove();
+                form.style.display = '';
+                var b = form.querySelector('button[type="submit"]');
+                if (b) { b.disabled = false; b.textContent = b.dataset.label || b.textContent; }
+                var n = form.querySelector('.checkout-error') || document.createElement('p');
+                n.className = 'checkout-error'; n.textContent = M.fail;
+                form.appendChild(n);
+                (b || n).scrollIntoView({ block: 'center', behavior: 'smooth' });
+              };
+              if (!j.ref || typeof RA_SHOP_URL === 'undefined') return back();
+              fetch(RA_SHOP_URL + '?action=status&ref=' + encodeURIComponent(j.ref))
+                .then(function (r) { return r.json(); })
+                .then(function (s) { if (s && s.ok && s.status === 'PAID') onPaid(); else back(); })
+                .catch(back);
             }
           }
         });
