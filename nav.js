@@ -929,6 +929,17 @@ document.addEventListener('submit', function (e) {
   }[L] || null;
   if (!M) return;
   var SDK = 'https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js';
+  // Google Pay im SumUp-Kartenfeld (09.12.2026). Händler-Nummer aus der Google Pay & Wallet Console.
+  // Bis Google die Website freigibt nur sichtbar mit #sumup-widget:google-pay-demo-mode oder #gpay-test in der Adresse
+  // (merkt sich das im Browser). Nach der Freigabe GPAY_LIVE = true setzen.
+  var GPAY = { merchantId: 'BCR2DN6D7LW237SV', merchantName: 'Rackets Academy' }, GPAY_LIVE = false;
+  function gpayOn() {
+    if (GPAY_LIVE) return true;
+    try {
+      if (/google-pay-demo-mode|gpay-test/.test(location.hash)) localStorage.setItem('ra_gpay', '1');
+      return localStorage.getItem('ra_gpay') === '1';
+    } catch (x) { return false; }
+  }
 
   function loadSdk(cb, fail) {
     if (window.SumUpCard) return cb();
@@ -962,7 +973,7 @@ document.addEventListener('submit', function (e) {
     }
     loadSdk(function () {
       try {
-        window.SumUpCard.mount({
+        var cfg = {
           id: 'sumup-card',
           checkoutId: j.id,
           locale: M.loc,
@@ -991,7 +1002,9 @@ document.addEventListener('submit', function (e) {
                 .catch(back);
             }
           }
-        });
+        };
+        if (gpayOn()) cfg.googlePay = GPAY;
+        window.SumUpCard.mount(cfg);
       } catch (x) { window.location.href = j.url; }
     }, function () { window.location.href = j.url; });
   }
