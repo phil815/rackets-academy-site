@@ -173,7 +173,7 @@
   <span class="ball b1"></span><span class="ball b2"></span><span class="ball b3"></span>
   <div class="wrap hero-inner">
     <h1>Gift vouchers</h1>
-    <p class="lede">Give a game of padel, a course or a racket. You get the voucher by e-mail right after payment.</p>
+    <p class="lede">Give padel, spa, coaching or a racket. You get the voucher by e-mail right after payment.</p>
   </div>
 </section>
 
@@ -183,78 +183,262 @@
   </div>
 </section>
 
-<section id="vouchers" class="shop-panel active">
-  <div class="wrap" style="max-width:600px;">
-    <h2>Gift Vouchers</h2>
-    <p class="section-lede">Give a game of padel. One voucher covers one person for one game at any time, evenings and weekends included (worth 20 CHF). You get it by email; it is redeemed as a code when booking in Playtomic. Choose your pack:</p>
+<section id="vouchers" class="shop-panel active gv" style="padding-top:4px;">
+<style>
+.gv .wrap{max-width:1180px;}
+.gv-grid{grid-template-columns:repeat(4,1fr);gap:14px;}
+.gv-card{position:relative;padding:0 0 14px;border:2px solid #d7e0ea;overflow:hidden;}
+.gv-card .racket-photo{aspect-ratio:4/3;object-fit:cover;border-radius:0;margin:0 0 8px;}
+.gv-card .sv3-brand,.gv-card .racket-model,.gv-card .racket-variant{padding:0 12px;}
+.gv-card .racket-model{font-size:1.05rem;}
+.gv-card .racket-variant{font-size:.85rem;}
+.gv-card .racket-price{font-size:1.5rem;margin-top:6px;}
+.gv-card .racket-price small{font-size:.8rem;font-weight:700;}
+.gv-anchor{font-size:.85rem;min-height:1.3em;display:block;}
+.gv-anchor s{opacity:.6;} .gv-anchor b{color:#0a7a2f;}
+.gv-card .buy-btn{width:calc(100% - 24px);margin:10px 12px 0;}
+/* Farbstufen: weiss < hellblau < blau < navy */
+.gv-card.low{background:#e6f1fc;border-color:#bcd9f5;}
+.gv-card.mid{background:var(--blue);border-color:var(--blue);}
+.gv-card.top{background:#0b1a2b;border-color:#0b1a2b;}
+.gv-card.mid .sv3-brand,.gv-card.mid .racket-model,.gv-card.mid .racket-variant,.gv-card.mid .racket-price,.gv-card.mid .gv-anchor,
+.gv-card.top .sv3-brand,.gv-card.top .racket-model,.gv-card.top .racket-variant,.gv-card.top .racket-price,.gv-card.top .gv-anchor{color:#fff;}
+.gv-card.mid .gv-anchor b,.gv-card.top .gv-anchor b,.gv-card.top .racket-price{color:var(--green);}
+.gv-badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--green);color:#0b1a2b;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px;}
+.gv-card.top .gv-badge{background:#fff;}
+.gv-q{margin-top:6px;padding:4px 8px;border-radius:8px;border:1.5px solid #d7e0ea;font:inherit;font-size:.85rem;}
+.gv-amt{width:90px;font:inherit;font-size:1.1rem;font-weight:800;padding:2px 6px;border:1.5px solid #bcd9f5;border-radius:8px;}
+@media (max-width:900px){.gv-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:600px){
+  .gv-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .gv-card{padding-bottom:10px;}
+  .gv-card .sv3-brand,.gv-card .racket-model,.gv-card .racket-variant{padding:0 8px;}
+  .gv-card .racket-model{font-size:.9rem;}
+  .gv-card .racket-variant{font-size:.74rem;}
+  .gv-card .racket-price{font-size:1.15rem;}
+  .gv-anchor{font-size:.72rem;}
+  .gv-card .buy-btn{width:calc(100% - 16px);margin:8px 8px 0;}
+  .gv-badge{font-size:.66rem;padding:3px 8px;top:6px;left:6px;}
+}
+</style>
 
-    <div class="shop-options" id="voucher-options">
-      <label class="shop-option">
-        <input type="radio" name="bundle" value="1x20" data-price="20" data-qty="1" checked>
-        <span class="shop-option-body"><strong>1×</strong><span>20 CHF</span></span>
-      </label>
-      <label class="shop-option">
-        <input type="radio" name="bundle" value="5x20" data-price="100" data-qty="5">
-        <span class="shop-option-body"><strong>5×</strong><span>100 CHF</span></span>
-      </label>
-      <label class="shop-option">
-        <input type="radio" name="bundle" value="10x20" data-price="200" data-qty="10">
-        <span class="shop-option-body"><strong>10×</strong><span>200 CHF</span></span>
-      </label>
-      <label class="shop-option">
-        <input type="radio" name="bundle" value="20x20" data-price="400" data-qty="20">
-        <span class="shop-option-body"><strong>20×</strong><span>400 CHF</span></span>
-      </label>
-    </div>
-    <button type="button" class="btn btn-green" style="width:100%; text-align:center;" onclick="openVoucherModal()">Buy Now</button>
-
-    <h2 style="margin-top:48px;">Coaching Vouchers</h2>
-    <p class="section-lede">A Playtomic code for one coaching session with our coaches — the perfect gift for anyone who wants to improve their game.</p>
-    <div class="shop-options" id="lesson-options">
-      <label class="shop-option">
-        <input type="radio" name="lesson" value="60" data-price="40" checked>
-        <span class="shop-option-body"><strong>60 Min</strong><span>40 CHF</span></span>
-      </label>
-      <label class="shop-option">
-        <input type="radio" name="lesson" value="90" data-price="50">
-        <span class="shop-option-body"><strong>90 Min</strong><span>50 CHF</span></span>
-      </label>
-    </div>
-    <label class="lesson-qty">Quantity
-      <select id="lesson-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10">10</option></select>
-    </label>
-    <button type="button" class="btn btn-green" style="width:100%; text-align:center;" onclick="openLessonModal()">Buy Now</button>
-
-    <h2 style="margin-top:48px;">Private lessons</h2>
-    <p class="section-lede">Playtomic codes for a 60-minute private lesson: one person with one of our coaches. 90 CHF before 5pm, 100 CHF from 5pm.</p>
-    <div class="shop-options" id="private-options">
-      <label class="shop-option">
-        <input type="radio" name="private" value="day" data-price="90" data-label="Before 5pm" checked>
-        <span class="shop-option-body"><strong>Before 5pm</strong><span>90 CHF</span></span>
-      </label>
-      <label class="shop-option">
-        <input type="radio" name="private" value="evening" data-price="100" data-label="From 5pm">
-        <span class="shop-option-body"><strong>From 5pm</strong><span>100 CHF</span></span>
-      </label>
-    </div>
-    <label class="lesson-qty">Quantity
-      <select id="private-qty"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10">10</option></select>
-    </label>
-    <button type="button" class="btn btn-green" style="width:100%; text-align:center;" onclick="openPrivateModal()">Buy Now</button>
-
-    <h2 style="margin-top:48px;">Racket Vouchers</h2>
-    <p class="section-lede">A voucher for a new padel racket from our shop: the recipient picks the model and can test it first. Redeemable at the counter in Salgesch or Sion, valid for 2 years.</p>
-    <div class="shop-options" id="rvoucher-options">
-      <label class="shop-option"><input type="radio" name="rvoucher" value="100" checked><span class="shop-option-body"><strong>100 CHF</strong></span></label>
-      <label class="shop-option"><input type="radio" name="rvoucher" value="150"><span class="shop-option-body"><strong>150 CHF</strong></span></label>
-      <label class="shop-option"><input type="radio" name="rvoucher" value="200"><span class="shop-option-body"><strong>200 CHF</strong></span></label>
-      <label class="shop-option"><input type="radio" name="rvoucher" value="custom"><span class="shop-option-body"><strong>Other amount</strong></span></label>
-    </div>
-    <label class="lesson-qty" id="rvoucher-custom-wrap" style="display:none;">Amount in CHF (50–1000)
-      <input type="number" id="rvoucher-custom" min="50" max="1000" step="10" inputmode="numeric" placeholder="120">
-    </label>
-    <button type="button" class="btn btn-green" style="width:100%; text-align:center;" onclick="openRacketVoucherModal()">Buy Now</button>
+  <div class="wrap">
+<div class="sv3-bar" id="gv-bar">
+  <div class="sv3-group"><p class="sv3-label">Category</p><div class="sv3-pills">
+    <button type="button" class="sv3-pill" data-cat="*" aria-pressed="true">All</button><button type="button" class="sv3-pill" data-cat="padel" aria-pressed="false">Play padel</button><button type="button" class="sv3-pill" data-cat="spa" aria-pressed="false">Spa</button><button type="button" class="sv3-pill" data-cat="coach" aria-pressed="false">Coaching</button><button type="button" class="sv3-pill" data-cat="racket" aria-pressed="false">Rackets</button>
+  </div></div>
+  <div class="sv3-group sv3-sort"><p class="sv3-label">Sort by</p><select id="gv-sort" aria-label="Sort by"><option value="rec">Recommended</option><option value="up">Price: low to high</option><option value="down">Price: high to low</option></select></div>
+</div>
+<p class="sv3-count" id="gv-count"></p>
+<div class="racket-grid gv-grid" id="gv-grid">
+  <div class="racket-card product-card gv-card " data-cat="padel" data-pos="0" data-price="20">
+    <img class="racket-photo" src="images/photos/padel-player.jpg" alt="Play padel" loading="lazy">
+    <span class="sv3-brand">Play padel</span>
+    <span class="racket-model">1 game</span>
+    <span class="racket-variant">1 code worth 20 CHF</span>
+    <span class="racket-price">20 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel voucher · 1 game',price:20,qty:1})">Buy Now</button>
   </div>
+  <div class="racket-card product-card gv-card low" data-cat="padel" data-pos="1" data-price="100">
+    <img class="racket-photo" src="images/photos/padel-player.jpg" alt="Play padel" loading="lazy">
+    <span class="sv3-brand">Play padel</span>
+    <span class="racket-model">5 games</span>
+    <span class="racket-variant">Worth 105 CHF</span>
+    <span class="racket-price">100 CHF</span>
+    <span class="gv-anchor"><b>+5 %</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel voucher · 5 games',price:100,qty:5})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card mid" data-cat="padel" data-pos="2" data-price="200"><span class="gv-badge">Most popular</span>
+    <img class="racket-photo" src="images/photos/padel-player.jpg" alt="Play padel" loading="lazy">
+    <span class="sv3-brand">Play padel</span>
+    <span class="racket-model">11 games</span>
+    <span class="racket-variant">pay for 10</span>
+    <span class="racket-price">200 CHF</span>
+    <span class="gv-anchor"><s>220 CHF</s> <b>1 game free</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel voucher · 11 games',price:200,qty:10})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card top" data-cat="padel" data-pos="3" data-price="400"><span class="gv-badge">Best value</span>
+    <img class="racket-photo" src="images/photos/padel-player.jpg" alt="Play padel" loading="lazy">
+    <span class="sv3-brand">Play padel</span>
+    <span class="racket-model">23 games</span>
+    <span class="racket-variant">pay for 20</span>
+    <span class="racket-price">400 CHF</span>
+    <span class="gv-anchor"><s>460 CHF</s> <b>3 games free</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel voucher · 23 games',price:400,qty:20})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card " data-cat="spa" data-pos="4" data-price="25">
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">Spa for 1</span>
+    <span class="racket-variant">1 person, 2 h</span>
+    <span class="racket-price">25 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa voucher · 1 person, 2 h',price:25,qty:1})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="5" data-price="50"><span class="gv-badge">Most popular</span>
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">Spa for 2</span>
+    <span class="racket-variant">2 people, 2 h</span>
+    <span class="racket-price">50 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa voucher · 2 people, 2 h',price:50,qty:2})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card top" data-cat="spa" data-pos="6" data-price="120"><span class="gv-badge">Premium</span>
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">Private spa</span>
+    <span class="racket-variant">up to 8 people, 2 h</span>
+    <span class="racket-price">120 CHF</span>
+    <span class="gv-anchor"><b>from 15 CHF per person</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Private spa voucher · up to 8 people, 2 h',price:120,qty:8})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card low" data-cat="spa" data-pos="7" data-price="250">
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">10+1 card</span>
+    <span class="racket-variant">11 visits of 2 h</span>
+    <span class="racket-price">250 CHF</span>
+    <span class="gv-anchor"><s>275 CHF</s> <b>1 visit free</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa 10+1 card',price:250,qty:11})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card " data-cat="spa" data-pos="8" data-price="150">
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">1-month pass</span>
+    <span class="racket-variant">unlimited spa</span>
+    <span class="racket-price">150 CHF <small>/ month</small></span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa pass 1 month',price:150,qty:1})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card low" data-cat="spa" data-pos="9" data-price="390">
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">3-month pass</span>
+    <span class="racket-variant">unlimited spa</span>
+    <span class="racket-price">130 CHF <small>/ month</small></span>
+    <span class="gv-anchor"><s>150 CHF</s> <b>save 13%</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa pass 3 months',price:390,qty:3})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="10" data-price="600"><span class="gv-badge">Most popular</span>
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">6-month pass</span>
+    <span class="racket-variant">unlimited spa</span>
+    <span class="racket-price">100 CHF <small>/ month</small></span>
+    <span class="gv-anchor"><s>150 CHF</s> <b>save 33%</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa pass 6 months',price:600,qty:6})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card top" data-cat="spa" data-pos="11" data-price="960"><span class="gv-badge">Best value</span>
+    <img class="racket-photo" src="images/spa/spa-area.jpg" alt="Spa" loading="lazy">
+    <span class="sv3-brand">Spa</span>
+    <span class="racket-model">12-month pass</span>
+    <span class="racket-variant">unlimited spa</span>
+    <span class="racket-price">80 CHF <small>/ month</small></span>
+    <span class="gv-anchor"><s>150 CHF</s> <b>save 47%</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa pass 12 months',price:960,qty:12})">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card " data-cat="coach" data-pos="12" data-price="40">
+    <img class="racket-photo" src="images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
+    <span class="sv3-brand">Coaching</span>
+    <span class="racket-model">Class 60 min</span>
+    <span class="racket-variant">1 group class</span>
+    <span class="racket-price">40 CHF</span>
+    <span class="gv-anchor"></span><select class="gv-q" aria-label="Quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
+    <button type="button" class="buy-btn" onclick="gvLesson(this,'60',40)">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card mid" data-cat="coach" data-pos="13" data-price="50"><span class="gv-badge">Most popular</span>
+    <img class="racket-photo" src="images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
+    <span class="sv3-brand">Coaching</span>
+    <span class="racket-model">Class 90 min</span>
+    <span class="racket-variant">1 group class</span>
+    <span class="racket-price">50 CHF</span>
+    <span class="gv-anchor"><b>50% more time</b></span><select class="gv-q" aria-label="Quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
+    <button type="button" class="buy-btn" onclick="gvLesson(this,'90',50)">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card low" data-cat="coach" data-pos="14" data-price="90">
+    <img class="racket-photo" src="images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
+    <span class="sv3-brand">Coaching</span>
+    <span class="racket-model">Private lesson</span>
+    <span class="racket-variant">60 min, before 5 pm</span>
+    <span class="racket-price">90 CHF</span>
+    <span class="gv-anchor"></span><select class="gv-q" aria-label="Quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
+    <button type="button" class="buy-btn" onclick="gvPrivate(this,'day',90,'Before 5 pm')">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card top" data-cat="coach" data-pos="15" data-price="100"><span class="gv-badge">Premium</span>
+    <img class="racket-photo" src="images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
+    <span class="sv3-brand">Coaching</span>
+    <span class="racket-model">Private lesson</span>
+    <span class="racket-variant">60 min, from 5 pm</span>
+    <span class="racket-price">100 CHF</span>
+    <span class="gv-anchor"></span><select class="gv-q" aria-label="Quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
+    <button type="button" class="buy-btn" onclick="gvPrivate(this,'evening',100,'From 5 pm')">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card " data-cat="racket" data-pos="16" data-price="100">
+    <img class="racket-photo" src="images/rackets/wilson-bela-v3-1.jpg" alt="Rackets" loading="lazy" style="object-fit:contain;background:#fff;padding:8px 0;">
+    <span class="sv3-brand">Rackets</span>
+    <span class="racket-model">Racket voucher</span>
+    <span class="racket-variant">Shop credit</span>
+    <span class="racket-price">100 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvRacket(100)">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card mid" data-cat="racket" data-pos="17" data-price="200"><span class="gv-badge">Most popular</span>
+    <img class="racket-photo" src="images/rackets/wilson-bela-v3-1.jpg" alt="Rackets" loading="lazy" style="object-fit:contain;background:#fff;padding:8px 0;">
+    <span class="sv3-brand">Rackets</span>
+    <span class="racket-model">Racket voucher</span>
+    <span class="racket-variant">Shop credit</span>
+    <span class="racket-price">200 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvRacket(200)">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card top" data-cat="racket" data-pos="18" data-price="300"><span class="gv-badge">Premium</span>
+    <img class="racket-photo" src="images/rackets/wilson-bela-v3-1.jpg" alt="Rackets" loading="lazy" style="object-fit:contain;background:#fff;padding:8px 0;">
+    <span class="sv3-brand">Rackets</span>
+    <span class="racket-model">Racket voucher</span>
+    <span class="racket-variant">Shop credit</span>
+    <span class="racket-price">300 CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvRacket(300)">Buy Now</button>
+  </div>
+  <div class="racket-card product-card gv-card low" data-cat="racket" data-pos="19" data-price="50">
+    <img class="racket-photo" src="images/rackets/wilson-bela-v3-1.jpg" alt="Rackets" loading="lazy" style="object-fit:contain;background:#fff;padding:8px 0;">
+    <span class="sv3-brand">Rackets</span>
+    <span class="racket-model">Racket voucher</span>
+    <span class="racket-variant">Amount 50–1000 CHF</span>
+    <span class="racket-price"><input type="number" class="gv-amt" min="50" max="1000" step="10" inputmode="numeric" placeholder="150" aria-label="Amount in CHF"> CHF</span>
+    <span class="gv-anchor"></span>
+    <button type="button" class="buy-btn" onclick="gvRacketCustom(this)">Buy Now</button>
+  </div>
+</div>
+  </div>
+<script>
+function gvBuy(type, o) { openBuyModal(type, o); }
+function gvQ(b) { var s = b.parentNode.querySelector('.gv-q'); return s ? (+s.value || 1) : 1; }
+function gvLesson(b, d, p) { var q = gvQ(b); openBuyModal('lesson', { title: q + '× Class voucher ' + d + ' min', price: q * p, qty: q, duration: d }); }
+function gvPrivate(b, v, p, l) { var q = gvQ(b); openBuyModal('private', { title: q + '× Private lesson 60 min · ' + l, price: q * p, qty: q, duration: v }); }
+function gvRacket(v) { openBuyModal('racketvoucher', { title: 'Racket voucher · ' + v + ' CHF', price: v }); }
+function gvRacketCustom(b) { var i = b.parentNode.querySelector('.gv-amt'); var v = Math.round(+i.value);
+  if (v >= 50 && v <= 1000) gvRacket(v); else { i.focus(); i.reportValidity && i.reportValidity(); } }
+(function () {
+  var grid = document.getElementById('gv-grid'), cards = [].slice.call(grid.children), cat = '*';
+  var m = location.hash.match(/^#(padel|spa|coach|racket)$/); if (m) cat = m[1];
+  function draw() {
+    var s = document.getElementById('gv-sort').value, n = 0;
+    cards.slice().sort(function (a, b) {
+      if (s === 'up') return a.dataset.price - b.dataset.price;
+      if (s === 'down') return b.dataset.price - a.dataset.price;
+      return a.dataset.pos - b.dataset.pos;
+    }).forEach(function (c) { var on = cat === '*' || c.dataset.cat === cat; c.classList.toggle('sv3-hide', !on); if (on) n++; grid.appendChild(c); });
+    document.getElementById('gv-count').textContent = n + (n === 1 ? ' voucher' : ' vouchers');
+    document.querySelectorAll('#gv-bar .sv3-pill').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('#gv-bar .sv3-pill').forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; draw(); }); });
+  document.getElementById('gv-sort').addEventListener('change', draw);
+  draw();
+})();
+</script>
 </section>
 
 
