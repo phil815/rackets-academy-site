@@ -245,7 +245,7 @@
     <span class="gv-anchor"><s>100 CHF</s> <b>5 % de rabais</b></span>
     <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Bon padel · 5 parties',price:95,qty:5})">Acheter</button>
   </div>
-  <div class="racket-card product-card gv-card mid" data-cat="padel" data-pos="2" data-price="200"><span class="gv-badge">Le plus choisi</span>
+  <div class="racket-card product-card gv-card mid" data-cat="padel" data-pos="2" data-price="200"><span class="gv-badge">Recommandé</span>
     <img class="racket-photo" src="../images/photos/padel-player.jpg" alt="Jouer au padel" loading="lazy">
     <span class="sv3-brand">Jouer au padel</span>
     <span class="racket-model">11 parties</span>
@@ -272,7 +272,7 @@
     <span class="gv-anchor"></span>
     <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Bon spa · 1 personne, 2 h',price:25,qty:1,duration:'1'})">Acheter</button>
   </div>
-  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="5" data-price="50"><span class="gv-badge">Le plus choisi</span>
+  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="5" data-price="50"><span class="gv-badge">Recommandé</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
     <span class="sv3-brand">Spa</span>
     <span class="racket-model">Spa pour 2</span>
@@ -312,16 +312,16 @@
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
     <span class="sv3-brand">Spa</span>
     <span class="racket-model">Abo 3 mois</span>
-    <span class="racket-variant">spa illimité</span>
+    <span class="racket-variant">spa illimité · 390 CHF en une fois</span>
     <span class="racket-price">130 CHF <small>/ mois</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>économise 13 %</b></span>
     <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Abo spa 3 mois',price:390,qty:3,duration:'m3'})">Acheter</button>
   </div>
-  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="10" data-price="600"><span class="gv-badge">Le plus choisi</span>
+  <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="10" data-price="600"><span class="gv-badge">Recommandé</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
     <span class="sv3-brand">Spa</span>
     <span class="racket-model">Abo 6 mois</span>
-    <span class="racket-variant">spa illimité</span>
+    <span class="racket-variant">spa illimité · 600 CHF en une fois</span>
     <span class="racket-price">100 CHF <small>/ mois</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>économise 33 %</b></span>
     <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Abo spa 6 mois',price:600,qty:6,duration:'m6'})">Acheter</button>
@@ -330,7 +330,7 @@
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
     <span class="sv3-brand">Spa</span>
     <span class="racket-model">Abo 12 mois</span>
-    <span class="racket-variant">spa illimité</span>
+    <span class="racket-variant">spa illimité · 960 CHF en une fois</span>
     <span class="racket-price">80 CHF <small>/ mois</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>économise 47 %</b></span>
     <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Abo spa 12 mois',price:960,qty:12,duration:'m12'})">Acheter</button>
@@ -344,7 +344,7 @@
     <span class="gv-anchor"></span><select class="gv-q" aria-label="Quantité"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
     <button type="button" class="buy-btn" onclick="gvLesson(this,'60',40)">Acheter</button>
   </div>
-  <div class="racket-card product-card gv-card mid" data-cat="coach" data-pos="13" data-price="50"><span class="gv-badge">Le plus choisi</span>
+  <div class="racket-card product-card gv-card mid" data-cat="coach" data-pos="13" data-price="50"><span class="gv-badge">Recommandé</span>
     <img class="racket-photo" src="../images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
     <span class="sv3-brand">Coaching</span>
     <span class="racket-model">Cours 90 min</span>
@@ -380,7 +380,7 @@
     <span class="gv-anchor"></span>
     <button type="button" class="buy-btn" onclick="gvRacket(100)">Acheter</button>
   </div>
-  <div class="racket-card product-card gv-card mid" data-cat="racket" data-pos="17" data-price="200"><span class="gv-badge">Le plus choisi</span>
+  <div class="racket-card product-card gv-card mid" data-cat="racket" data-pos="17" data-price="200"><span class="gv-badge">Recommandé</span>
     <img class="racket-photo" src="../images/rackets/wilson-bela-v3-1.jpg" alt="Raquettes" loading="lazy" style="object-fit:contain;background:#fff;padding:8px 0;">
     <span class="sv3-brand">Raquettes</span>
     <span class="racket-model">Bon raquette</span>
@@ -408,19 +408,32 @@
     <button type="button" class="buy-btn" onclick="gvRacketCustom(this)">Acheter</button>
   </div>
 </div>
+<div class="gv-info" id="gv-info" style="max-width:760px;margin:30px auto 0;font-size:.95rem;line-height:1.55;">
+  <h2 style="font-size:1.25rem;margin:0 0 10px;">Comment fonctionnent les bons</h2>
+  <p data-cat="padel"><b>Jouer au padel :</b> Un bon vaut pour une personne et une partie à n’importe quelle heure, soirs et week-ends compris (valeur 20 CHF). Tu le reçois par e-mail ; il s’utilise comme code lors de la réservation sur Playtomic.</p>
+  <p data-cat="spa"><b>Spa :</b> Les bons spa et la carte 10+1 sont valables 24 mois. Les abos se paient en une fois et commencent à la première réservation (un créneau spa par jour). Après l’achat, tu reçois par e-mail un lien personnel : avec lui, tu réserves ici sur le site, sans app. Annulation jusqu’à 24 h avant, on t’envoie le code de la porte par e-mail 24 h avant ton créneau.</p>
+  <p data-cat="coach"><b>Coaching :</b> Les bons cours sont des codes Playtomic pour une séance d’entraînement avec nos coachs. Cours privé : 60 minutes, une personne avec l’un de nos coachs, 90 CHF avant 17h, 100 CHF dès 17h.</p>
+  <p data-cat="racket"><b>Raquettes :</b> La personne choisit elle-même son modèle et peut le tester avant. Valable au comptoir à Salgesch ou Sion, pendant 2 ans.</p>
+</div>
   </div>
 <script>
 function gvBuy(type, o) { openBuyModal(type, o);
-  if (/^spa/.test(type)) { var l = document.getElementById('modal-location'); l.value = 'Salgesch'; (l.closest('label') || l.parentNode).style.display = 'none'; } }
+  var spa = /^spa/.test(type), en = document.getElementById('modal-email-note'), gn = document.querySelector('#modal-gift-wrap span');
+  if (gn && !gn.dataset.orig) gn.dataset.orig = gn.textContent;
+  if (en && spa) en.textContent = '(ton lien spa pass arrivera ici)';
+  if (gn) gn.textContent = spa ? '(optionnel, figure dans l’e-mail avec le spa pass)' : gn.dataset.orig;
+  if (spa) { var l = document.getElementById('modal-location'); l.value = 'Salgesch'; (l.closest('label') || l.parentNode).style.display = 'none'; } }
 function gvQ(b) { var s = b.parentNode.querySelector('.gv-q'); return s ? (+s.value || 1) : 1; }
-function gvLesson(b, d, p) { var q = gvQ(b); openBuyModal('lesson', { title: q + '× Bon cours ' + d + ' min', price: q * p, qty: q, duration: d }); }
-function gvPrivate(b, v, p, l) { var q = gvQ(b); openBuyModal('private', { title: q + '× Cours privé 60 min · ' + l, price: q * p, qty: q, duration: v }); }
-function gvRacket(v) { openBuyModal('racketvoucher', { title: 'Bon raquette · ' + v + ' CHF', price: v }); }
+function gvRestore() { var gn = document.querySelector('#modal-gift-wrap span'); if (gn && gn.dataset.orig) gn.textContent = gn.dataset.orig; }
+function gvLesson(b, d, p) { gvRestore(); var q = gvQ(b); openBuyModal('lesson', { title: q + '× Bon cours ' + d + ' min', price: q * p, qty: q, duration: d }); }
+function gvPrivate(b, v, p, l) { gvRestore(); var q = gvQ(b); openBuyModal('private', { title: q + '× Cours privé 60 min · ' + l, price: q * p, qty: q, duration: v }); }
+function gvRacket(v) { gvRestore(); openBuyModal('racketvoucher', { title: 'Bon raquette · ' + v + ' CHF', price: v }); }
 function gvRacketCustom(b) { var i = b.parentNode.querySelector('.gv-amt'); var v = Math.round(+i.value);
   if (v >= 50 && v <= 1000) gvRacket(v); else { i.focus(); i.reportValidity && i.reportValidity(); } }
 (function () {
   var grid = document.getElementById('gv-grid'), cards = [].slice.call(grid.children), cat = '*';
   var m = location.hash.match(/^#(padel|spa|coach|racket)$/); if (m) cat = m[1];
+  var info = [].slice.call(document.querySelectorAll('#gv-info [data-cat]'));
   function draw() {
     var s = document.getElementById('gv-sort').value, n = 0;
     cards.slice().sort(function (a, b) {
@@ -428,6 +441,7 @@ function gvRacketCustom(b) { var i = b.parentNode.querySelector('.gv-amt'); var 
       if (s === 'down') return b.dataset.price - a.dataset.price;
       return a.dataset.pos - b.dataset.pos;
     }).forEach(function (c) { var on = cat === '*' || c.dataset.cat === cat; c.classList.toggle('sv3-hide', !on); if (on) n++; grid.appendChild(c); });
+    info.forEach(function (p) { p.hidden = !(cat === '*' || p.dataset.cat === cat); });
     document.getElementById('gv-count').textContent = n + (n === 1 ? ' bon' : ' bons');
     document.querySelectorAll('#gv-bar .sv3-pill').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'); });
   }
