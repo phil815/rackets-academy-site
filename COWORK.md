@@ -69,7 +69,7 @@ var PUSH_JOBS_ = [
   Hängt es: GitHub → Actions → «pages build and deployment» prüfen, ggf. neu starten.
 - **Sprachen:** EN im Root, `fr/`, `de/`. Jede Seite gibt es 3×.
 - **Generierte Seiten – nicht von Hand ändern**, sondern das Script in `tools/` anpassen und neu bauen:
-  `build_dine.py` (Padel+Dine), `build_camps.py`, `build_training.py`, `build_birthday.py`, `build_events.py`, `build_events_hub.py`, `build_spa.py`, `build_rackets.py`, `build_oberwallis.py`.
+  `build_dine.py` (Padel+Dine), `build_camps.py` (Ski &Padel: ändert nur Wochenend-Kacheln und JSON-LD-Events, Rest der Seite direkt pflegen; altes Vollbau-Skript in `tools/archiv/` nie laufen lassen), `build_training.py`, `build_birthday.py`, `build_events.py`, `build_events_hub.py`, `build_spa.py`, `build_rackets.py`, `build_oberwallis.py`.
 - **Gemeinsame Teile:** `styles.css`, `nav.js` (Menü, Footer, mobile Buchungsleiste). Bei Änderung an `nav.js` die Version `nav.js?v=N` in allen Seiten hochzählen.
 - **Medien:** `images/` (fertig optimiert), `uploads/` (aus Drive gepusht), `videos/` (Hero-Videos).
 - **Shop/Tickets:** Formulare → Shop-Apps-Script (Code.gs, Camps.gs, Events.gs) → SumUp → Orders-Sheet → Mail + KLARA-Entwurf. Kopie von Events.gs liegt in `tools/apps-script/`.
@@ -98,6 +98,7 @@ var PUSH_JOBS_ = [
 - [ ] Merchant Center: falsche Gratisversand-Richtlinie durch Abholrichtlinie ersetzen
 
 ## Log
+- 10.12.2026 · Ski &Padel: `tools/build_camps.py` neu. Das alte Skript war hinter der Live-Seite zurück (hätte Anzahlung, Storno, WhatsApp, Bewertungen gelöscht und Preise zurückgedreht) und liegt jetzt als `tools/archiv/build_camps_voll_bis_2026-11.py` (bricht beim Start ab). Das neue arbeitet auf der fertigen Seite und ändert nur die Wochenend-Kacheln (CAMPS buchbar, PRIVATE = privat reserviert, als ausgebucht gezeigt) und die Event-Einträge im JSON-LD; Lauf auf dem Live-Stand ändert nichts. Neue Daten auch in Camps.gs; Datumsangaben in Titel, Description und Texten von Hand nachziehen.
 - 19.11.2026 · UX W6 (Phil OK): Ski & Padel EN/FR/DE neu geordnet über `tools/ux_ski.py` (nach build_camps.py laufen lassen): Preis gross im Hero, Chip «Sport-Lodge, kein Hotel», Was inklusive ist kompakt, Programm, Gruppe, Gästestimmen, Buchung, Mindestniveau offen, 12 Fotos + Knopf für alle 27, Storno eingeklappt. Buchungsfenster: ein Häkchen statt drei (levelOk/lodgingOk/cancelOk gehen als versteckte Felder weiter an Camps.gs). Texte, Titel, FAQ unverändert. styles v48.
 - 19.11.2026 · Neue Seite «Sponsor werden» (sponsoring.html EN/FR/DE, `tools/build_sponsoring.py`): keine Preise, kein Rabatt-Prozentsatz, Kontakt per Mail an Phil, Partnerlogos prominent; verlinkt im Footer, auf company(-events) und der Startseite, in der Sitemap. Red-Bull-Logo fehlt noch (steht als Schriftzug; Datei nach images/partners/red-bull-white.png). Menüpunkt RACKETS+ heisst wieder Mitgliedschaft / Membres / Membership. styles v47.
 - 19.11.2026 · UX W8 (Phil OK): 7 verwaiste Formatseiten (rackemix, racketero, padel-paella/-wine/-beer/-fitness, swiss-tennis; EN/FR/DE) leiten auf events.html weiter, aus Sitemap entfernt. Padel +Dine: «Nächstes Datum: TBD», Ticketverkauf aus (dine.js nicht geladen, WhatsApp-Vormerkung), build_dine.py gesperrt bis neues Datum. nav.js v40.
