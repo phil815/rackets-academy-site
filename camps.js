@@ -4,9 +4,9 @@
 (function () {
   var L = (document.documentElement.lang || 'en').slice(0, 2);
   var S = {
-    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 31 Dec 2026', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', group: 'Crew of 4' },
-    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 31.12.2026', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', group: 'Bande de 4' },
-    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 31.12.2026', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', group: '4er-Crew' }
+    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 31 Dec 2026', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, open: 'Places available', sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', group: 'Crew of 4' },
+    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 31.12.2026', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, open: 'Places disponibles', sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', group: 'Bande de 4' },
+    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 31.12.2026', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, open: 'Plätze frei', sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', group: '4er-Crew' }
   }[L] || null;
   if (!S) return;
   // Early-bird until 30.11.2026, then +75 CHF p.p. (same rule as Camps.gs, which decides the real amount)
@@ -33,7 +33,7 @@
     var box = document.getElementById('camp-book');
     var form = document.getElementById('buy-modal-form');
     if (!box || !form) return;
-    var spots = {};
+    var spots = {}, CAP = 12, SHOW_FROM = 4;
 
     function sel(name) { return box.querySelector('input[name="' + name + '"]:checked'); }
     function payNow(pk) { var m = sel('paymode'); return m && m.value === 'deposit' ? pk.people * DEPOSIT : pk.people * pk.pp; }
@@ -47,10 +47,11 @@
     }
 
     function refresh() {
-      box.querySelectorAll('input[name="camp"]').forEach(function (r) {
+      box.querySelectorAll('.camp-opt:not(.camp-private) input[name="camp"]').forEach(function (r) {
         var n = spots[r.value], el = r.parentNode.querySelector('.camp-spots');
         if (n === undefined || !el) return;
-        el.textContent = n > 0 ? S.left(n) : S.sold;
+        // Counter only once at least SHOW_FROM places are booked (Guti 10.12.2026); below that a neutral "places available".
+        el.textContent = n <= 0 ? S.sold : (CAP - n < SHOW_FROM ? S.open : S.left(n));
         el.classList.toggle('low', n <= 4);
         r.disabled = n <= 0;
         if (r.disabled && r.checked) r.checked = false;
