@@ -184,7 +184,7 @@
 .sp-msg{color:#b00020;font-weight:700;margin-top:10px;}
 #sp-form{scroll-margin-top:110px;}
 </style><div id="sp-app"></div></div></section>
-<script type="application/json" id="sp-t">{"title": "Dein Spa-Pass | Rackets Academy", "h1": "Dein Spa-Pass", "lede": "Spa Salgesch buchen, ohne App und ohne Bezahlen. Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail.", "hi": "Hallo", "loading": "Dein Pass wird geladen…", "none": "Auf diesem Handy ist noch kein Spa-Pass gespeichert. Öffne einmal den Link aus deiner E-Mail.", "buy": "Spa-Gutschein oder Abo kaufen", "left": "Eintritte übrig", "until": "Gültig bis", "aboStart": "Dein Abo beginnt mit der ersten Buchung.", "expired": "Dein Pass ist abgelaufen.", "empty": "Alle Eintritte sind gebraucht.", "next": "Deine nächsten Buchungen", "book": "Neue Buchung", "day": "Tag", "dur": "Dauer", "h": "Std.", "people": "Personen", "time": "Startzeit", "noslot": "An diesem Tag ist keine Zeit mehr frei. Wähl einen anderen Tag.", "pickTime": "Wähl eine Startzeit", "btn": "Buchen", "booking": "Wird gebucht…", "done": "Gebucht!", "slotsLoading": "Freie Zeiten werden geladen…", "code": "Türcode", "codeHint": "Tippe den Code an der Tür und bestätige mit #. Mach am besten einen Screenshot.", "codeLater": "Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail, dann steht er auch hier.", "cal": "In den Kalender", "cancel": "Stornieren", "cancelQ": "Diese Buchung stornieren?", "cancelled": "Storniert.", "cancelRule": "Stornieren bis 24 Std. vorher.", "noCancel": "Stornieren nicht mehr möglich (bis 24 Std. vorher).", "private": "Privat-Spa: das ganze Spa für euch.", "err": "Das hat nicht geklappt. Versuch es nochmal oder schreib uns auf WhatsApp.", "help": "Hilfe? Schreib uns auf WhatsApp: +41 77 278 01 15", "days": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], "today": "Heute", "tomorrow": "Morgen", "addr": "Littenstrasse 30, 3970 Salgesch", "gv": "gift-vouchers.html"}</script>
+<script type="application/json" id="sp-t">{"title": "Dein Spa-Pass | Rackets Academy", "h1": "Dein Spa-Pass", "lede": "Spa Salgesch buchen, ohne App und ohne Bezahlen. Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail.", "hi": "Hallo", "loading": "Dein Pass wird geladen…", "none": "Auf diesem Handy ist noch kein Spa-Pass gespeichert. Öffne einmal den Link aus deiner E-Mail.", "buy": "Spa-Gutschein oder Abo kaufen", "left": "Eintritte übrig", "until": "Gültig bis", "aboStart": "Dein Abo beginnt mit der ersten Buchung.", "expired": "Dein Pass ist abgelaufen.", "empty": "Alle Eintritte sind gebraucht.", "next": "Deine nächsten Buchungen", "book": "Neue Buchung", "day": "Tag", "dur": "Dauer", "h": "Std.", "people": "Personen", "time": "Startzeit", "noslot": "An diesem Tag ist keine Zeit mehr frei. Wähl einen anderen Tag.", "pickTime": "Wähl eine Startzeit", "btn": "Buchen", "booking": "Wird gebucht…", "done": "Gebucht!", "slotsLoading": "Freie Zeiten werden geladen…", "code": "Türcode", "codeHint": "Tippe den Code an der Tür und bestätige mit #. Mach am besten einen Screenshot.", "codeLater": "Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail, dann steht er auch hier.", "cal": "In den Kalender", "cancel": "Stornieren", "cancelQ": "Diese Buchung stornieren?", "cancelled": "Storniert.", "cancelRule": "Stornieren bis 24 Std. vorher.", "noCancel": "Stornieren nicht mehr möglich (bis 24 Std. vorher).", "private": "Privat-Spa: das ganze Spa für euch.", "err": "Das hat nicht geklappt. Versuch es nochmal oder schreib uns auf WhatsApp.", "help": "Hilfe? Schreib uns auf WhatsApp: +41 77 278 01 15", "forgot": "Link vergessen?", "forgotText": "Gib die E-Mail ein, mit der du den Spa-Pass bekommen hast. Wir schicken dir den Link nochmal.", "email": "E-Mail", "forgotBtn": "Link schicken", "forgotDone": "Falls es zu dieser E-Mail einen Spa-Pass gibt, ist der Link jetzt unterwegs. Schau auch im Spam-Ordner nach.", "days": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], "today": "Heute", "tomorrow": "Morgen", "addr": "Littenstrasse 30, 3970 Salgesch", "gv": "gift-vouchers.html"}</script>
 <script>
 (function () {
   var T = JSON.parse(document.getElementById('sp-t').textContent), SHOP = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec', LANG = document.documentElement.lang.slice(0, 2);
@@ -214,12 +214,24 @@
         '<p class="sp-small"><button type="button" class="sp-link" data-cancel="' + esc(b.ref) + '">' + T.cancel + '</button> ' + T.cancelRule + '</p>' :
         '<p class="sp-small">' + T.noCancel + '</p>')) + '</div>';
   }
-  function none() { root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p><p><a class="btn btn-green" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>'; }
+  function none() {
+    root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p>' +
+      '<form id="sp-forgot"><h2>' + T.forgot + '</h2><p class="sp-small">' + T.forgotText + '</p>' +
+      '<label class="sp-label" for="sp-mail">' + T.email + '</label><input id="sp-mail" type="email" required autocomplete="email" inputmode="email" style="width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid #c9d3de;border-radius:12px;">' +
+      '<button class="btn btn-green sp-go" type="submit">' + T.forgotBtn + '</button><p id="sp-fmsg"></p></form>' +
+      '<p style="margin-top:18px;"><a class="sp-link" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>';
+    document.getElementById('sp-forgot').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = this.querySelector('button'), msg = document.getElementById('sp-fmsg'); b.disabled = true;
+      post({ formType: 'passresend', email: document.getElementById('sp-mail').value.trim() })
+        .then(function () { msg.className = ''; msg.textContent = T.forgotDone; })
+        .catch(function () { msg.className = 'sp-msg'; msg.textContent = T.err; b.disabled = false; });
+    });
+  }
   function load() {
     if (!tok) return none();
     root.innerHTML = '<p>' + T.loading + '</p>';
     fetch(SHOP + '?action=pass&t=' + tok).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) { try { localStorage.removeItem(KEY); } catch (e) {} return none(); }
+      if (!j.ok) { if (j.error === 'token') { try { localStorage.removeItem(KEY); } catch (e) {} return none(); } root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; return; }
       st = j; sel.minutes = j.durations.indexOf(120) >= 0 ? 120 : j.durations[0]; sel.people = j.kind === 'card' ? 1 : j.people; sel.time = null; render();
     }).catch(function () { root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; });
   }

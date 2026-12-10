@@ -9,6 +9,7 @@ L={
  'pickTime':'Wähl eine Startzeit','btn':'Buchen','booking':'Wird gebucht…','done':'Gebucht!','slotsLoading':'Freie Zeiten werden geladen…','code':'Türcode','codeHint':'Tippe den Code an der Tür und bestätige mit #. Mach am besten einen Screenshot.',
  'codeLater':'Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail, dann steht er auch hier.','cal':'In den Kalender','cancel':'Stornieren','cancelQ':'Diese Buchung stornieren?','cancelled':'Storniert.','cancelRule':'Stornieren bis 24 Std. vorher.','noCancel':'Stornieren nicht mehr möglich (bis 24 Std. vorher).',
  'private':'Privat-Spa: das ganze Spa für euch.','err':'Das hat nicht geklappt. Versuch es nochmal oder schreib uns auf WhatsApp.','help':'Hilfe? Schreib uns auf WhatsApp: +41 77 278 01 15',
+ 'forgot':'Link vergessen?','forgotText':'Gib die E-Mail ein, mit der du den Spa-Pass bekommen hast. Wir schicken dir den Link nochmal.','email':'E-Mail','forgotBtn':'Link schicken','forgotDone':'Falls es zu dieser E-Mail einen Spa-Pass gibt, ist der Link jetzt unterwegs. Schau auch im Spam-Ordner nach.',
  'days':['So','Mo','Di','Mi','Do','Fr','Sa'],'today':'Heute','tomorrow':'Morgen','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'fr':{'title':'Ton pass spa | Rackets Academy','h1':'Ton pass spa','lede':'Réserve le spa de Salgesch, sans app et sans payer. On t’envoie le code de la porte par e-mail 24 h avant ton créneau.',
  'hi':'Bonjour','loading':'Chargement de ton pass…','none':'Aucun pass spa n’est encore enregistré sur ce téléphone. Ouvre une fois le lien de ton e-mail.','buy':'Acheter un bon ou un abo spa',
@@ -17,6 +18,7 @@ L={
  'pickTime':'Choisis une heure','btn':'Réserver','booking':'Réservation…','done':'Réservé !','slotsLoading':'Chargement des horaires libres…','code':'Code de la porte','codeHint':'Tape le code à la porte et valide avec #. Le mieux : fais une capture d’écran.',
  'codeLater':'On t’envoie le code de la porte par e-mail 24 h avant ton créneau, il s’affiche alors aussi ici.','cal':'Ajouter au calendrier','cancel':'Annuler','cancelQ':'Annuler cette réservation ?','cancelled':'Annulé.','cancelRule':'Annulation jusqu’à 24 h avant.','noCancel':'Annulation plus possible (jusqu’à 24 h avant).',
  'private':'Spa privatif : tout le spa pour vous.','err':'Ça n’a pas marché. Réessaie ou écris-nous sur WhatsApp.','help':'Besoin d’aide ? Écris-nous sur WhatsApp : +41 77 278 01 15',
+ 'forgot':'Lien oublié ?','forgotText':'Indique l’e-mail avec lequel tu as reçu ton pass spa. On te renvoie le lien.','email':'E-mail','forgotBtn':'Envoyer le lien','forgotDone':'S’il existe un pass spa pour cet e-mail, le lien est en route. Regarde aussi dans les spams.',
  'days':['dim','lun','mar','mer','jeu','ven','sam'],'today':'Aujourd’hui','tomorrow':'Demain','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'en':{'title':'Your spa pass | Rackets Academy','h1':'Your spa pass','lede':'Book the spa in Salgesch, without an app and without paying. We email you the door code 24 hours before your time.',
  'hi':'Hi','loading':'Loading your pass…','none':'No spa pass is saved on this phone yet. Open the link from your email once.','buy':'Buy a spa voucher or pass',
@@ -25,6 +27,7 @@ L={
  'pickTime':'Choose a start time','btn':'Book','booking':'Booking…','done':'Booked!','slotsLoading':'Loading free times…','code':'Door code','codeHint':'Type the code at the door and confirm with #. Best take a screenshot.',
  'codeLater':'We email you the door code 24 hours before your time, then it also shows here.','cal':'Add to calendar','cancel':'Cancel','cancelQ':'Cancel this booking?','cancelled':'Cancelled.','cancelRule':'Cancel up to 24 hours before.','noCancel':'Cancelling is no longer possible (up to 24 hours before).',
  'private':'Private spa: the whole spa just for you.','err':'That did not work. Try again or write to us on WhatsApp.','help':'Need help? Write to us on WhatsApp: +41 77 278 01 15',
+ 'forgot':'Lost your link?','forgotText':'Enter the email you received your spa pass with. We will send you the link again.','email':'Email','forgotBtn':'Send link','forgotDone':'If there is a spa pass for this email, the link is on its way. Please also check your spam folder.',
  'days':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],'today':'Today','tomorrow':'Tomorrow','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 }
 CSS='''<style>
@@ -79,12 +82,24 @@ JS='''<script>
         '<p class="sp-small"><button type="button" class="sp-link" data-cancel="' + esc(b.ref) + '">' + T.cancel + '</button> ' + T.cancelRule + '</p>' :
         '<p class="sp-small">' + T.noCancel + '</p>')) + '</div>';
   }
-  function none() { root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p><p><a class="btn btn-green" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>'; }
+  function none() {
+    root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p>' +
+      '<form id="sp-forgot"><h2>' + T.forgot + '</h2><p class="sp-small">' + T.forgotText + '</p>' +
+      '<label class="sp-label" for="sp-mail">' + T.email + '</label><input id="sp-mail" type="email" required autocomplete="email" inputmode="email" style="width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid #c9d3de;border-radius:12px;">' +
+      '<button class="btn btn-green sp-go" type="submit">' + T.forgotBtn + '</button><p id="sp-fmsg"></p></form>' +
+      '<p style="margin-top:18px;"><a class="sp-link" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>';
+    document.getElementById('sp-forgot').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = this.querySelector('button'), msg = document.getElementById('sp-fmsg'); b.disabled = true;
+      post({ formType: 'passresend', email: document.getElementById('sp-mail').value.trim() })
+        .then(function () { msg.className = ''; msg.textContent = T.forgotDone; })
+        .catch(function () { msg.className = 'sp-msg'; msg.textContent = T.err; b.disabled = false; });
+    });
+  }
   function load() {
     if (!tok) return none();
     root.innerHTML = '<p>' + T.loading + '</p>';
     fetch(SHOP + '?action=pass&t=' + tok).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) { try { localStorage.removeItem(KEY); } catch (e) {} return none(); }
+      if (!j.ok) { if (j.error === 'token') { try { localStorage.removeItem(KEY); } catch (e) {} return none(); } root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; return; }
       st = j; sel.minutes = j.durations.indexOf(120) >= 0 ? 120 : j.durations[0]; sel.people = j.kind === 'card' ? 1 : j.people; sel.time = null; render();
     }).catch(function () { root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; });
   }
