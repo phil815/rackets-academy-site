@@ -934,7 +934,7 @@ document.addEventListener('submit', function (e) {
   // (merkt sich das im Browser). Nach der Freigabe GPAY_LIVE = true setzen.
   var GPAY = { merchantId: 'BCR2DN6D7LW237SV', merchantName: 'Rackets Academy' }, GPAY_LIVE = false;
   function gpayOn() {
-    // 10.12.2026: Wo Apple Pay geht (Safari auf iPhone/Mac), kein Google Pay: mit googlePay zeigt SumUp kein Apple Pay mehr.
+    // 10.12.2026: Wo Apple Pay geht (Safari auf iPhone/Mac), kein Google Pay. Im Test mit Google Pay fehlte Apple Pay (Gutis Screenshot); Ursache bei SumUp nicht belegt.
     try { if (window.ApplePaySession && window.ApplePaySession.canMakePayments()) return false; } catch (x) {}
     if (GPAY_LIVE) return true;
     try {
