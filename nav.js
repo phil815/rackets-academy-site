@@ -923,9 +923,9 @@ document.addEventListener('submit', function (e) {
 (function () {
   var L = (document.documentElement.lang || 'en').slice(0, 2);
   var M = {
-    en: { wait: 'Preparing secure payment…', err: 'Something went wrong. Please try again or message us on WhatsApp.', secure: 'Secure payment via SumUp', alt: 'Pay on the SumUp page instead', ok: 'Payment successful! 🎾', okText: 'Thank you! You will receive a confirmation by email within a few minutes.', fail: 'The payment did not go through. Please check your details or try another card.', loc: 'en-GB' },
-    fr: { wait: 'Préparation du paiement sécurisé…', err: 'Un problème est survenu. Réessaie ou écris-nous sur WhatsApp.', secure: 'Paiement sécurisé via SumUp', alt: 'Payer plutôt sur la page SumUp', ok: 'Paiement réussi ! 🎾', okText: 'Merci ! Tu recevras une confirmation par e-mail dans quelques minutes.', fail: "Le paiement n'a pas abouti. Vérifie tes données ou essaie une autre carte.", loc: 'fr-CH' },
-    de: { wait: 'Sichere Zahlung wird vorbereitet…', err: 'Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib uns auf WhatsApp.', secure: 'Sichere Zahlung über SumUp', alt: 'Stattdessen auf der SumUp-Seite bezahlen', ok: 'Zahlung erfolgreich! 🎾', okText: 'Danke! Du bekommst in wenigen Minuten eine Bestätigung per E-Mail.', fail: 'Die Zahlung hat nicht geklappt. Bitte prüf deine Angaben oder versuch eine andere Karte.', loc: 'de-CH' }
+    en: { wait: 'Preparing secure payment, a few seconds…', err: 'Something went wrong. Please try again or message us on WhatsApp.', secure: 'Secure payment via SumUp', alt: 'Pay on the SumUp page instead', ok: 'Payment successful! 🎾', okText: 'Thank you! You will receive a confirmation by email within a few minutes.', fail: 'The payment did not go through. Please check your details or try another card.', loc: 'en-GB' },
+    fr: { wait: 'Préparation du paiement sécurisé, quelques secondes…', err: 'Un problème est survenu. Réessaie ou écris-nous sur WhatsApp.', secure: 'Paiement sécurisé via SumUp', alt: 'Payer plutôt sur la page SumUp', ok: 'Paiement réussi ! 🎾', okText: 'Merci ! Tu recevras une confirmation par e-mail dans quelques minutes.', fail: "Le paiement n'a pas abouti. Vérifie tes données ou essaie une autre carte.", loc: 'fr-CH' },
+    de: { wait: 'Sichere Zahlung wird vorbereitet, ein paar Sekunden…', err: 'Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib uns auf WhatsApp.', secure: 'Sichere Zahlung über SumUp', alt: 'Stattdessen auf der SumUp-Seite bezahlen', ok: 'Zahlung erfolgreich! 🎾', okText: 'Danke! Du bekommst in wenigen Minuten eine Bestätigung per E-Mail.', fail: 'Die Zahlung hat nicht geklappt. Bitte prüf deine Angaben oder versuch eine andere Karte.', loc: 'de-CH' }
   }[L] || null;
   if (!M) return;
   var SDK = 'https://gateway.sumup.com/gateway/ecom/card/v2/sdk.js';
@@ -934,6 +934,8 @@ document.addEventListener('submit', function (e) {
   // (merkt sich das im Browser). Nach der Freigabe GPAY_LIVE = true setzen.
   var GPAY = { merchantId: 'BCR2DN6D7LW237SV', merchantName: 'Rackets Academy' }, GPAY_LIVE = false;
   function gpayOn() {
+    // 10.12.2026: Wo Apple Pay geht (Safari auf iPhone/Mac), kein Google Pay: mit googlePay zeigt SumUp kein Apple Pay mehr.
+    try { if (window.ApplePaySession && window.ApplePaySession.canMakePayments()) return false; } catch (x) {}
     if (GPAY_LIVE) return true;
     try {
       if (/google-pay-demo-mode|gpay-test/.test(location.hash)) localStorage.setItem('ra_gpay', '1');
@@ -941,14 +943,25 @@ document.addEventListener('submit', function (e) {
     } catch (x) { return false; }
   }
 
+  // 10.12.2026: Das SumUp-Zahlungsfeld wird schon geladen, sobald jemand das Formular anfasst (spart Zeit beim Bezahlen).
+  var sdkTag = null, sdkWait = [];
   function loadSdk(cb, fail) {
     if (window.SumUpCard) return cb();
-    var t = setTimeout(fail, 8000), sc = document.createElement('script');
-    sc.src = SDK;
-    sc.onload = function () { clearTimeout(t); window.SumUpCard ? cb() : fail(); };
-    sc.onerror = function () { clearTimeout(t); fail(); };
-    document.head.appendChild(sc);
+    var done = false, t = setTimeout(function () { if (!done) { done = true; fail(); } }, 8000);
+    sdkWait.push(function (ok) { if (done) return; done = true; clearTimeout(t); ok && window.SumUpCard ? cb() : fail(); });
+    if (sdkTag) return;
+    sdkTag = document.createElement('script');
+    sdkTag.src = SDK;
+    sdkTag.onload = function () { var w = sdkWait; sdkWait = []; w.forEach(function (f) { f(true); }); };
+    sdkTag.onerror = function () { var w = sdkWait; sdkWait = []; sdkTag = null; w.forEach(function (f) { f(false); }); };
+    document.head.appendChild(sdkTag);
   }
+  function preloadSdk(e) {
+    var f = e.target && e.target.closest && e.target.closest('#buy-modal-form');
+    if (f && !window.SumUpCard && !sdkTag) loadSdk(function () {}, function () {});
+  }
+  document.addEventListener('focusin', preloadSdk);
+  document.addEventListener('pointerdown', preloadSdk);
 
   function showPay(form, j) {
     form.style.display = 'none';
