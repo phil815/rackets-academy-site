@@ -236,14 +236,14 @@
     <span class="gv-anchor"></span>
     <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel-Gutschein · 1 Spiel',price:20,qty:1})">Jetzt kaufen</button>
   </div>
-  <div class="racket-card product-card gv-card low" data-cat="padel" data-pos="1" data-price="100">
+  <div class="racket-card product-card gv-card low" data-cat="padel" data-pos="1" data-price="95">
     <img class="racket-photo" src="../images/photos/padel-player.jpg" alt="Padel spielen" loading="lazy">
     <span class="sv3-brand">Padel spielen</span>
     <span class="racket-model">5 Spiele</span>
-    <span class="racket-variant">Wert 105 CHF</span>
-    <span class="racket-price">100 CHF</span>
-    <span class="gv-anchor"><b>+5 %</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel-Gutschein · 5 Spiele',price:100,qty:5})">Jetzt kaufen</button>
+    <span class="racket-variant">5 Codes à 20 CHF</span>
+    <span class="racket-price">95 CHF</span>
+    <span class="gv-anchor"><s>100 CHF</s> <b>5 % Rabatt</b></span>
+    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel-Gutschein · 5 Spiele',price:95,qty:5})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card mid" data-cat="padel" data-pos="2" data-price="200"><span class="gv-badge">Am beliebtesten</span>
     <img class="racket-photo" src="../images/photos/padel-player.jpg" alt="Padel spielen" loading="lazy">
@@ -270,7 +270,7 @@
     <span class="racket-variant">1 Person, 2 Std.</span>
     <span class="racket-price">25 CHF</span>
     <span class="gv-anchor"></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa-Gutschein · 1 Person, 2 Std.',price:25,qty:1})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa-Gutschein · 1 Person, 2 Std.',price:25,qty:1,duration:'1'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="5" data-price="50"><span class="gv-badge">Am beliebtesten</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -279,7 +279,7 @@
     <span class="racket-variant">2 Personen, 2 Std.</span>
     <span class="racket-price">50 CHF</span>
     <span class="gv-anchor"></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa-Gutschein · 2 Personen, 2 Std.',price:50,qty:2})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Spa-Gutschein · 2 Personen, 2 Std.',price:50,qty:2,duration:'2'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card top" data-cat="spa" data-pos="6" data-price="120"><span class="gv-badge">Premium</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -288,7 +288,7 @@
     <span class="racket-variant">bis 8 Personen, 2 Std.</span>
     <span class="racket-price">120 CHF</span>
     <span class="gv-anchor"><b>ab 15 CHF p. P.</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Privat-Spa-Gutschein · bis 8 Personen, 2 Std.',price:120,qty:8})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spavoucher',{title:'Privat-Spa-Gutschein · bis 8 Personen, 2 Std.',price:120,qty:8,duration:'private'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card low" data-cat="spa" data-pos="7" data-price="250">
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -297,7 +297,7 @@
     <span class="racket-variant">11 Eintritte à 2 Std.</span>
     <span class="racket-price">250 CHF</span>
     <span class="gv-anchor"><s>275 CHF</s> <b>1 Eintritt gratis</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa 10+1 Karte',price:250,qty:11})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa 10+1 Karte',price:250,qty:11,duration:'10+1'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card " data-cat="spa" data-pos="8" data-price="150">
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -306,7 +306,7 @@
     <span class="racket-variant">unbegrenzt Spa</span>
     <span class="racket-price">150 CHF <small>/ Monat</small></span>
     <span class="gv-anchor"></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 1 Monat',price:150,qty:1})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 1 Monat',price:150,qty:1,duration:'m1'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card low" data-cat="spa" data-pos="9" data-price="390">
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -315,7 +315,7 @@
     <span class="racket-variant">unbegrenzt Spa</span>
     <span class="racket-price">130 CHF <small>/ Monat</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>spare 13 %</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 3 Monate',price:390,qty:3})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 3 Monate',price:390,qty:3,duration:'m3'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card mid" data-cat="spa" data-pos="10" data-price="600"><span class="gv-badge">Am beliebtesten</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -324,7 +324,7 @@
     <span class="racket-variant">unbegrenzt Spa</span>
     <span class="racket-price">100 CHF <small>/ Monat</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>spare 33 %</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 6 Monate',price:600,qty:6})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 6 Monate',price:600,qty:6,duration:'m6'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card top" data-cat="spa" data-pos="11" data-price="960"><span class="gv-badge">Bester Wert</span>
     <img class="racket-photo" src="../images/spa/spa-area.jpg" alt="Spa" loading="lazy">
@@ -333,7 +333,7 @@
     <span class="racket-variant">unbegrenzt Spa</span>
     <span class="racket-price">80 CHF <small>/ Monat</small></span>
     <span class="gv-anchor"><s>150 CHF</s> <b>spare 47 %</b></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 12 Monate',price:960,qty:12})">Jetzt kaufen</button>
+    <button type="button" class="buy-btn" onclick="gvBuy('spapass',{title:'Spa-Abo 12 Monate',price:960,qty:12,duration:'m12'})">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card " data-cat="coach" data-pos="12" data-price="40">
     <img class="racket-photo" src="../images/coaching/coaching-3.jpg" alt="Coaching" loading="lazy">
@@ -410,7 +410,8 @@
 </div>
   </div>
 <script>
-function gvBuy(type, o) { openBuyModal(type, o); }
+function gvBuy(type, o) { openBuyModal(type, o);
+  if (/^spa/.test(type)) { var l = document.getElementById('modal-location'); l.value = 'Salgesch'; (l.closest('label') || l.parentNode).style.display = 'none'; } }
 function gvQ(b) { var s = b.parentNode.querySelector('.gv-q'); return s ? (+s.value || 1) : 1; }
 function gvLesson(b, d, p) { var q = gvQ(b); openBuyModal('lesson', { title: q + '× Kurs-Gutschein ' + d + ' Min.', price: q * p, qty: q, duration: d }); }
 function gvPrivate(b, v, p, l) { var q = gvQ(b); openBuyModal('private', { title: q + '× Privatlektion 60 Min. · ' + l, price: q * p, qty: q, duration: v }); }

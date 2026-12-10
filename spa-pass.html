@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // first visit: follow the browser language (fr/de); explicit choice is remembered
+  (function(){try{var k='ra_lang';if(!localStorage.getItem(k)){var n=(navigator.language||'').slice(0,2).toLowerCase();if(n==='fr'||n==='de'){localStorage.setItem(k,n);var p=location.pathname.split('/').pop()||'index.html';location.replace(n+'/'+p+location.search+location.hash);}else{localStorage.setItem(k,'en');}}}catch(e){}})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T9T2GZHGS2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_storage: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_user_data: (function(){try{return localStorage.getItem('ra_consent')==='granted'?'granted':'denied';}catch(e){return 'denied';}})(),
+    ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+  // Team-Geraete: einmal racketsacademy.ch/?internal=1 aufrufen → Besuche als intern markiert (GA4-Filter «Internal Traffic»); ?internal=0 hebt es auf
+  (function(){try{var q=location.search;if(/[?&]internal=1/.test(q))localStorage.setItem('ra_internal','1');if(/[?&]internal=0/.test(q))localStorage.removeItem('ra_internal');}catch(e){}})();
+  gtag('config', 'G-T9T2GZHGS2', (function(){try{return localStorage.getItem('ra_internal')==='1'?{traffic_type:'internal'}:{};}catch(e){return {};}})());
+  // Rackets Academy conversion events
+  (function(){
+    var lang = (location.pathname.match(/\/(fr|de)\//)||[,'en'])[1];
+    function send(name, p){ p=p||{}; p.page_lang=lang; p.page_path=location.pathname; p.transport_type='beacon'; gtag('event', name, p); }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.hasAttribute('data-pick')) return;
+      if (a) {
+        var h = a.href;
+        if (/playtomic\.com/.test(h)) return send('book_court', {link_url:h, link_text:(a.textContent||'').trim().slice(0,60)});
+        if (/wa\.me|whatsapp\.com/.test(h)) return send('whatsapp_click', {link_url:h});
+        if (/tinyurl\.com\/RA-Plus/i.test(h)) return send('rackets_plus_signup', {link_url:h});
+        if (/docs\.google\.com\/forms|forms\.gle/.test(h)) return send('form_click', {link_url:h});
+        return;
+      }
+      var b = e.target.closest && e.target.closest('button[onclick*="openBuyModal"], button[onclick*="openVoucherModal"], button[onclick*="openLessonModal"]');
+      if (b) {
+        var card = b.closest('.card, .racket-card, div');
+        var t = card && card.querySelector('h3');
+        send('shop_buy_click', {item_name: t ? t.textContent.trim().slice(0,80) : (/Voucher/.test(b.getAttribute('onclick')) ? 'Voucher' : 'unknown')});
+      }
+    }, true);
+    document.addEventListener('submit', function(e){
+      var f = e.target;
+      if (f && /script\.google/.test(f.action||'')) send('begin_checkout', {form_type: (f.querySelector('[name="type"]')||{}).value || ''});
+    }, true);
+  })();
+</script>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your spa pass | Rackets Academy</title>
+<meta name="description" content="Book the spa in Salgesch, without an app and without paying. You see the door code right after booking.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css?v=69">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.floky-pts{list-style:none;padding:0;margin:18px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.floky-pts li{background:#fff;border:1px solid #e1ecf7;border-radius:14px;padding:12px 14px 12px 38px;position:relative;font-size:.95rem}
+.floky-pts li::before{content:"✓";position:absolute;left:14px;top:11px;color:#2fa600;font-weight:800}
+.floky-card{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(160deg,var(--blue),var(--blue-dark));color:#fff;border-radius:24px;padding:22px 24px}
+.floky-off{font-size:2.6rem;font-weight:900;color:var(--green);line-height:1}
+.floky-txt{flex:1 1 220px;display:flex;flex-direction:column;gap:6px}
+.floky-txt span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.floky-code{align-self:flex-start;font:inherit;font-weight:800;font-size:1.15rem;letter-spacing:.04em;background:rgba(255,255,255,.14);color:#fff;border:2px dashed rgba(255,255,255,.6);border-radius:12px;padding:8px 14px;cursor:pointer}
+.floky-code em{font-style:normal;font-size:.75rem;font-weight:700;margin-left:8px;opacity:.85}
+.floky-txt small{opacity:.85}
+.floky-note{font-size:.82rem;color:#7a8ea3;margin-top:14px}
+@media(max-width:600px){.shop-bubbles{gap:12px}.shop-bubble{width:104px;height:104px;font-size:.78rem;padding:8px}.shop-bubble .bubble-icon{width:28px;height:28px}}
+@media(max-width:560px){.floky-pts{grid-template-columns:1fr}.floky-card .btn{width:100%;text-align:center}}
+</style>
+<!-- shop-v3 -->
+<style id="sv3-css">
+.sv3-chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0;}
+.sv3-chips span{background:rgba(255,255,255,.16); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px; font-weight:700; font-size:.9rem; color:#fff;}
+.sv3-cats{display:flex; gap:8px; flex-wrap:wrap; padding:22px 0 6px;}
+.sv3-cats a{font-weight:700; font-size:1rem; color:#0b1a2b; background:#fff; border:2px solid #c9d3de; border-radius:999px; padding:11px 18px; min-height:48px; box-sizing:border-box; display:inline-flex; align-items:center; text-decoration:none;}
+.sv3-cats a:hover{border-color:#0077de;}
+.sv3-cats a[aria-current="page"]{background:#0077de; border-color:#0077de; color:#fff;}
+.sv3-cats a:focus-visible, .sv3-pill:focus-visible, .sv3-sort select:focus-visible{outline:3px solid #0077de; outline-offset:3px;}
+.sv3-bar{background:#fff; border-radius:24px; padding:18px 20px; margin:0 0 20px; display:flex; gap:16px 28px; flex-wrap:wrap; align-items:flex-end; box-shadow:0 6px 20px rgba(11,26,43,.08);}
+.sv3-group{display:flex; flex-direction:column; gap:8px; min-width:0;}
+.sv3-label{margin:0; font-size:.95rem; font-weight:700; color:#4c5d70;}
+.sv3-pills{display:flex; gap:8px; flex-wrap:wrap;}
+.sv3-pill{font:inherit; font-size:1rem; font-weight:700; color:#0b1a2b; background:#fff; border:2px solid #c9d3de; border-radius:999px; padding:9px 16px; min-height:46px; cursor:pointer;}
+.sv3-pill:hover{border-color:#0077de;}
+.sv3-pill[aria-pressed="true"]{background:#0077de; border-color:#0077de; color:#fff;}
+.sv3-sort select{font:inherit; font-size:1rem; font-weight:700; color:#0b1a2b; background:#fff; border:2px solid #c9d3de; border-radius:999px; padding:9px 14px; min-height:46px;}
+.sv3-count{margin:0 0 12px; font-weight:700; color:#4c5d70;}
+.sv3-brand{display:block; font-size:.78rem; font-weight:700; color:#4c5d70; margin-top:2px;}
+.sv3-on .racket-brand-heading{display:none;}
+.sv3-out{margin:28px 0 0;}
+.sv3-out > summary{cursor:pointer; font-weight:700; font-size:1.05rem; color:#0b1a2b; padding:12px 0; min-height:48px; box-sizing:border-box;}
+.sv3-out .racket-grid{margin-top:12px;}
+.sv3-hide{display:none !important;}
+.sv3-after{margin-top:36px;}
+.hero h1{overflow-wrap:anywhere; hyphens:auto;}
+@media (max-width:480px){ .hero h1{font-size:clamp(1.7rem,8.4vw,2.4rem); line-height:1.1;} }
+@media (max-width:760px){
+  .sv3-bar{padding:14px; border-radius:20px; gap:14px;}
+  .sv3-group{width:100%;}
+  .sv3-pills{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; padding-bottom:2px;}
+  .sv3-pills::-webkit-scrollbar{display:none;}
+  .sv3-pill{flex:none;}
+  .sv3-sort select{width:100%;}
+  .sv3-cats a{flex:1 1 auto; justify-content:center; padding:11px 12px;}
+}
+</style>
+<!-- shop-hero -->
+<style>
+.hero.shop-hero{background:linear-gradient(90deg, rgba(11,26,43,.94) 0%, rgba(11,26,43,.72) 42%, rgba(11,26,43,0) 72%), url('images/photos/shop-wilson-defy-wide.webp') right center/cover no-repeat #06070a;}
+@media (min-width:1440px){.hero.shop-hero{background-size:auto, auto 100%;}}
+@media (min-width:821px) and (max-width:1439px){.hero.shop-hero{background-position:0 0, right -150px center;} .hero.shop-hero .hero-inner{max-width:52%;}}
+@media (min-width:821px) and (max-width:1099px){.hero.shop-hero{background-position:0 0, right -190px center;} .hero.shop-hero .hero-inner{max-width:47%;}}
+@media (min-width:821px){.hero.shop-hero{display:flex; flex-direction:column; justify-content:center;}}
+@media (min-width:1100px){.hero.shop-hero{min-height:480px;}}
+@media (min-width:821px) and (max-width:1099px){.hero.shop-hero{min-height:515px;}}
+@media (max-width:820px){.hero.shop-hero{background:linear-gradient(180deg, rgba(11,26,43,.62) 0%, rgba(11,26,43,.88) 100%), url('images/photos/shop-wilson-defy-tall.webp') center 28%/cover no-repeat #06070a;}}
+</style>
+</head>
+<body class="v2">
+<div class="site-top">
+<div class="promo-banner">
+  <div class="promo-track">
+    <span>Courts open now — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Book now on Playtomic →</a></span>
+    <span>Courts open now — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Book now on Playtomic →</a></span>
+    <span>Courts open now — <a href="https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3" target="_blank" rel="noopener" data-pick="court">Book now on Playtomic →</a></span>
+  </div>
+</div>
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo"><img src="https://www.racketsacademy.ch/images/wix/834be8bc03b7.png" alt="Rackets Academy logo" width="180" height="63"></a>
+    <nav class="navlinks">
+      <a href="book.html">Book</a>
+      <a href="training.html">Coaching</a>
+      <a href="events.html">Events</a>
+      <a href="camps.html">Camps</a>
+      <a href="company.html">Companies</a>
+      <a href="spa-and-sauna.html">Spa</a>
+      <a href="rackets-plus.html">Membership</a>
+      <a href="shop.html" class="active">Shop</a>
+      <div class="lang-switch">
+        <button type="button" aria-haspopup="true">EN</button>
+        <div class="lang-menu"><a href="#">English</a><a href="de/gift-vouchers.html">Deutsch</a><a href="fr/gift-vouchers.html">Français</a></div>
+      </div>
+    </nav>
+    <div class="lang-switch">
+      <button type="button" aria-haspopup="true">EN</button>
+      <div class="lang-menu"><a href="#">English</a><a href="de/gift-vouchers.html">Deutsch</a><a href="fr/gift-vouchers.html">Français</a></div>
+    </div>
+    <a class="nav-cta" href="book.html" data-pick="court">Book a court</a>
+    <button class="nav-toggle nav-toggle-word" aria-label="Menu" aria-expanded="false"><i class="nt-bars"><b></b><b></b><b></b></i><em class="nt-open">Menu</em><em class="nt-close">Close</em></button>
+  </div>
+</header>
+</div>
+
+<section class="hero" style="padding:34px 0 30px;">
+  <span class="ball b1"></span><span class="ball b2"></span><span class="ball b3"></span>
+  <div class="wrap hero-inner">
+    <h1>Your spa pass</h1>
+    <p class="lede">Book the spa in Salgesch, without an app and without paying. You see the door code right after booking.</p>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap sp"><style>
+.sp{max-width:620px;}
+.sp-box{background:#fff;border:2px solid #d7e0ea;border-radius:18px;padding:18px 18px;margin:0 0 16px;}
+.sp .sp-box h2{font-size:1.25rem;line-height:1.2;margin:0 0 10px;}
+.sp-pass{background:#0b1a2b;color:#fff;border-color:#0b1a2b;}
+.sp-pass b{color:var(--green);} .sp-pass .sp-sub{opacity:.85;}
+.sp-label{font-weight:700;color:#4c5d70;margin:14px 0 8px;font-size:.95rem;}
+.sp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.sp-chips::-webkit-scrollbar{display:none;}
+.sp-chip{flex:none;font:inherit;font-weight:700;font-size:1rem;color:#0b1a2b;background:#fff;border:2px solid #c9d3de;border-radius:999px;padding:9px 16px;min-height:46px;cursor:pointer;}
+.sp-chip[aria-pressed="true"]{background:#0077de;border-color:#0077de;color:#fff;}
+.sp-times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.sp-step{display:flex;align-items:center;gap:14px;font-weight:800;font-size:1.2rem;}
+.sp-step button{width:46px;height:46px;border-radius:50%;border:2px solid #c9d3de;background:#fff;font:inherit;font-size:1.4rem;cursor:pointer;}
+.sp-go{width:100%;margin-top:18px;text-align:center;font-size:1.1rem;padding:15px;}
+.sp-code{font-size:2.6rem;font-weight:900;letter-spacing:.08em;color:#0b1a2b;background:var(--green);border-radius:14px;text-align:center;padding:12px;margin:10px 0;}
+.sp-bk{border-top:1px solid #e3e9f0;padding:12px 0;} .sp-bk:first-of-type{border-top:0;}
+.sp-bk .sp-when{font-weight:800;}
+.sp-small{font-size:.9rem;opacity:.8;}
+.sp-link{background:none;border:0;padding:0;font:inherit;color:#045bab;text-decoration:underline;cursor:pointer;margin-right:14px;}
+.sp-msg{color:#b00020;font-weight:700;margin-top:10px;}
+#sp-form{scroll-margin-top:110px;}
+</style><div id="sp-app"></div></div></section>
+<script type="application/json" id="sp-t">{"title": "Your spa pass | Rackets Academy", "h1": "Your spa pass", "lede": "Book the spa in Salgesch, without an app and without paying. You see the door code right after booking.", "hi": "Hi", "loading": "Loading your pass…", "none": "No spa pass is saved on this phone yet. Open the link from your email once.", "buy": "Buy a spa voucher or pass", "left": "visits left", "until": "Valid until", "aboStart": "Your pass starts with the first booking.", "expired": "Your pass has expired.", "empty": "All visits have been used.", "next": "Your next bookings", "book": "New booking", "day": "Day", "dur": "Duration", "h": "h", "people": "People", "time": "Start time", "noslot": "No free time left on this day. Please choose another day.", "pickTime": "Choose a start time", "btn": "Book", "booking": "Booking…", "done": "Booked!", "code": "Door code", "codeHint": "Type the code at the door and confirm with #. Best take a screenshot.", "codeLater": "You get the door code by email at the latest 24 hours before, and you also see it here.", "cal": "Add to calendar", "cancel": "Cancel", "cancelQ": "Cancel this booking?", "cancelled": "Cancelled.", "private": "Private spa: the whole spa just for you.", "err": "That did not work. Try again or write to us on WhatsApp.", "help": "Need help? Write to us on WhatsApp: +41 77 278 01 15", "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "today": "Today", "tomorrow": "Tomorrow", "addr": "Littenstrasse 30, 3970 Salgesch", "gv": "gift-vouchers.html"}</script>
+<script>
+(function () {
+  var T = JSON.parse(document.getElementById('sp-t').textContent), SHOP = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec', LANG = document.documentElement.lang.slice(0, 2);
+  var root = document.getElementById('sp-app'), KEY = 'ra_spapass';
+  var m = location.hash.match(/t=([a-f0-9]{32})/);
+  if (m) { try { localStorage.setItem(KEY, m[1]); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  var tok = m ? m[1] : (function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } })();
+  var st = null, sel = { date: null, minutes: 120, people: 1, time: null };
+  function el(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function nice(ds) { var d = new Date(ds + 'T12:00:00'); return T.days[d.getDay()] + ' ' + ds.slice(8, 10) + '.' + ds.slice(5, 7) + '.'; }
+  function endT(t, m) { var x = +t.slice(0, 2) * 60 + +t.slice(3, 5) + m; return ('0' + Math.floor(x / 60)).slice(-2) + ':' + ('0' + x % 60).slice(-2); }
+  function post(obj) { var f = new FormData(); Object.keys(obj).forEach(function (k) { f.append(k, obj[k]); }); f.append('t', tok); f.append('lang', LANG); f.append('mode', 'json');
+    return fetch(SHOP, { method: 'POST', body: f }).then(function (r) { return r.json(); }); }
+  function ics(b) {
+    var s = b.date.replace(/-/g, '') + 'T' + b.time.replace(':', '') + '00', e = b.date.replace(/-/g, '') + 'T' + endT(b.time, b.minutes).replace(':', '') + '00';
+    var txt = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Rackets Academy//Spa//EN\r\nBEGIN:VEVENT\r\nUID:' + b.ref + '@racketsacademy.ch\r\nDTSTART;TZID=Europe/Zurich:' + s + '\r\nDTEND;TZID=Europe/Zurich:' + e +
+      '\r\nSUMMARY:Spa Rackets Academy\r\nLOCATION:' + T.addr.replace(/,/g, '\\,') + '\r\nDESCRIPTION:' + (b.code ? T.code + ' ' + b.code + ' #' : '') + '\r\nEND:VEVENT\r\nEND:VCALENDAR';
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(txt);
+  }
+  function bookingHtml(b, big) {
+    return '<div class="sp-bk"><div class="sp-when">' + nice(b.date) + ' · ' + b.time + '–' + endT(b.time, b.minutes) + '</div>' +
+      (b.code ? '<div class="sp-code">' + esc(b.code) + ' #</div><p class="sp-small">' + T.codeHint + '</p>' : '<p class="sp-small">' + T.codeLater + '</p>') +
+      '<p><a class="sp-link" href="' + ics(b) + '" download="spa-' + b.date + '.ics">' + T.cal + '</a>' +
+      (big ? '' : '<button type="button" class="sp-link" data-cancel="' + esc(b.ref) + '">' + T.cancel + '</button>') + '</p></div>';
+  }
+  function none() { root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p><p><a class="btn btn-green" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>'; }
+  function load() {
+    if (!tok) return none();
+    root.innerHTML = '<p>' + T.loading + '</p>';
+    fetch(SHOP + '?action=pass&t=' + tok).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) { try { localStorage.removeItem(KEY); } catch (e) {} return none(); }
+      st = j; sel.minutes = j.durations.indexOf(120) >= 0 ? 120 : j.durations[0]; sel.people = j.kind === 'card' ? 1 : j.people; sel.time = null; render();
+    }).catch(function () { root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; });
+  }
+  function render() {
+    var info = st.kind === 'abo' ? (st.until ? T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>' : T.aboStart)
+      : (st.left != null ? '<b>' + st.left + '</b> ' + T.left + ' · ' : '') + T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>';
+    var h = '<div class="sp-box sp-pass"><p style="margin:0 0 4px;">' + T.hi + ' ' + esc(st.first) + '</p><h2 style="color:#fff;">' + esc(st.label) + '</h2><p class="sp-sub" style="margin:0;">' + info + '</p>' +
+      (st.priv ? '<p class="sp-sub">' + T.private + '</p>' : '') + '</div>';
+    if (st.bookings.length) h += '<div class="sp-box"><h2>' + T.next + '</h2>' + st.bookings.map(function (b) { return bookingHtml(b, false); }).join('') + '</div>';
+    var blocked = st.expired ? T.expired : (st.left === 0 ? T.empty : '');
+    if (blocked) h += '<div class="sp-box"><p>' + blocked + '</p><p><a class="btn btn-green" href="' + T.gv + '#spa">' + T.buy + '</a></p></div>';
+    else {
+      h += '<div class="sp-box" id="sp-form"><h2>' + T.book + '</h2><p class="sp-label">' + T.day + '</p><div class="sp-chips" id="sp-days"></div>';
+      if (st.durations.length > 1) h += '<p class="sp-label">' + T.dur + '</p><div class="sp-chips" id="sp-durs">' + st.durations.map(function (d) { return '<button type="button" class="sp-chip" data-min="' + d + '" aria-pressed="' + (d === sel.minutes) + '">' + d / 60 + ' ' + T.h + '</button>'; }).join('') + '</div>';
+      if (st.kind === 'card' && st.maxPeople > 1) h += '<p class="sp-label">' + T.people + '</p><div class="sp-step"><button type="button" data-p="-1">−</button><span id="sp-pp">' + sel.people + '</span><button type="button" data-p="1">+</button></div>';
+      h += '<p class="sp-label">' + T.time + '</p><div id="sp-times"></div><button type="button" class="btn btn-green sp-go" id="sp-go" disabled>' + T.pickTime + '</button><p class="sp-msg" id="sp-msg"></p></div>';
+    }
+    h += '<p class="sp-small">' + T.help + '</p>';
+    root.innerHTML = h;
+    if (!blocked) days();
+  }
+  function days() {
+    var wrap = document.getElementById('sp-days'), d0 = new Date(), out = '';
+    for (var i = 0; i < 21; i++) {
+      var d = new Date(d0.getTime() + i * 864e5), ds = iso(d);
+      if (st.until && ds > st.until) break;
+      out += '<button type="button" class="sp-chip" data-date="' + ds + '">' + (i === 0 ? T.today : i === 1 ? T.tomorrow : nice(ds)) + '</button>';
+    }
+    wrap.innerHTML = out;
+    if (!sel.date || !wrap.querySelector('[data-date="' + sel.date + '"]')) sel.date = iso(d0);
+    pressDay(); slots();
+  }
+  function pressDay() { document.querySelectorAll('#sp-days .sp-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.date === sel.date ? 'true' : 'false'); }); }
+  function slots() {
+    var box = document.getElementById('sp-times'), go = document.getElementById('sp-go');
+    sel.time = null; go.disabled = true; go.textContent = T.pickTime; box.innerHTML = '<p class="sp-small">' + T.loading.replace(/…| pass.*/, '') + '…</p>';
+    post({ formType: 'passslots', date: sel.date, minutes: sel.minutes, people: sel.people }).then(function (j) {
+      if (!j.ok) { box.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; return; }
+      box.innerHTML = j.slots.length ? '<div class="sp-times">' + j.slots.map(function (s) { return '<button type="button" class="sp-chip" data-time="' + s + '">' + s + '</button>'; }).join('') + '</div>' : '<p>' + T.noslot + '</p>';
+    }).catch(function () { box.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; });
+  }
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.date) { sel.date = b.dataset.date; pressDay(); slots(); }
+    else if (b.dataset.min) { sel.minutes = +b.dataset.min; document.querySelectorAll('#sp-durs .sp-chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); slots(); }
+    else if (b.dataset.p) { sel.people = Math.max(1, Math.min(st.maxPeople, sel.people + +b.dataset.p)); document.getElementById('sp-pp').textContent = sel.people; slots(); }
+    else if (b.dataset.time) { sel.time = b.dataset.time; document.querySelectorAll('#sp-times .sp-chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var go = document.getElementById('sp-go'); go.disabled = false; go.textContent = T.btn + ' · ' + nice(sel.date) + ' ' + sel.time; }
+    else if (b.id === 'sp-go' && sel.time) {
+      b.disabled = true; b.textContent = T.booking; document.getElementById('sp-msg').textContent = '';
+      post({ formType: 'passbook', date: sel.date, time: sel.time, minutes: sel.minutes, people: sel.people }).then(function (j) {
+        if (!j.ok) { document.getElementById('sp-msg').textContent = j.error || T.err; slots(); return; }
+        var f = document.getElementById('sp-form');
+        f.innerHTML = '<h2>' + T.done + '</h2>' + bookingHtml(j.booking, true);
+        f.scrollIntoView({ block: 'start' });
+        st.left = j.left; st.until = j.until || st.until; st.bookings.push(j.booking);
+      }).catch(function () { document.getElementById('sp-msg').textContent = T.err; b.disabled = false; b.textContent = T.btn; });
+    }
+    else if (b.dataset.cancel && confirm(T.cancelQ)) {
+      post({ formType: 'passcancel', ref: b.dataset.cancel }).then(function (j) { if (!j.ok) alert(j.error || T.err); load(); });
+    }
+  });
+  load();
+})();
+</script>
+
+<div class="buy-modal-overlay" id="buy-modal-overlay">
+  <div class="buy-modal">
+    <button type="button" class="buy-modal-close" id="buy-modal-close" aria-label="Close">&times;</button>
+    <h3 id="buy-modal-title"></h3>
+    <div class="buy-modal-price" id="buy-modal-price"></div>
+    <form id="buy-modal-form" class="shop-form" method="POST" action="https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec" target="_blank">
+      <input type="hidden" name="formType" id="modal-formType">
+      <input type="hidden" name="price" id="modal-price">
+      <input type="hidden" name="qty" id="modal-qty">
+      <input type="hidden" name="duration" id="modal-duration">
+      <input type="hidden" name="racketModel" id="modal-racketModel">
+      <input type="hidden" name="racketLabel" id="modal-racketLabel">
+
+      <label class="shop-field">
+        Which location?
+        <select id="modal-location" required>
+          <option value="Salgesch">Salgesch</option>
+          <option value="Sion">Sion</option>
+        </select>
+      </label>
+      <label class="shop-field">
+        Your name
+        <input type="text" name="buyerName" required>
+      </label>
+      <label class="shop-field">
+        Your email <span id="modal-email-note" data-voucher="(vouchers will be sent here)" data-racket="(your confirmation will be sent here)" style="font-weight:400; opacity:.7;">(vouchers will be sent here)</span>
+        <input type="email" name="buyerEmail" required>
+      </label>
+      <label class="shop-field" id="modal-gift-wrap">
+        Gift message <span style="font-weight:400; opacity:.7;">(optional, shown on the voucher)</span>
+        <textarea name="giftMessage" rows="3" maxlength="200"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-green" style="width:100%; text-align:center;">Continue to payment</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="https://www.racketsacademy.ch/images/wix/fd51e1e7dfdf.png" alt="Rackets Academy" width="200" height="72" style="margin-bottom:8px;">
+    <p style="opacity:.85; margin:0 0 14px;">PLAY. COMPETE. ENJOY.</p>
+    <div class="footer-grid ux-foot"><div><h4>Salgesch</h4><a href="https://www.google.com/maps/search/?api=1&query=Littenstrasse+30+3970+Salgesch" target="_blank" rel="noopener">Littenstrasse 30, 3970 Salgesch</a><p><a class="foot-sport" href="padel-valais.html">Padel</a> · <a class="foot-sport" href="pickleball.html">Pickleball</a> · <a class="foot-sport" href="tennis.html">Tennis</a> · Spa</p><p>Daily 7am–11:30pm</p></div><div><h4>Sion</h4><a href="https://www.google.com/maps/search/?api=1&query=Route+de+Pr%C3%A9jeux+16+1950+Sion" target="_blank" rel="noopener">Route de Préjeux 16, 1950 Sion</a><p><a class="foot-sport" href="padel-valais.html">Padel</a></p><p>Daily 7am–11:30pm</p></div><div class="foot-links"><h4>Quick links</h4><a href="book.html">Book a court</a><a href="training.html">Courses</a><a href="faq.html">FAQ</a><a href="gift-vouchers.html">Gift vouchers</a><a href="shop.html">Shop</a><a href="events.html">Events</a></div><div class="footer-contact"><h4>Contact</h4><a class="foot-wa" href="https://wa.me/41772780115?text=Hola%21%20I%20have%20a%20question%20about%20Rackets%20Academy." target="_blank" rel="noopener">Message us on WhatsApp</a><p>Quick reply · +41 77 278 01 15</p><a href="mailto:phil@racketsacademy.ch">phil@racketsacademy.ch</a></div></div>
+    <div class="sponsor-row">
+      <div class="sponsor-track">
+      <a href="https://www.wilson.com" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/5887f86ed50b.png" alt="Wilson" loading="lazy"></a>
+      <a href="https://www.estrellagalicia.es" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e0ff8b826424.png" alt="Estrella Galicia" loading="lazy"></a>
+      <a href="https://www.decathlon.ch" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/75ca95274283.png" alt="Decathlon" loading="lazy"></a>
+      <a href="https://www.coca-cola.com/ch/de/brands/powerade" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4662d7547275.png" alt="Powerade" loading="lazy"></a>
+      <a href="https://tanguy.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4c92a56af6fb.png" alt="Garage Tanguy" loading="lazy"></a>
+      <a href="https://tanguy.hyundai.ch/fr" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/f74a1e85ce45.png" alt="Hyundai" loading="lazy"></a>
+      <a href="https://www.scleanup.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d7bc95225fa2.png" alt="S Clean-up" loading="lazy"></a>
+      <a href="https://shop.morand.ch/shop/category/sirops-65" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e03b161cd8bb.png" alt="Distillerie Morand" loading="lazy"></a>
+      <a href="https://rivella.ch/de/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d4f0de57b68e.png" alt="Rivella" loading="lazy"></a>
+      <a href="https://www.wilson.com" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/5887f86ed50b.png" alt="Wilson" loading="lazy"></a>
+      <a href="https://www.estrellagalicia.es" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e0ff8b826424.png" alt="Estrella Galicia" loading="lazy"></a>
+      <a href="https://www.decathlon.ch" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/75ca95274283.png" alt="Decathlon" loading="lazy"></a>
+      <a href="https://www.coca-cola.com/ch/de/brands/powerade" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4662d7547275.png" alt="Powerade" loading="lazy"></a>
+      <a href="https://tanguy.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/4c92a56af6fb.png" alt="Garage Tanguy" loading="lazy"></a>
+      <a href="https://tanguy.hyundai.ch/fr" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/f74a1e85ce45.png" alt="Hyundai" loading="lazy"></a>
+      <a href="https://www.scleanup.ch/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d7bc95225fa2.png" alt="S Clean-up" loading="lazy"></a>
+      <a href="https://shop.morand.ch/shop/category/sirops-65" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/e03b161cd8bb.png" alt="Distillerie Morand" loading="lazy"></a>
+      <a href="https://rivella.ch/de/" target="_blank" rel="noopener"><img src="https://www.racketsacademy.ch/images/wix/d4f0de57b68e.png" alt="Rivella" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="foot-more"><a href="about.html">About</a> · <a href="sponsoring.html">Become a sponsor</a> · <a href="intern.html" rel="nofollow">Team login</a></span>
+      <span>© 2026 Rackets Academy</span>
+      <span><a href="terms-and-conditions.html">Terms &amp; Conditions</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="impressum.html">Imprint</a></span>
+    </div>
+  </div>
+</footer>
+<script src="nav.js?v=56"></script>
+
+</body>
+</html>
