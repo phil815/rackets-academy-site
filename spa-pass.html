@@ -188,7 +188,7 @@
 .sp-msg{color:#b00020;font-weight:700;margin-top:10px;}
 #sp-form{scroll-margin-top:110px;}
 </style><div id="sp-app"></div></div></section>
-<script type="application/json" id="sp-t">{"title": "Your spa pass | Rackets Academy", "h1": "Your spa pass", "lede": "Book the spa in Salgesch, without an app and without paying. You see the door code right after booking.", "hi": "Hi", "loading": "Loading your pass…", "none": "No spa pass is saved on this phone yet. Open the link from your email once.", "buy": "Buy a spa voucher or pass", "left": "visits left", "until": "Valid until", "aboStart": "Your pass starts with the first booking.", "expired": "Your pass has expired.", "empty": "All visits have been used.", "next": "Your next bookings", "book": "New booking", "day": "Day", "dur": "Duration", "h": "h", "people": "People", "time": "Start time", "noslot": "No free time left on this day. Please choose another day.", "pickTime": "Choose a start time", "btn": "Book", "booking": "Booking…", "done": "Booked!", "code": "Door code", "codeHint": "Type the code at the door and confirm with #. Best take a screenshot.", "codeLater": "You get the door code by email at the latest 24 hours before, and you also see it here.", "cal": "Add to calendar", "cancel": "Cancel", "cancelQ": "Cancel this booking?", "cancelled": "Cancelled.", "cancelRule": "Cancel up to 24 hours before.", "noCancel": "Cancelling is no longer possible (up to 24 hours before).", "private": "Private spa: the whole spa just for you.", "err": "That did not work. Try again or write to us on WhatsApp.", "help": "Need help? Write to us on WhatsApp: +41 77 278 01 15", "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "today": "Today", "tomorrow": "Tomorrow", "addr": "Littenstrasse 30, 3970 Salgesch", "gv": "gift-vouchers.html"}</script>
+<script type="application/json" id="sp-t">{"title": "Your spa pass | Rackets Academy", "h1": "Your spa pass", "lede": "Book the spa in Salgesch, without an app and without paying. You see the door code right after booking.", "hi": "Hi", "loading": "Loading your pass…", "none": "No spa pass is saved on this phone yet. Open the link from your email once.", "buy": "Buy a spa voucher or pass", "left": "visits left", "until": "Valid until", "aboStart": "Your pass starts with the first booking.", "expired": "Your pass has expired.", "empty": "All visits have been used.", "next": "Your next bookings", "book": "New booking", "day": "Day", "dur": "Duration", "h": "h", "people": "People", "time": "Start time", "noslot": "No free time left on this day. Please choose another day.", "pickTime": "Choose a start time", "btn": "Book", "booking": "Booking…", "done": "Booked!", "slotsLoading": "Loading free times…", "code": "Door code", "codeHint": "Type the code at the door and confirm with #. Best take a screenshot.", "codeLater": "You get the door code by email at the latest 24 hours before, and you also see it here.", "cal": "Add to calendar", "cancel": "Cancel", "cancelQ": "Cancel this booking?", "cancelled": "Cancelled.", "cancelRule": "Cancel up to 24 hours before.", "noCancel": "Cancelling is no longer possible (up to 24 hours before).", "private": "Private spa: the whole spa just for you.", "err": "That did not work. Try again or write to us on WhatsApp.", "help": "Need help? Write to us on WhatsApp: +41 77 278 01 15", "days": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "today": "Today", "tomorrow": "Tomorrow", "addr": "Littenstrasse 30, 3970 Salgesch", "gv": "gift-vouchers.html"}</script>
 <script>
 (function () {
   var T = JSON.parse(document.getElementById('sp-t').textContent), SHOP = 'https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec', LANG = document.documentElement.lang.slice(0, 2);
@@ -227,9 +227,12 @@
       st = j; sel.minutes = j.durations.indexOf(120) >= 0 ? 120 : j.durations[0]; sel.people = j.kind === 'card' ? 1 : j.people; sel.time = null; render();
     }).catch(function () { root.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; });
   }
-  function render() {
-    var info = st.kind === 'abo' ? (st.until ? T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>' : T.aboStart)
+  function passInfo() {
+    return st.kind === 'abo' ? (st.until ? T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>' : T.aboStart)
       : (st.left != null ? '<b>' + st.left + '</b> ' + T.left + ' · ' : '') + T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>';
+  }
+  function render() {
+    var info = passInfo();
     var h = '<div class="sp-box sp-pass"><p style="margin:0 0 4px;">' + T.hi + ' ' + esc(st.first) + '</p><h2 style="color:#fff;">' + esc(st.label) + '</h2><p class="sp-sub" style="margin:0;">' + info + '</p>' +
       (st.priv ? '<p class="sp-sub">' + T.private + '</p>' : '') + '</div>';
     if (st.bookings.length) h += '<div class="sp-box"><h2>' + T.next + '</h2>' + st.bookings.map(function (b) { return bookingHtml(b, false); }).join('') + '</div>';
@@ -259,7 +262,7 @@
   function pressDay() { document.querySelectorAll('#sp-days .sp-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.date === sel.date ? 'true' : 'false'); }); }
   function slots() {
     var box = document.getElementById('sp-times'), go = document.getElementById('sp-go');
-    sel.time = null; go.disabled = true; go.textContent = T.pickTime; box.innerHTML = '<p class="sp-small">' + T.loading.replace(/…| pass.*/, '') + '…</p>';
+    sel.time = null; go.disabled = true; go.textContent = T.pickTime; box.innerHTML = '<p class="sp-small">' + T.slotsLoading + '</p>';
     post({ formType: 'passslots', date: sel.date, minutes: sel.minutes, people: sel.people }).then(function (j) {
       if (!j.ok) { box.innerHTML = '<p class="sp-msg">' + T.err + '</p>'; return; }
       box.innerHTML = j.slots.length ? '<div class="sp-times">' + j.slots.map(function (s) { return '<button type="button" class="sp-chip" data-time="' + s + '">' + s + '</button>'; }).join('') + '</div>' : '<p>' + T.noslot + '</p>';
@@ -280,6 +283,7 @@
         f.innerHTML = '<h2>' + T.done + '</h2>' + bookingHtml(j.booking, true);
         f.scrollIntoView({ block: 'start' });
         st.left = j.left; st.until = j.until || st.until; st.bookings.push(j.booking);
+        var pi = root.querySelector('.sp-pass .sp-sub'); if (pi) pi.innerHTML = passInfo();
       }).catch(function () { document.getElementById('sp-msg').textContent = T.err; b.disabled = false; b.textContent = T.btn; });
     }
     else if (b.dataset.cancel && confirm(T.cancelQ)) {
