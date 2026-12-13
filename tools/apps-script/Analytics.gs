@@ -122,7 +122,7 @@ function action_(arr, type) {
 
 // Meta Ads: pro Tag und Anzeige
 function metaAds_(end) {
-  var rows = [['date', 'campaign', 'adset', 'ad', 'spend_chf', 'impressions', 'reach', 'link_clicks', 'landing_page_views', 'video_3s_views', 'ctr_link_%', 'cpc_link_chf']];
+  var rows = [['date', 'campaign', 'adset', 'ad', 'spend_chf', 'impressions', 'reach', 'link_clicks', 'landing_page_views', 'video_3s_views', 'ctr_link_%', 'cpc_link_chf', 'chats']];
   graphAll_(META_ACT_ + '/insights', {
     level: 'ad', time_increment: 1, limit: 500,
     time_range: JSON.stringify({ since: START_, until: end }),
@@ -131,7 +131,8 @@ function metaAds_(end) {
     var clicks = Number(r.inline_link_clicks || 0), spend = Number(r.spend || 0), imp = Number(r.impressions || 0);
     rows.push([r.date_start, r.campaign_name, r.adset_name, r.ad_name, spend, imp, Number(r.reach || 0), clicks,
       action_(r.actions, 'landing_page_view'), action_(r.actions, 'video_view'),
-      imp ? Math.round(clicks / imp * 10000) / 100 : 0, clicks ? Math.round(spend / clicks * 100) / 100 : '']);
+      imp ? Math.round(clicks / imp * 10000) / 100 : 0, clicks ? Math.round(spend / clicks * 100) / 100 : '',
+      action_(r.actions, 'onsite_conversion.messaging_conversation_started_7d')]);   // chats: begonnene Chats (WhatsApp, Messenger, Instagram Direct) aus Click-to-Chat-Anzeigen (letzte Spalte, damit die alten Spalten bleiben)
   });
   var head = rows.shift(); rows.sort(function (a, b) { return a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0; }); rows.unshift(head);
   return rows;
