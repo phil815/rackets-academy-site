@@ -9,7 +9,7 @@ L={
  'pickTime':'Wähl eine Startzeit','btn':'Buchen','booking':'Wird gebucht…','done':'Gebucht!','slotsLoading':'Freie Zeiten werden geladen…','code':'Türcode','codeHint':'Tippe den Code an der Tür und bestätige mit #. Mach am besten einen Screenshot.',
  'codeLater':'Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail, dann steht er auch hier.','cal':'In den Kalender','cancel':'Stornieren','cancelQ':'Diese Buchung stornieren?','cancelled':'Storniert.','cancelRule':'Stornieren bis 24 Std. vorher.','noCancel':'Stornieren nicht mehr möglich (bis 24 Std. vorher).',
  'private':'Privat-Spa: das ganze Spa für euch.','err':'Das hat nicht geklappt. Versuch es nochmal oder schreib uns auf WhatsApp.','help':'Hilfe? Schreib uns auf WhatsApp: +41 77 278 01 15',
- 'forgot':'Link vergessen?','forgotText':'Gib die E-Mail ein, mit der du den Spa-Pass bekommen hast. Wir schicken dir den Link nochmal. Hast du ihn geschenkt bekommen, ging der Link an die Person, die ihn gekauft hat.','email':'E-Mail','forgotBtn':'Link schicken','forgotDone':'Falls es zu dieser E-Mail einen Spa-Pass gibt, ist der Link jetzt unterwegs. Schau auch im Spam-Ordner nach.',
+ 'forgot':'Link vergessen?','forgotText':'Gib deine E-Mail oder Handynummer ein. Per E-Mail kommt der Link sofort. Mit der Handynummer schicken wir ihn dir per WhatsApp, sobald jemand vom Team es sieht. Hast du den Pass geschenkt bekommen, ging der Link an die Person, die ihn gekauft hat.','email':'E-Mail oder Handynummer','forgotDonePhone':'Falls es zu dieser Nummer einen Spa-Pass gibt, schicken wir dir den Link per WhatsApp, sobald jemand vom Team es sieht. Eilt es, schreib uns auf WhatsApp: +41 77 278 01 15','forgotBtn':'Link schicken','forgotDone':'Falls es zu dieser E-Mail einen Spa-Pass gibt, ist der Link jetzt unterwegs. Schau auch im Spam-Ordner nach.',
  'days':['So','Mo','Di','Mi','Do','Fr','Sa'],'today':'Heute','tomorrow':'Morgen','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'fr':{'title':'Ton pass spa | Rackets Academy','h1':'Ton pass spa','lede':'Réserve le spa de Salgesch, sans app et sans payer. Le code de la porte s’affiche ici 24 h avant ton créneau, et tu le reçois aussi par e-mail.',
  'hi':'Bonjour','loading':'Chargement de ton pass…','none':'Aucun pass spa n’est encore enregistré sur ce téléphone. Ouvre une fois le lien de ton e-mail.','buy':'Acheter un bon ou un abo spa',
@@ -18,7 +18,7 @@ L={
  'pickTime':'Choisis une heure','btn':'Réserver','booking':'Réservation…','done':'Réservé !','slotsLoading':'Chargement des horaires libres…','code':'Code de la porte','codeHint':'Tape le code à la porte et valide avec #. Le mieux : fais une capture d’écran.',
  'codeLater':'On t’envoie le code de la porte par e-mail 24 h avant ton créneau, il s’affiche alors aussi ici.','cal':'Ajouter au calendrier','cancel':'Annuler','cancelQ':'Annuler cette réservation ?','cancelled':'Annulé.','cancelRule':'Annulation jusqu’à 24 h avant.','noCancel':'Annulation plus possible (jusqu’à 24 h avant).',
  'private':'Spa privatif : tout le spa pour vous.','err':'Ça n’a pas marché. Réessaie ou écris-nous sur WhatsApp.','help':'Besoin d’aide ? Écris-nous sur WhatsApp : +41 77 278 01 15',
- 'forgot':'Lien oublié ?','forgotText':'Indique l’e-mail avec lequel tu as reçu ton pass spa. On te renvoie le lien. Si on te l’a offert, le lien a été envoyé à la personne qui l’a acheté.','email':'E-mail','forgotBtn':'Envoyer le lien','forgotDone':'S’il existe un pass spa pour cet e-mail, le lien est en route. Regarde aussi dans les spams.',
+ 'forgot':'Lien oublié ?','forgotText':'Indique ton e-mail ou ton numéro de portable. Par e-mail, le lien arrive tout de suite. Avec ton numéro, on te l’envoie par WhatsApp dès que quelqu’un de l’équipe le voit. Si on t’a offert le pass, le lien a été envoyé à la personne qui l’a acheté.','email':'E-mail ou numéro de portable','forgotDonePhone':'S’il existe un pass spa pour ce numéro, on t’envoie le lien par WhatsApp dès que quelqu’un de l’équipe le voit. Si c’est urgent, écris-nous sur WhatsApp : +41 77 278 01 15','forgotBtn':'Envoyer le lien','forgotDone':'S’il existe un pass spa pour cet e-mail, le lien est en route. Regarde aussi dans les spams.',
  'days':['dim','lun','mar','mer','jeu','ven','sam'],'today':'Aujourd’hui','tomorrow':'Demain','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'en':{'title':'Your spa pass | Rackets Academy','h1':'Your spa pass','lede':'Book the spa in Salgesch, without an app and without paying. Your door code shows here 24 hours before your time, and we email it to you too.',
  'hi':'Hi','loading':'Loading your pass…','none':'No spa pass is saved on this phone yet. Open the link from your email once.','buy':'Buy a spa voucher or pass',
@@ -27,7 +27,7 @@ L={
  'pickTime':'Choose a start time','btn':'Book','booking':'Booking…','done':'Booked!','slotsLoading':'Loading free times…','code':'Door code','codeHint':'Type the code at the door and confirm with #. Best take a screenshot.',
  'codeLater':'We email you the door code 24 hours before your time, then it also shows here.','cal':'Add to calendar','cancel':'Cancel','cancelQ':'Cancel this booking?','cancelled':'Cancelled.','cancelRule':'Cancel up to 24 hours before.','noCancel':'Cancelling is no longer possible (up to 24 hours before).',
  'private':'Private spa: the whole spa just for you.','err':'That did not work. Try again or write to us on WhatsApp.','help':'Need help? Write to us on WhatsApp: +41 77 278 01 15',
- 'forgot':'Lost your link?','forgotText':'Enter the email you received your spa pass with. We will send you the link again. If it was a gift, the link went to the person who bought it.','email':'Email','forgotBtn':'Send link','forgotDone':'If there is a spa pass for this email, the link is on its way. Please also check your spam folder.',
+ 'forgot':'Lost your link?','forgotText':'Enter your email or mobile number. By email, the link arrives right away. With your number, we send it to you on WhatsApp as soon as someone from the team sees it. If the pass was a gift, the link went to the person who bought it.','email':'Email or mobile number','forgotDonePhone':'If there is a spa pass for this number, we will send you the link on WhatsApp as soon as someone from the team sees it. In a hurry? Write to us on WhatsApp: +41 77 278 01 15','forgotBtn':'Send link','forgotDone':'If there is a spa pass for this email, the link is on its way. Please also check your spam folder.',
  'days':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],'today':'Today','tomorrow':'Tomorrow','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 }
 CSS='''<style>
@@ -85,13 +85,14 @@ JS='''<script>
   function none() {
     root.innerHTML = '<div class="sp-box"><p>' + T.none + '</p>' +
       '<form id="sp-forgot"><h2>' + T.forgot + '</h2><p class="sp-small">' + T.forgotText + '</p>' +
-      '<label class="sp-label" for="sp-mail">' + T.email + '</label><input id="sp-mail" type="email" required autocomplete="email" inputmode="email" style="width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid #c9d3de;border-radius:12px;">' +
+      '<label class="sp-label" for="sp-mail">' + T.email + '</label><input id="sp-mail" type="text" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" style="width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid #c9d3de;border-radius:12px;">' +
       '<button class="btn btn-green sp-go" type="submit">' + T.forgotBtn + '</button><p id="sp-fmsg"></p></form>' +
       '<p style="margin-top:18px;"><a class="btn btn-green" href="' + T.gv + '#spa">' + T.buy + '</a></p><p class="sp-small">' + T.help + '</p></div>';
     document.getElementById('sp-forgot').addEventListener('submit', function (e) {
       e.preventDefault(); var b = this.querySelector('button'), msg = document.getElementById('sp-fmsg'); b.disabled = true;
-      post({ formType: 'passresend', email: document.getElementById('sp-mail').value.trim() })
-        .then(function (j) { if (!j || !j.ok) throw new Error('shop'); msg.className = ''; msg.textContent = T.forgotDone; })
+      var val = document.getElementById('sp-mail').value.trim(), byMail = val.indexOf('@') >= 0;   // ohne @ = Handynummer (Team schickt den Link per WhatsApp)
+      post(byMail ? { formType: 'passresend', email: val } : { formType: 'passresend', phone: val })
+        .then(function (j) { if (!j || !j.ok) throw new Error('shop'); msg.className = ''; msg.textContent = byMail ? T.forgotDone : T.forgotDonePhone; })
         .catch(function () { msg.className = 'sp-msg'; msg.textContent = T.err; b.disabled = false; });
     });
   }
