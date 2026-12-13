@@ -4,7 +4,7 @@ SHOP='https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSn
 L={
 'de':{'title':'Dein Spa-Pass | Rackets Academy','h1':'Dein Spa-Pass','lede':'Spa Salgesch buchen, ohne App und ohne Bezahlen. Den Türcode siehst du 24 Std. vor deiner Spa-Zeit hier, dazu kommt er per E-Mail.',
  'hi':'Hallo','loading':'Dein Pass wird geladen…','none':'Auf diesem Handy ist noch kein Spa-Pass gespeichert. Öffne einmal den Link aus deiner E-Mail.','buy':'Spa-Gutschein oder Abo kaufen',
- 'left':'Eintritte übrig','until':'Gültig bis','aboStart':'Dein Abo beginnt mit der ersten Buchung.','expired':'Dein Pass ist abgelaufen.','empty':'Alle Eintritte sind gebraucht.',
+ 'left':'Eintritte übrig','left1':'Eintritt übrig','until':'Gültig bis','aboStart':'Dein Abo beginnt mit der ersten Buchung.','expired':'Dein Pass ist abgelaufen.','empty':'Alle Eintritte sind gebraucht.',
  'next':'Deine nächsten Buchungen','book':'Neue Buchung','day':'Tag','dur':'Dauer','h':'Std.','people':'Personen','time':'Startzeit','noslot':'An diesem Tag ist keine Zeit mehr frei. Wähl einen anderen Tag.',
  'pickTime':'Wähl eine Startzeit','btn':'Buchen','booking':'Wird gebucht…','done':'Gebucht!','slotsLoading':'Freie Zeiten werden geladen…','code':'Türcode','codeHint':'Tippe den Code an der Tür und bestätige mit #. Mach am besten einen Screenshot.',
  'codeLater':'Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail, dann steht er auch hier.','cal':'In den Kalender','cancel':'Stornieren','cancelQ':'Diese Buchung stornieren?','cancelled':'Storniert.','cancelRule':'Stornieren bis 24 Std. vorher.','noCancel':'Stornieren nicht mehr möglich (bis 24 Std. vorher).',
@@ -13,7 +13,7 @@ L={
  'days':['So','Mo','Di','Mi','Do','Fr','Sa'],'today':'Heute','tomorrow':'Morgen','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'fr':{'title':'Ton pass spa | Rackets Academy','h1':'Ton pass spa','lede':'Réserve le spa de Salgesch, sans app et sans payer. Le code de la porte s’affiche ici 24 h avant ton créneau, et tu le reçois aussi par e-mail.',
  'hi':'Bonjour','loading':'Chargement de ton pass…','none':'Aucun pass spa n’est encore enregistré sur ce téléphone. Ouvre une fois le lien de ton e-mail.','buy':'Acheter un bon ou un abo spa',
- 'left':'entrées restantes','until':'Valable jusqu’au','aboStart':'Ton abo commence à la première réservation.','expired':'Ton pass a expiré.','empty':'Toutes les entrées sont utilisées.',
+ 'left':'entrées restantes','left1':'entrée restante','until':'Valable jusqu’au','aboStart':'Ton abo commence à la première réservation.','expired':'Ton pass a expiré.','empty':'Toutes les entrées sont utilisées.',
  'next':'Tes prochaines réservations','book':'Nouvelle réservation','day':'Jour','dur':'Durée','h':'h','people':'Personnes','time':'Heure de début','noslot':'Plus d’horaire libre ce jour-là. Choisis un autre jour.',
  'pickTime':'Choisis une heure','btn':'Réserver','booking':'Réservation…','done':'Réservé !','slotsLoading':'Chargement des horaires libres…','code':'Code de la porte','codeHint':'Tape le code à la porte et valide avec #. Le mieux : fais une capture d’écran.',
  'codeLater':'On t’envoie le code de la porte par e-mail 24 h avant ton créneau, il s’affiche alors aussi ici.','cal':'Ajouter au calendrier','cancel':'Annuler','cancelQ':'Annuler cette réservation ?','cancelled':'Annulé.','cancelRule':'Annulation jusqu’à 24 h avant.','noCancel':'Annulation plus possible (jusqu’à 24 h avant).',
@@ -22,7 +22,7 @@ L={
  'days':['dim','lun','mar','mer','jeu','ven','sam'],'today':'Aujourd’hui','tomorrow':'Demain','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
 'en':{'title':'Your spa pass | Rackets Academy','h1':'Your spa pass','lede':'Book the spa in Salgesch, without an app and without paying. Your door code shows here 24 hours before your time, and we email it to you too.',
  'hi':'Hi','loading':'Loading your pass…','none':'No spa pass is saved on this phone yet. Open the link from your email once.','buy':'Buy a spa voucher or pass',
- 'left':'visits left','until':'Valid until','aboStart':'Your pass starts with the first booking.','expired':'Your pass has expired.','empty':'All visits have been used.',
+ 'left':'visits left','left1':'visit left','until':'Valid until','aboStart':'Your pass starts with the first booking.','expired':'Your pass has expired.','empty':'All visits have been used.',
  'next':'Your next bookings','book':'New booking','day':'Day','dur':'Duration','h':'h','people':'People','time':'Start time','noslot':'No free time left on this day. Please choose another day.',
  'pickTime':'Choose a start time','btn':'Book','booking':'Booking…','done':'Booked!','slotsLoading':'Loading free times…','code':'Door code','codeHint':'Type the code at the door and confirm with #. Best take a screenshot.',
  'codeLater':'We email you the door code 24 hours before your time, then it also shows here.','cal':'Add to calendar','cancel':'Cancel','cancelQ':'Cancel this booking?','cancelled':'Cancelled.','cancelRule':'Cancel up to 24 hours before.','noCancel':'Cancelling is no longer possible (up to 24 hours before).',
@@ -106,7 +106,7 @@ JS='''<script>
   }
   function passInfo() {
     return st.kind === 'abo' ? (st.until ? T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>' : T.aboStart)
-      : (st.left != null ? '<b>' + st.left + '</b> ' + T.left + ' · ' : '') + T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>';
+      : (st.left != null ? '<b>' + st.left + '</b> ' + (st.left === 1 ? T.left1 : T.left) + ' · ' : '') + T.until + ' <b>' + st.until.split('-').reverse().join('.') + '</b>';
   }
   function render() {
     var info = passInfo();
