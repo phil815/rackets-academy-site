@@ -188,6 +188,7 @@ function openBuyModal(type, opts) {
   var giftWrap = document.getElementById('modal-gift-wrap');
   if (giftWrap) giftWrap.style.display = type === 'racket' ? 'none' : '';
   raShipSetup(type === 'racket', Number(opts.price) || 0);
+  raPhoneSetup(type === 'spapass' || type === 'spavoucher');
   var locWrap = locationSelect.closest('label') || locationSelect.parentNode;
   if (locWrap) locWrap.style.display = type === 'racketvoucher' ? 'none' : '';
   locationSelect.disabled = type === 'racketvoucher';
@@ -241,6 +242,32 @@ function raShipSetup(isRacket, base) {
   if (pick) pick.checked = true;
   box.querySelectorAll('input').forEach(function (i) { i.disabled = !isRacket; });
   raShipToggle();
+}
+// Spa-Pass (13.12.2026): Handynummer freiwillig. Geht der Link verloren, schickt das Team ihn per WhatsApp (Seite spa-pass.html, «Link vergessen?»).
+function raPhoneSetup(on) {
+  var form = document.getElementById('buy-modal-form');
+  var mail = form && form.querySelector('input[name="buyerEmail"]');
+  if (!mail) return;
+  var L = (document.documentElement.lang || 'en').slice(0, 2);
+  var T = {
+    de: { label: 'Deine Handynummer', note: '(optional: verlierst du den Link, schicken wir ihn dir per WhatsApp)' },
+    fr: { label: 'Ton numéro de portable', note: '(optionnel : si tu perds le lien, on te le renvoie par WhatsApp)' },
+    en: { label: 'Your mobile number', note: '(optional: if you lose the link, we send it to you on WhatsApp)' }
+  }[L] || null;
+  if (!T) return;
+  var box = document.getElementById('modal-phone');
+  if (!box) {
+    box = document.createElement('label');
+    box.id = 'modal-phone';
+    box.className = 'shop-field';
+    box.innerHTML = T.label + ' <span style="font-weight:400; opacity:.7;">' + T.note + '</span>' +
+      '<input type="tel" name="buyerPhone" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="+41 79 …">';
+    var mailLabel = mail.closest('label') || mail.parentNode;
+    mailLabel.parentNode.insertBefore(box, mailLabel.nextSibling);
+  }
+  box.style.display = on ? '' : 'none';
+  var inp = box.querySelector('input');
+  if (inp) { inp.disabled = !on; if (!on) inp.value = ''; }
 }
 function raShipToggle() {
   var box = document.getElementById('modal-ship');
