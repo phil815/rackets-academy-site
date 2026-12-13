@@ -2,7 +2,7 @@ import re, json, sys
 ROOT=sys.argv[1]
 SHOP='https://script.google.com/macros/s/AKfycbwLWTwsILcSkAHe9FSKjicU1pUk5s3nxSnS4PQ2Tws2RVejiHjBltJJ8gKpmIe3JLRe/exec'
 L={
-'de':{'title':'Dein Spa-Pass | Rackets Academy','h1':'Dein Spa-Pass','lede':'Spa Salgesch buchen, ohne App und ohne Bezahlen. Den Türcode schicken wir dir 24 Std. vor deinem Termin per E-Mail.',
+'de':{'title':'Dein Spa-Pass | Rackets Academy','h1':'Dein Spa-Pass','lede':'Spa Salgesch buchen, ohne App und ohne Bezahlen. Den Türcode siehst du 24 Std. vor deiner Spa-Zeit hier, dazu kommt er per E-Mail.',
  'hi':'Hallo','loading':'Dein Pass wird geladen…','none':'Auf diesem Handy ist noch kein Spa-Pass gespeichert. Öffne einmal den Link aus deiner E-Mail.','buy':'Spa-Gutschein oder Abo kaufen',
  'left':'Eintritte übrig','until':'Gültig bis','aboStart':'Dein Abo beginnt mit der ersten Buchung.','expired':'Dein Pass ist abgelaufen.','empty':'Alle Eintritte sind gebraucht.',
  'next':'Deine nächsten Buchungen','book':'Neue Buchung','day':'Tag','dur':'Dauer','h':'Std.','people':'Personen','time':'Startzeit','noslot':'An diesem Tag ist keine Zeit mehr frei. Wähl einen anderen Tag.',
@@ -11,7 +11,7 @@ L={
  'private':'Privat-Spa: das ganze Spa für euch.','err':'Das hat nicht geklappt. Versuch es nochmal oder schreib uns auf WhatsApp.','help':'Hilfe? Schreib uns auf WhatsApp: +41 77 278 01 15',
  'forgot':'Link vergessen?','forgotText':'Gib die E-Mail ein, mit der du den Spa-Pass bekommen hast. Wir schicken dir den Link nochmal. Hast du ihn geschenkt bekommen, ging der Link an die Person, die ihn gekauft hat.','email':'E-Mail','forgotBtn':'Link schicken','forgotDone':'Falls es zu dieser E-Mail einen Spa-Pass gibt, ist der Link jetzt unterwegs. Schau auch im Spam-Ordner nach.',
  'days':['So','Mo','Di','Mi','Do','Fr','Sa'],'today':'Heute','tomorrow':'Morgen','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
-'fr':{'title':'Ton pass spa | Rackets Academy','h1':'Ton pass spa','lede':'Réserve le spa de Salgesch, sans app et sans payer. On t’envoie le code de la porte par e-mail 24 h avant ton créneau.',
+'fr':{'title':'Ton pass spa | Rackets Academy','h1':'Ton pass spa','lede':'Réserve le spa de Salgesch, sans app et sans payer. Le code de la porte s’affiche ici 24 h avant ton créneau, et tu le reçois aussi par e-mail.',
  'hi':'Bonjour','loading':'Chargement de ton pass…','none':'Aucun pass spa n’est encore enregistré sur ce téléphone. Ouvre une fois le lien de ton e-mail.','buy':'Acheter un bon ou un abo spa',
  'left':'entrées restantes','until':'Valable jusqu’au','aboStart':'Ton abo commence à la première réservation.','expired':'Ton pass a expiré.','empty':'Toutes les entrées sont utilisées.',
  'next':'Tes prochaines réservations','book':'Nouvelle réservation','day':'Jour','dur':'Durée','h':'h','people':'Personnes','time':'Heure de début','noslot':'Plus d’horaire libre ce jour-là. Choisis un autre jour.',
@@ -20,7 +20,7 @@ L={
  'private':'Spa privatif : tout le spa pour vous.','err':'Ça n’a pas marché. Réessaie ou écris-nous sur WhatsApp.','help':'Besoin d’aide ? Écris-nous sur WhatsApp : +41 77 278 01 15',
  'forgot':'Lien oublié ?','forgotText':'Indique l’e-mail avec lequel tu as reçu ton pass spa. On te renvoie le lien. Si on te l’a offert, le lien a été envoyé à la personne qui l’a acheté.','email':'E-mail','forgotBtn':'Envoyer le lien','forgotDone':'S’il existe un pass spa pour cet e-mail, le lien est en route. Regarde aussi dans les spams.',
  'days':['dim','lun','mar','mer','jeu','ven','sam'],'today':'Aujourd’hui','tomorrow':'Demain','addr':'Littenstrasse 30, 3970 Salgesch','gv':'gift-vouchers.html'},
-'en':{'title':'Your spa pass | Rackets Academy','h1':'Your spa pass','lede':'Book the spa in Salgesch, without an app and without paying. We email you the door code 24 hours before your time.',
+'en':{'title':'Your spa pass | Rackets Academy','h1':'Your spa pass','lede':'Book the spa in Salgesch, without an app and without paying. Your door code shows here 24 hours before your time, and we email it to you too.',
  'hi':'Hi','loading':'Loading your pass…','none':'No spa pass is saved on this phone yet. Open the link from your email once.','buy':'Buy a spa voucher or pass',
  'left':'visits left','until':'Valid until','aboStart':'Your pass starts with the first booking.','expired':'Your pass has expired.','empty':'All visits have been used.',
  'next':'Your next bookings','book':'New booking','day':'Day','dur':'Duration','h':'h','people':'People','time':'Start time','noslot':'No free time left on this day. Please choose another day.',
