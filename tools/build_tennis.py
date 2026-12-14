@@ -174,6 +174,9 @@ for lang, t in T.items():
     s = re.sub(r'<meta property="og:image" content="[^"]*"', '<meta property="og:image" content="' + BASE + IMG + '"', s)
     ld = {'@context': 'https://schema.org', '@graph': [
       {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch – Tennis', 'url': url, 'telephone': '+41772780115', 'image': BASE + IMG, 'sport': 'Tennis',
+       'containedInPlace': {'@id': BASE + '#salgesch'}, 'parentOrganization': {'@id': BASE + '#org'}, 'sameAs': [PT], 'publicAccess': True,
+       'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': 'Indoor tennis courts', 'value': 2}],
+       'makesOffer': [{'@type': 'Offer', 'name': 'Indoor tennis court', 'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 15, 'priceCurrency': 'CHF', 'unitText': 'per person'}}],
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '07:00', 'closes': '23:30'}],
        'areaServed': ['Sierre', 'Siders', 'Sion', 'Sitten', 'Leuk', 'Loèche', 'Crans-Montana', 'Visp', 'Viège', 'Brig', 'Brigue', 'Valais', 'Wallis']},

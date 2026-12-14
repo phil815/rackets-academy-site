@@ -113,7 +113,7 @@ def valais(L):
         price_k='Prices', price_h='Padel from 17 CHF per person.',
         price_p='90 minutes indoor: 17 CHF per person Monday to Friday before 5 pm, 20 CHF per person from 5 pm and at weekends. Same price in Sion and Salgesch. Racket rental on site.',
         price_b='All prices',
-        start_h='New to padel? Start here',
+        start_h='Want to play padel? Start here',
         more=[('🎓', 'Beginner session in Sion', 'Every Saturday 10–11, 25 CHF. No experience needed.', 'training.html'),
               ('📈', 'Playtomic level session', 'Every Saturday 11–12 in Sion: a coach sets your Playtomic level.', 'training.html'),
               ('🏆', 'Racketero', 'Our weekly tournament: matches against players at your level.', 'events.html'),
@@ -123,10 +123,10 @@ def valais(L):
         near_h='How far is your nearest court?',
         near=[('Sierre', '≈ 5 min to Salgesch'), ('Sion', 'in town'), ('Crans-Montana', '≈ 25 min to Salgesch'), ('Martigny', '≈ 25 min to Sion'), ('Nendaz', '≈ 20 min to Sion'), ('Visp', '≈ 20 min to Salgesch'), ('Leukerbad', '≈ 25 min to Salgesch'), ('Val d’Anniviers', '≈ 20 min to Salgesch')],
         faq_h='Padel in Valais: good to know',
-        faq=[('Where can I play padel in Valais?', 'Rackets Academy has two padel clubs in Valais: in Sion (3 indoor courts) and in Salgesch near Sierre (4 indoor and 2 outdoor courts). Both are open every day from 7:00 to 23:30 and bookable on Playtomic.'),
+        faq=[('I want to play padel. Where do I start?', 'The easiest way in: the beginner session every Saturday from 10 to 11 in Sion (25 CHF). No experience needed, rackets to rent on site from 3 CHF; sign up on Playtomic. Rather try it with friends first? Book a court in Sion or Salgesch (from 17 CHF per person) and rent rackets at the club. To improve quickly: group courses from 19.– per session, or a private lesson.'),
+             ('Where can I play padel in Valais?', 'Rackets Academy has two padel clubs in Valais: in Sion (3 indoor courts) and in Salgesch near Sierre (4 indoor and 2 outdoor courts). Both are open every day from 7:00 to 23:30 and bookable on Playtomic.'),
              ('How much does padel cost in Valais?', 'At Rackets Academy a 90-minute indoor game costs 17 CHF per person on weekdays before 5 pm and 20 CHF per person from 5 pm and at weekends, the same in Sion and Salgesch.'),
              ('Can I play padel indoors in winter?', 'Yes. Our courts in Sion and four of the courts in Salgesch are indoors, so you can play all year, whatever the weather.'),
-             ('I have never played. Where do I start?', 'Join the beginner session in Sion every Saturday from 10 to 11 (25 CHF), or book a court with friends and rent rackets on site. Our coaches also give private and group lessons.'),
              ('Is there padel near Sierre and Crans-Montana?', 'Yes: our Salgesch club is 5 minutes from Sierre and about 25 minutes from Crans-Montana, with parking in front of the hall.'),
              ('Do you have tournaments?', 'Every week: Racketero, plus the monthly Rackemix, Swiss Tennis padel tournaments and special events such as the 24-hour tournament.')],
         fin_h='See you on court.', fin_p='Book on Playtomic in 1 minute — Sion or Salgesch.'),
@@ -144,7 +144,7 @@ def valais(L):
         price_k='Tarifs', price_h='Le padel dès 17 CHF par personne.',
         price_p='90 minutes en indoor : 17 CHF par personne du lundi au vendredi avant 17h, 20 CHF par personne dès 17h et le week-end. Même prix à Sion et à Salgesch. Location de raquettes sur place.',
         price_b='Tous les tarifs',
-        start_h='Débutant ? Commence ici',
+        start_h='Tu veux jouer au padel ? Commence ici',
         more=[('🎓', 'Séance d’initiation à Sion', 'Chaque samedi de 10h à 11h, 25 CHF. Aucune expérience nécessaire.', 'training.html'),
               ('📈', 'Séance de niveau Playtomic', 'Chaque samedi de 11h à 12h à Sion : un coach détermine ton niveau Playtomic.', 'training.html'),
               ('🏆', 'Racketero', 'Notre tournoi hebdomadaire : des matchs contre des joueurs de ton niveau.', 'events.html'),
@@ -154,10 +154,10 @@ def valais(L):
         near_h='À quelle distance est ton terrain ?',
         near=[('Sierre', '≈ 5 min de Salgesch'), ('Sion', 'en ville'), ('Crans-Montana', '≈ 25 min de Salgesch'), ('Martigny', '≈ 25 min de Sion'), ('Nendaz', '≈ 20 min de Sion'), ('Viège', '≈ 20 min de Salgesch'), ('Loèche-les-Bains', '≈ 25 min de Salgesch'), ('Val d’Anniviers', '≈ 20 min de Salgesch')],
         faq_h='Le padel en Valais : bon à savoir',
-        faq=[('Où jouer au padel en Valais ?', 'La Rackets Academy a deux centres de padel en Valais : à Sion (3 terrains indoor) et à Salgesch près de Sierre (4 terrains indoor et 2 outdoor). Les deux sont ouverts tous les jours de 7h à 23h30 et se réservent sur Playtomic.'),
+        faq=[('Je veux jouer au padel. Par où commencer ?', 'Le plus simple : la séance d’initiation chaque samedi de 10h à 11h à Sion (25 CHF). Aucune expérience nécessaire, raquette à louer sur place dès 3 CHF ; inscription sur Playtomic. Tu préfères d’abord essayer entre amis ? Réserve un terrain à Sion ou à Salgesch (dès 17 CHF par personne) et loue des raquettes au club. Pour progresser vite : cours en groupe dès 19.– la séance, ou cours privé.'),
+             ('Où jouer au padel en Valais ?', 'La Rackets Academy a deux centres de padel en Valais : à Sion (3 terrains indoor) et à Salgesch près de Sierre (4 terrains indoor et 2 outdoor). Les deux sont ouverts tous les jours de 7h à 23h30 et se réservent sur Playtomic.'),
              ('Combien coûte le padel en Valais ?', 'À la Rackets Academy, une partie de 90 minutes en indoor coûte 17 CHF par personne en semaine avant 17h et 20 CHF par personne dès 17h et le week-end, au même prix à Sion et à Salgesch.'),
              ('Peut-on jouer au padel en indoor en hiver ?', 'Oui. Nos terrains de Sion et quatre terrains de Salgesch sont couverts : tu joues toute l’année, quelle que soit la météo.'),
-             ('Je n’ai jamais joué. Par où commencer ?', 'Viens à la séance d’initiation à Sion chaque samedi de 10h à 11h (25 CHF), ou réserve un terrain entre amis et loue des raquettes sur place. Nos coachs donnent aussi des cours privés et en groupe.'),
              ('Y a-t-il du padel près de Sierre et Crans-Montana ?', 'Oui : notre centre de Salgesch est à 5 minutes de Sierre et à environ 25 minutes de Crans-Montana, avec parking devant la halle.'),
              ('Organisez-vous des tournois ?', 'Chaque semaine : le Racketero, plus le Rackemix mensuel, des tournois Swiss Tennis de padel et des événements spéciaux comme le tournoi de 24 heures.')],
         fin_h='On se voit sur le terrain.', fin_p='Réserve sur Playtomic en 1 minute — Sion ou Salgesch.'),
@@ -175,7 +175,7 @@ def valais(L):
         price_k='Preise', price_h='Padel ab 17 CHF pro Person.',
         price_p='90 Minuten indoor: 17 CHF pro Person Montag bis Freitag vor 17 Uhr, 20 CHF pro Person ab 17 Uhr und am Wochenende. Gleicher Preis in Sitten und Salgesch. Schlägermiete vor Ort.',
         price_b='Alle Preise',
-        start_h='Neu beim Padel? Hier anfangen',
+        start_h='Du willst Padel spielen? Hier anfangen',
         more=[('🎓', 'Einsteiger-Session in Sitten', 'Jeden Samstag 10–11 Uhr, 25 CHF. Keine Erfahrung nötig.', 'training.html'),
               ('📈', 'Playtomic-Level-Session', 'Jeden Samstag 11–12 Uhr in Sitten: Ein Coach bestimmt dein Playtomic-Level.', 'training.html'),
               ('🏆', 'Racketero', 'Unser Wochenturnier: Spiele gegen Leute auf deinem Niveau.', 'events.html'),
@@ -185,10 +185,10 @@ def valais(L):
         near_h='Wie weit ist dein nächster Platz?',
         near=[('Siders', '≈ 5 Min. nach Salgesch'), ('Sitten', 'in der Stadt'), ('Leuk', '≈ 10 Min. nach Salgesch', 'padel-oberwallis.html'), ('Visp', '≈ 20 Min. nach Salgesch', 'padel-visp.html'), ('Brig', '≈ 30 Min. nach Salgesch', 'padel-visp.html'), ('Leukerbad', '≈ 25 Min. nach Salgesch'), ('Crans-Montana', '≈ 25 Min. nach Salgesch'), ('Martinach', '≈ 25 Min. nach Sitten')],
         faq_h='Padel im Wallis: gut zu wissen',
-        faq=[('Wo kann man im Wallis Padel spielen?', 'Die Rackets Academy hat zwei Padelzentren im Wallis: in Sitten (3 Indoor-Plätze) und in Salgesch bei Siders (4 Indoor- und 2 Outdoor-Plätze). Beide sind täglich von 07:00 bis 23:30 offen und auf Playtomic buchbar.'),
+        faq=[('Ich will Padel spielen. Wie fange ich an?', 'Am einfachsten in der Einsteiger-Session, jeden Samstag von 10 bis 11 Uhr in Sitten (25 CHF). Keine Vorkenntnisse nötig, Schläger vor Ort ab 3 CHF mieten; Anmeldung auf Playtomic. Lieber zuerst mit Freunden testen? Platz in Sitten oder Salgesch buchen (ab 17 CHF pro Person) und Schläger im Club mieten. Schnell besser werden: Gruppenkurse ab 19.– pro Lektion oder Privatstunde.'),
+             ('Wo kann man im Wallis Padel spielen?', 'Die Rackets Academy hat zwei Padelzentren im Wallis: in Sitten (3 Indoor-Plätze) und in Salgesch bei Siders (4 Indoor- und 2 Outdoor-Plätze). Beide sind täglich von 07:00 bis 23:30 offen und auf Playtomic buchbar.'),
              ('Was kostet Padel im Wallis?', 'Bei der Rackets Academy kostet ein 90-Minuten-Spiel indoor 17 CHF pro Person werktags vor 17 Uhr und 20 CHF pro Person ab 17 Uhr und am Wochenende, gleich in Sitten und Salgesch.'),
              ('Kann man im Winter indoor Padel spielen?', 'Ja. Unsere Plätze in Sitten und vier Plätze in Salgesch sind in der Halle: Du spielst das ganze Jahr, bei jedem Wetter.'),
-             ('Ich habe noch nie gespielt. Wo fange ich an?', 'Komm zur Einsteiger-Session in Sitten jeden Samstag von 10 bis 11 Uhr (25 CHF), oder buch mit Freunden einen Platz und miete Schläger vor Ort. Unsere Coaches geben auch Einzel- und Gruppentrainings, in Salgesch auch auf Deutsch.'),
              ('Gibt es Padel im Oberwallis?', 'Unser Zentrum in Salgesch liegt an der Sprachgrenze: 10 Minuten ab Leuk, 20 Minuten ab Visp und 30 Minuten ab Brig, mit Parkplätzen vor der Halle.'),
              ('Gibt es Turniere?', 'Jede Woche: Racketero, dazu das monatliche Rackemix, Swiss-Tennis-Padelturniere und Spezialevents wie das 24-Stunden-Turnier.')],
         fin_h='Wir sehen uns auf dem Platz.', fin_p='Buch auf Playtomic in 1 Minute — Sitten oder Salgesch.'),
@@ -211,10 +211,17 @@ def valais(L):
     body += sec(T['near_h'], near(T['near']), 'co2-sec co2-proof')
     body += faq(T['faq'], T['faq_h'])
     body += final(img + 'training-match.webp', 'center 55%', T['fin_h'], T['fin_p'], btn(PT_SAL, T['b1']), btn(PT_SION, T['b2'], False))
+    off = lambda: [{'@type': 'Offer', 'name': {'en': 'Padel court, 90 min', 'fr': 'Terrain de padel, 90 min', 'de': 'Padelplatz, 90 Min.'}[L],
+                    'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 17, 'maxPrice': 20, 'priceCurrency': 'CHF', 'unitText': {'en': 'per person', 'fr': 'par personne', 'de': 'pro Person'}[L]}}]
+    org = {'@id': BASE + '#org'}
     ld = [{'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch', 'url': BASE + DIR[L] + 'padel-valais.html',
+           'sport': ['Padel', 'Pickleball', 'Tennis'], 'telephone': '+41772780115', 'parentOrganization': org, 'sameAs': ['https://playtomic.com/clubs/rackets-academy-salgesch'],
+           'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': 'Indoor padel courts', 'value': 4}, {'@type': 'LocationFeatureSpecification', 'name': 'Outdoor padel courts', 'value': 2}], 'makesOffer': off(),
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
            'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], 'opens': '07:00', 'closes': '23:30'}]},
           {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Sion', 'url': BASE + DIR[L] + 'padel-valais.html',
+           'sport': 'Padel', 'telephone': '+41762914369', 'parentOrganization': org, 'sameAs': [PT_SION],
+           'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': 'Indoor padel courts', 'value': 3}], 'makesOffer': off(),
            'address': {'@type': 'PostalAddress', 'streetAddress': 'Route de Préjeux 16', 'postalCode': '1950', 'addressLocality': 'Sion', 'addressRegion': 'VS', 'addressCountry': 'CH'},
            'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], 'opens': '07:00', 'closes': '23:30'}]}]
     return T, body, ld, img + 'outdoor-salgesch.jpg'
@@ -372,6 +379,7 @@ def write(slug, L, T, body, ld, ogimg):
     s = re.sub(r'<meta property="og:url" content="[^"]*"', f'<meta property="og:url" content="{url}"', s)
     s = re.sub(r'<div class="lang-menu">.*?</div>', lambda m: m.group(0).replace('spa-and-sauna.html', slug), s, count=1, flags=re.S)
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)   # Spa-Buchungsformular gibt es hier nicht
     s = re.sub(r'<title>.*?</title>', '<title>' + T['title'] + '</title>', s, count=1, flags=re.S)
     for k in ['name="description"', 'property="og:description"']:
         s = re.sub(r'<meta ' + k + ' content="[^"]*"', '<meta ' + k + ' content="' + T['desc'].replace('"', '&quot;') + '"', s)

@@ -178,6 +178,7 @@ for lang, t in T.items():
     head = head.replace('spa-and-sauna.html', SLUG).replace(f'href="{SLUG}" class="active"', 'href="spa-and-sauna.html"')   # canonical/hreflang/lang menu -> this page; nav Spa link stays
     s = head + body(t, pre) + tail
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)   # Spa-Buchungsformular gibt es hier nicht
     s = re.sub(r'<title>.*?</title>', '<title>' + t['title'] + '</title>', s, count=1, flags=re.S)
     esc = lambda x: x.replace('"', '&quot;')
     for k in ['name="description"', 'property="og:description"']:
@@ -185,7 +186,11 @@ for lang, t in T.items():
     s = re.sub(r'<meta property="og:title" content="[^"]*"', '<meta property="og:title" content="' + esc(t['title']) + '"', s)
     s = re.sub(r'<meta property="og:image" content="[^"]*"', '<meta property="og:image" content="' + BASE + IMG + '"', s)
     ld = {'@context': 'https://schema.org', '@graph': [
-      {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch – Pickleball', 'url': url, 'telephone': '+41772780115', 'image': BASE + IMG,
+      {'@type': 'SportsActivityLocation', 'name': 'Rackets Academy Salgesch – Pickleball', 'url': url, 'telephone': '+41772780115', 'image': BASE + IMG, 'sport': 'Pickleball',
+       'containedInPlace': {'@id': BASE + '#salgesch'}, 'parentOrganization': {'@id': BASE + '#org'}, 'sameAs': [PT], 'publicAccess': True,
+       'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': 'Indoor pickleball courts', 'value': 3}],
+       'makesOffer': [{'@type': 'Offer', 'name': 'Pickleball court, 1 h', 'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 5, 'priceCurrency': 'CHF', 'unitText': 'per person per hour'}},
+                      {'@type': 'Offer', 'name': 'Pickleball paddle rental', 'price': 2, 'priceCurrency': 'CHF'}],
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Littenstrasse 30', 'postalCode': '3970', 'addressLocality': 'Salgesch', 'addressRegion': 'VS', 'addressCountry': 'CH'},
        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '07:00', 'closes': '23:30'}],
        'areaServed': ['Sierre', 'Siders', 'Sion', 'Sitten', 'Crans-Montana', 'Leuk', 'Visp', 'Valais', 'Wallis']},
