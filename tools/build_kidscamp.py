@@ -315,7 +315,7 @@ def body(t, L, page, pre):
   <div class="spa-hero-shade"></div>
   <div class="wrap spa-final-inner">
     <h2>{t['final_h']}</h2>
-    <p>{t['final_p']}</p>
+    <p>{t['final_p'] if page != 'easter' else t['final_p'].replace('CHF 250', 'CHF 200').replace(' per week', ' · 4 mornings').replace(' la semaine', ' · 4 matins').replace(' pro Woche', ' · 4 Vormittage')}</p>
     <a class="btn btn-green spa-cta" href="#dates">{t['cta2']}</a>
   </div>
 </section>
@@ -368,6 +368,7 @@ def shell(d, slug, html, title, desc, img, ld, scripts=''):
     # Menüpunkt «Spa» muss weiter auf die Spa-Seite zeigen (UX W1, 19.11.2026)
     s = re.sub(r'<a href="[^"]+"\s*>Spa</a>', '<a href="spa-and-sauna.html">Spa</a>', s)
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)   # Spa-Buchungsformular gibt es hier nicht
     s = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', s, count=1, flags=re.S)
     esc = lambda x: x.replace('"', '&quot;')
     for k in ['name="description"', 'property="og:description"']:

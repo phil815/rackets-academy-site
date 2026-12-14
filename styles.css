@@ -1446,3 +1446,7 @@ details.card > summary{padding:10px 0; min-height:40px; box-sizing:border-box;}
   .product-grid > .product-card .racket-photo{height:45vh; width:100%; aspect-ratio:auto;}
   .product-back{padding:6px 0; margin-bottom:2px; font-size:.92rem;}
 }
+
+/* UX-Check 14.12.2026: Tap-Ziele ≥ 40 px (Kindercamp-WhatsApp-Link, Routen-Links Padel Valais) und Kontrast Kicker in Blau (4,2 → ≥ 4,5:1) */
+.kc-wa a, .ow-addr a{display:inline-block; padding:12px 0; min-height:40px;}
+.spa-kicker[style*="--blue)"]{color:var(--blue-dark,#045bab) !important;}
