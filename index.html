@@ -401,9 +401,22 @@
       <h2 style="color:var(--white); margin-top:14px;">Join the WhatsApp community</h2>
       <p style="max-width:520px; margin:0 auto 26px; opacity:.92;">Find players at your level, get notified about open matches, and see every event first — all in one free WhatsApp group per location.</p>
       <div class="hero-actions" style="justify-content:center; display:flex; gap:14px; flex-wrap:wrap;">
-        <a class="btn btn-green" href="https://chat.whatsapp.com/BYn3HuWieiFG8io0Wpz4ip" target="_blank" rel="noopener">Join Salgesch community</a>
-        <a class="btn btn-green" href="https://chat.whatsapp.com/KNFeyinYgpbHUykxNOyTTs" target="_blank" rel="noopener">Join Sion community</a>
+        <a class="btn btn-green" href="about.html" data-wg="pi4zpW0oi8GFieiWuH3nYB" target="_blank" rel="noopener">Join Salgesch community</a>
+        <a class="btn btn-green" href="about.html" data-wg="sTTyONxkyUHbpgYniyeFNK" target="_blank" rel="noopener">Join Sion community</a>
       </div>
+      <script>
+      /* Einladungslinks stehen nicht im Seitentext (Schutz vor Sammel-Bots): erst beim Antippen zusammengesetzt. */
+      (function () {
+        function arm(a) {
+          if (!a || !a.getAttribute || !a.getAttribute('data-wg')) return;
+          a.href = 'https://chat.' + 'whats' + 'app.com/' + a.getAttribute('data-wg').split('').reverse().join('');
+          a.removeAttribute('data-wg');
+        }
+        ['pointerdown', 'touchstart', 'mouseover', 'focusin', 'keydown', 'click'].forEach(function (ev) {
+          document.addEventListener(ev, function (e) { arm(e.target && e.target.closest && e.target.closest('a[data-wg]')); }, true);
+        });
+      })();
+      </script>
     </div>
   </div>
 </section>
