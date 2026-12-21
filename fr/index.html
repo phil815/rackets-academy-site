@@ -402,18 +402,55 @@
         <a class="btn btn-green" href="about.html" data-wg="MQISBRcONUYODhdRJyZAACkALSAOIw==" target="_blank" rel="noopener">Rejoindre — Sion</a>
       </div>
       <script>
-      /* Einladungslinks stehen nicht im Seitentext (Schutz vor Sammel-Bots): erst beim Antippen zusammengesetzt. */
+      /* Gruppenlinks: verschlüsselt im Seitentext, erst nach Bot-Check zusammengesetzt (Spam-Schutz, 21.12.2026). */
       (function () {
-        function arm(a) {
-          if (!a || !a.getAttribute || !a.getAttribute('data-wg')) return;
+        var TX = {"t": "Petite vérification", "p": "Pour qu’aucun robot publicitaire n’entre dans le groupe : tape sur le bouton ci-dessous et WhatsApp s’ouvre.", "r": "La publicité et le spam sont interdits dans le groupe.", "ok": "Je ne suis pas un robot, ouvrir WhatsApp", "no": "Annuler", "again": "Tape encore une fois, s’il te plaît."};
+        var t0 = Date.now(), human = false;
+        ['pointermove', 'touchstart', 'scroll', 'keydown', 'wheel'].forEach(function (ev) {
+          window.addEventListener(ev, function (e) { if (e.isTrusted) human = true; }, { passive: true, capture: true });
+        });
+        function link(a) {
           var k = 'rackets-academy', r = atob(a.getAttribute('data-wg')), c = '';
           for (var i = 0; i < r.length; i++) c += String.fromCharCode(r.charCodeAt(i) ^ k.charCodeAt(i % k.length));
-          a.href = 'https://chat.' + 'whats' + 'app.com/' + c;
-          a.removeAttribute('data-wg');
+          return 'https://chat.' + 'whats' + 'app.com/' + c;
         }
-        ['pointerdown', 'touchstart', 'mouseover', 'focusin', 'keydown', 'click'].forEach(function (ev) {
-          document.addEventListener(ev, function (e) { arm(e.target && e.target.closest && e.target.closest('a[data-wg]')); }, true);
-        });
+        var box, opened = 0, target = null;
+        function close() { if (box) box.style.display = 'none'; target = null; }
+        function build() {
+          box = document.createElement('div');
+          box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+          box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(11,26,43,.72);display:flex;align-items:center;justify-content:center;padding:20px;';
+          box.innerHTML = '<div style="background:#fff;color:#0b1a2b;border-radius:16px;max-width:400px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3);">' +
+            '<h3 style="margin:0 0 10px;font-size:1.3rem;color:#0b1a2b;">' + TX.t + '</h3>' +
+            '<p style="margin:0 0 8px;font-size:1.05rem;line-height:1.45;">' + TX.p + '</p>' +
+            '<p style="margin:0 0 18px;font-size:.95rem;opacity:.75;">' + TX.r + '</p>' +
+            '<button type="button" data-ok class="btn btn-green" style="width:100%;min-height:52px;font-size:1.05rem;font-family:inherit;cursor:pointer;">' + TX.ok + '</button>' +
+            '<p data-msg style="margin:10px 0 0;min-height:1.2em;font-size:.95rem;color:#0077de;"></p>' +
+            '<button type="button" data-no style="margin-top:4px;font-family:inherit;background:none;border:0;color:#0077de;font-size:1rem;padding:10px;cursor:pointer;text-decoration:underline;">' + TX.no + '</button></div>';
+          document.body.appendChild(box);
+          box.addEventListener('click', function (e) { if (e.target === box) close(); });
+          box.querySelector('[data-no]').addEventListener('click', close);
+          box.querySelector('[data-ok]').addEventListener('click', function (e) {
+            var msg = box.querySelector('[data-msg]');
+            // Echte Berührung/Klick, Seite mind. 2 s offen, Fenster mind. 0,6 s sichtbar, vorher Mausbewegung/Scroll/Touch.
+            if (!e.isTrusted || !target || Date.now() - t0 < 2000 || Date.now() - opened < 600 || !human) { human = human || e.isTrusted; msg.textContent = TX.again; return; }
+            var url = link(target); close();
+            var w = window.open(url, '_blank', 'noopener');
+            if (!w) location.href = url;
+          });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        }
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest && e.target.closest('a[data-wg]');
+          if (!a) return;
+          e.preventDefault();
+          if (!e.isTrusted) return;
+          if (!box) build();
+          target = a; opened = Date.now();
+          box.querySelector('[data-msg]').textContent = '';
+          box.style.display = 'flex';
+          box.querySelector('[data-ok]').focus();
+        }, true);
       })();
       </script>
     </div>
