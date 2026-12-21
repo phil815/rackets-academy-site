@@ -426,8 +426,8 @@
             '<p style="margin:0 0 8px;font-size:1.05rem;line-height:1.45;">' + TX.p + '</p>' +
             '<p style="margin:0 0 18px;font-size:.95rem;opacity:.75;">' + TX.r + '</p>' +
             '<button type="button" data-ok class="btn btn-green" style="width:100%;min-height:52px;font-size:1.05rem;font-family:inherit;cursor:pointer;">' + TX.ok + '</button>' +
-            '<p data-msg style="margin:10px 0 0;min-height:1.2em;font-size:.95rem;color:#0077de;"></p>' +
-            '<button type="button" data-no style="margin-top:4px;font-family:inherit;background:none;border:0;color:#0077de;font-size:1rem;padding:10px;cursor:pointer;text-decoration:underline;">' + TX.no + '</button></div>';
+            '<p data-msg style="margin:10px 0 0;min-height:1.2em;font-size:.95rem;color:#045bab;"></p>' +
+            '<button type="button" data-no style="margin-top:4px;font-family:inherit;background:none;border:0;color:#045bab;font-size:1rem;padding:10px;cursor:pointer;text-decoration:underline;">' + TX.no + '</button></div>';
           document.body.appendChild(box);
           box.addEventListener('click', function (e) { if (e.target === box) close(); });
           box.querySelector('[data-no]').addEventListener('click', close);
@@ -436,8 +436,10 @@
             // Echte Berührung/Klick, Seite mind. 2 s offen, Fenster mind. 0,6 s sichtbar, vorher Mausbewegung/Scroll/Touch.
             if (!e.isTrusted || !target || Date.now() - t0 < 2000 || Date.now() - opened < 600 || !human) { human = human || e.isTrusted; msg.textContent = TX.again; return; }
             var url = link(target); close();
-            var w = window.open(url, '_blank', 'noopener');
-            if (!w) location.href = url;
+            // Über einen echten Link öffnen: so zählen GA4 (whatsapp_click) und Meta (Contact) wie vorher, und WhatsApp öffnet nur einmal.
+            var go = document.createElement('a');
+            go.href = url; go.target = '_blank'; go.rel = 'noopener'; go.style.display = 'none';
+            document.body.appendChild(go); go.click(); go.remove();
           });
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         }
