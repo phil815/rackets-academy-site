@@ -130,6 +130,7 @@ function fuLabel_(type, d) {
   if (type === 'camp') return 'Ski & Padel ' + String(d.campId || '').replace('ski-padel-', '');
   if (type === 'voucher') return 'Gutschein';
   if (type === 'lesson') return 'Trainerstunden-Gutschein';
+  if (type === 'private') return 'Gutschein Privatlektion';
   return type || 'Bestellung';
 }
 
