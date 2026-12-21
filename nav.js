@@ -728,16 +728,17 @@ document.addEventListener('DOMContentLoaded', function () {
         (tst ? '<a class="sb-course" href="' + tst.getAttribute('href') + '" target="_blank" rel="noopener">' + RB[1] + '</a>' : '');
       bar.firstChild.addEventListener('click', function () { if (buy) buy.click(); });
     } else if (/shop\.html/.test(location.pathname)) {
-      var SH = { en: ['🎁 Gift vouchers', 'Rackets'], fr: ['🎁 Bons cadeaux', 'Raquettes'], de: ['🎁 Gutscheine', 'Schläger'] }[L] || ['Vouchers', 'Rackets'];
-      bar.innerHTML = '<button type="button" class="sb-court">' + SH[0] + '</button><button type="button" class="sb-course">' + SH[1] + '</button>';
-      bar.children[0].addEventListener('click', function () { if (window.showShopPanel) showShopPanel('vouchers'); });
-      bar.children[1].addEventListener('click', function () { if (window.showShopPanel) showShopPanel('rackets'); });
+      // Shop (UX W22, Guti 21.12.2026): keine feste Leiste, der Umschalter Schläger / Gutscheine / Floky steht im Seitenkopf.
+      bar = null;
     } else if (/kids-camp/.test(location.pathname)) {
       bar.innerHTML = '<a class="sb-court" href="#dates">' + ({ en: 'Reserve a spot', fr: 'Réserver une place', de: 'Platz reservieren' }[L] || 'Reserve') + '</a>';
     } else if (/kids-birthday/.test(location.pathname)) {
       bar.innerHTML = '<a class="sb-court" href="#inquiry">' + ({ en: 'Request a birthday', fr: 'Demander un anniversaire', de: 'Geburtstag anfragen' }[L] || 'Request') + '</a>';
     } else if (/company-events/.test(location.pathname)) {
       bar.innerHTML = '<a class="sb-court" href="#inquiry">' + ({ en: 'Request an offer', fr: 'Demander une offre', de: 'Offerte anfragen' }[L] || 'Request') + '</a>';
+    } else if (/\/company(\.html)?$/.test(location.pathname)) {
+      // Firmen-Übersicht (UX W23): gleiche Aktion wie auf company-events, führt direkt zum Anfrageformular.
+      bar.innerHTML = '<a class="sb-court" href="company-events.html#inquiry">' + ({ en: 'Request an offer', fr: 'Demander une offre', de: 'Offerte anfragen' }[L] || 'Request') + '</a>';
     } else if (/training\.html/.test(location.pathname)) {
       var TR = { en: ['Intro course', 'Memberships'], fr: ["Cours d'initiation", 'Abonnements'], de: ['Einführungskurs', 'Abos'] }[L] || ['Intro', 'Plans'];
       bar.innerHTML = '<a class="sb-court" href="https://tinyurl.com/Academy-Sion" target="_blank" rel="noopener">' + TR[0] + '</a><a class="sb-course" href="#plans">' + TR[1] + '</a>';
@@ -746,8 +747,10 @@ document.addEventListener('DOMContentLoaded', function () {
       bar.innerHTML = '<a class="sb-court" href="https://playtomic.com/clubs/rackets-academy-salgesch" target="_blank" rel="noopener">' + SP + '</a>' +
         '<a class="sb-course" href="#private">' + ({ en: 'Private spa', fr: 'Spa privé', de: 'Privat-Spa' }[L] || 'Private spa') + '</a>';
     }
-    document.body.appendChild(bar);
-    document.body.classList.add('has-sticky-book');
+    if (bar) {
+      document.body.appendChild(bar);
+      document.body.classList.add('has-sticky-book');
+    }
 
     // event pages: top banner promotes the event instead of court booking
     var EV = null;

@@ -125,6 +125,12 @@
 </style>
 <!-- shop-hero -->
 <style>
+/* w22-chips */
+@media (max-width:760px){
+  .shop-hero .sv3-chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-18px; padding-right:18px;}
+  .shop-hero .sv3-chips::-webkit-scrollbar{display:none;}
+  .shop-hero .sv3-chips span{flex:none; white-space:nowrap;}
+}
 .hero.shop-hero{background:linear-gradient(90deg, rgba(11,26,43,.94) 0%, rgba(11,26,43,.72) 42%, rgba(11,26,43,0) 72%), url('images/photos/shop-wilson-defy-wide.webp') right center/cover no-repeat #06070a;}
 @media (min-width:1440px){.hero.shop-hero{background-size:auto, auto 100%;}}
 @media (min-width:821px) and (max-width:1439px){.hero.shop-hero{background-position:0 0, right -150px center;} .hero.shop-hero .hero-inner{max-width:52%;}}
@@ -524,7 +530,7 @@
     </div>
   </div>
 </footer>
-<script src="nav.js?v=58"></script>
+<script src="nav.js?v=59"></script>
 <script type="application/json" id="sv3-data">{"type": "Player type", "brand": "Brand", "sort": "Sort by", "all": "All", "beg": "Beginner", "ctl": "Control", "allr": "All-round", "pow": "Power", "rec": "Recommended", "up": "Price: low to high", "down": "Price: high to low", "out": "Sold out at the moment", "none": "No racket matches these filters.", "test": "Test it · 10 CHF", "count": "{n} rackets"}</script>
 <script id="sv3-js">
 (function(){
