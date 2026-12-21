@@ -738,7 +738,7 @@ document.addEventListener('DOMContentLoaded', function () {
       bar.innerHTML = '<a class="sb-court" href="#inquiry">' + ({ en: 'Request an offer', fr: 'Demander une offre', de: 'Offerte anfragen' }[L] || 'Request') + '</a>';
     } else if (/\/company(\.html)?$/.test(location.pathname)) {
       // Firmen-Übersicht (UX W23): gleiche Aktion wie auf company-events, führt direkt zum Anfrageformular.
-      bar.innerHTML = '<a class="sb-court" href="company-events.html#inquiry">' + ({ en: 'Request an offer', fr: 'Demander une offre', de: 'Offerte anfragen' }[L] || 'Request') + '</a>';
+      bar.innerHTML = '<a class="sb-court" href="company-events.html#inquiry">' + ({ en: 'Request a company event', fr: "Demander un événement d'entreprise", de: 'Firmenevent anfragen' }[L] || 'Request a company event') + '</a>';
     } else if (/training\.html/.test(location.pathname)) {
       var TR = { en: ['Intro course', 'Memberships'], fr: ["Cours d'initiation", 'Abonnements'], de: ['Einführungskurs', 'Abos'] }[L] || ['Intro', 'Plans'];
       bar.innerHTML = '<a class="sb-court" href="https://tinyurl.com/Academy-Sion" target="_blank" rel="noopener">' + TR[0] + '</a><a class="sb-course" href="#plans">' + TR[1] + '</a>';
