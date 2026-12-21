@@ -14,15 +14,15 @@ import build_racket_guide as G
 
 T = {
  'en': dict(h_home='Test and buy your padel racket', h_tr='No racket of your own yet?',
-            p='Test it for 10 CHF first, credited when you buy. Free shipping in 1–2 working days or pick-up in Salgesch and Sion.',
+            p='Test it first for 10 CHF at our club in Salgesch or Sion, credited when you buy. Bought rackets ship free in 1–2 working days, or pick them up at the club.',
             tags=['For beginners', 'All-round', 'More power'], finder='Find my racket', all='All rackets',
             spec={'Rund': 'round', 'Träne': 'teardrop', 'Diamant': 'diamond', 'Weich': 'soft', 'Mittel': 'medium', 'Hart': 'hard'}),
  'fr': dict(h_home='Teste et achète ta raquette de padel', h_tr='Pas encore de raquette à toi ?',
-            p="Teste-la d'abord pour 10 CHF, déduits à l'achat. Envoi gratuit en 1–2 jours ouvrables ou retrait à Salgesch et Sion.",
+            p="Teste-la d'abord pour 10 CHF chez nous à Salgesch ou à Sion, déduits à l'achat. La raquette achetée part gratuitement en 1–2 jours ouvrables, ou tu la retires au club.",
             tags=['Pour débuter', 'Polyvalente', 'Plus de puissance'], finder='Trouver ma raquette', all='Toutes les raquettes',
             spec={'Rund': 'ronde', 'Träne': "goutte d'eau", 'Diamant': 'diamant', 'Weich': 'souple', 'Mittel': 'moyenne', 'Hart': 'dure'}),
  'de': dict(h_home='Padelschläger testen und kaufen', h_tr='Noch keinen eigenen Schläger?',
-            p='Erst für 10 CHF testen, beim Kauf angerechnet. Gratis-Versand in 1–2 Werktagen oder Abholung in Salgesch und Sion.',
+            p='Erst für 10 CHF bei uns in Salgesch oder Sion testen, beim Kauf angerechnet. Gekaufte Schläger verschicken wir gratis in 1–2 Werktagen, oder du holst sie im Club ab.',
             tags=['Für Einsteiger', 'Allround', 'Mehr Power'], finder='Schläger-Finder starten', all='Alle Schläger',
             spec={'Rund': 'rund', 'Träne': 'Tropfenform', 'Diamant': 'Diamant', 'Weich': 'weich', 'Mittel': 'mittel', 'Hart': 'hart'}),
 }
