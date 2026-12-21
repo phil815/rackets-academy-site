@@ -10,24 +10,24 @@ from ux_product_text import patch as patch_text   # Beschreibungstext für liefe
 BASE = 'https://www.racketsacademy.ch/'
 WA = '41772780115'
 T = {
- 'en': dict(test_h='Test it first', test_p='Rent this racket for 10 CHF and play a real match with it. If you buy it, we credit the 10 CHF to the price — completely risk-free.',
-            facts=['Official {brand} reseller', 'From Switzerland: prices in CHF, no customs or import fees', 'Pick up in Salgesch or Sion, or free shipping by post', 'Test for 10 CHF — credited when you buy', 'Returns within 30 days if new and in original packaging'],
+ 'en': dict(test_h='Test it first', test_p='Rent this racket for 10 CHF at our club in Salgesch or Sion and play a real match with it. If you buy it, we credit the 10 CHF to the price — completely risk-free. Test rackets stay at the club, we do not ship them.',
+            facts=['Official {brand} reseller', 'From Switzerland: prices in CHF, no customs or import fees', 'Pick up in Salgesch or Sion, or free shipping by post', 'Test at the club for 10 CHF — credited when you buy', 'Returns within 30 days if new and in original packaging'],
             test_btn='Book a test on WhatsApp', back='← Back to shop', wa="Hola! I'd like to test the {label}.",
             suffix=' – test & buy', similar='You might also like', brand_suffix=' | Rackets Academy', pickup='Pick up in Salgesch or Sion (next day) · or free shipping in 1–2 working days',
             avail='New 2027 collection · in store from {day}',
-            meta="{label} for {price} CHF. Ships from Switzerland in 1–2 working days, no customs. Test it for 10 CHF first, credited when you buy. Pick up in Salgesch or Sion (Valais)."),
- 'fr': dict(test_h="Teste-la d'abord", test_p="Loue cette raquette pour 10 CHF et joue un vrai match avec. Si tu l'achètes, on déduit les 10 CHF du prix — sans aucun risque.",
-            facts=['Revendeur officiel {brand}', "Depuis la Suisse : prix en CHF, sans douane ni frais d'importation", "Retrait à Salgesch ou Sion, ou envoi gratuit par la Poste", 'Test à 10 CHF — déduit si tu achètes', "Retour sous 30 jours si neuve et dans l'emballage d'origine"],
+            meta="{label} for {price} CHF. Ships from Switzerland in 1–2 working days, no customs. Test it at the club for 10 CHF first, credited when you buy. Pick up in Salgesch or Sion (Valais)."),
+ 'fr': dict(test_h="Teste-la d'abord", test_p="Loue cette raquette pour 10 CHF chez nous à Salgesch ou à Sion et joue un vrai match avec. Si tu l'achètes, on déduit les 10 CHF du prix — sans aucun risque. Les raquettes de test restent sur place, on ne les envoie pas.",
+            facts=['Revendeur officiel {brand}', "Depuis la Suisse : prix en CHF, sans douane ni frais d'importation", "Retrait à Salgesch ou Sion, ou envoi gratuit par la Poste", 'Test sur place à 10 CHF — déduit si tu achètes', "Retour sous 30 jours si neuve et dans l'emballage d'origine"],
             test_btn='Réserver un test sur WhatsApp', back='← Retour à la boutique', wa="Hola ! J'aimerais tester la {label}.",
             suffix=' – tester & acheter', similar='Tu aimeras aussi', brand_suffix=' | Rackets Academy', pickup='Retrait à Salgesch ou Sion (dès le lendemain) · ou envoi gratuit en 1–2 jours ouvrables',
             avail='Nouvelle collection 2027 · en magasin dès le {day}',
-            meta="{label} à {price} CHF. Envoi depuis la Suisse en 1–2 jours ouvrables, sans douane. Teste-la d'abord pour 10 CHF, déduits si tu achètes. Retrait à Salgesch ou Sion (Valais)."),
- 'de': dict(test_h='Erst testen', test_p='Miete dieses Racket für 10 CHF und spiel damit ein echtes Match. Kaufst du es, schreiben wir dir die 10 CHF gut — ganz ohne Risiko.',
-            facts=['Offizieller {brand}-Händler', 'Aus der Schweiz: Preise in CHF, kein Zoll, keine Importgebühren', 'Abholung in Salgesch oder Sion, oder Gratis-Versand per Post', 'Test für 10 CHF — beim Kauf angerechnet', 'Rückgabe innert 30 Tagen, wenn neu und originalverpackt'],
+            meta="{label} à {price} CHF. Envoi depuis la Suisse en 1–2 jours ouvrables, sans douane. Teste-la d'abord sur place pour 10 CHF, déduits si tu achètes. Retrait à Salgesch ou Sion (Valais)."),
+ 'de': dict(test_h='Erst testen', test_p='Miete dieses Racket für 10 CHF bei uns in Salgesch oder Sion und spiel damit ein echtes Match. Kaufst du es, schreiben wir dir die 10 CHF gut — ganz ohne Risiko. Testschläger gibt es nur vor Ort, wir verschicken sie nicht.',
+            facts=['Offizieller {brand}-Händler', 'Aus der Schweiz: Preise in CHF, kein Zoll, keine Importgebühren', 'Abholung in Salgesch oder Sion, oder Gratis-Versand per Post', 'Test vor Ort für 10 CHF — beim Kauf angerechnet', 'Rückgabe innert 30 Tagen, wenn neu und originalverpackt'],
             test_btn='Test per WhatsApp buchen', back='← Zurück zum Shop', wa='Hola! Ich möchte das {label} testen.',
             suffix=' – testen & kaufen', similar='Das könnte dir auch gefallen', brand_suffix=' | Rackets Academy', pickup='Abholung in Salgesch oder Sion (ab dem nächsten Tag) · oder Gratis-Versand in 1–2 Werktagen',
             avail='Neue Kollektion 2027 · im Laden ab {day}',
-            meta="{label} für {price} CHF. Versand aus der Schweiz in 1–2 Werktagen, kein Zoll. Erst für 10 CHF testen, beim Kauf angerechnet. Abholung in Salgesch oder Sion (Wallis)."),
+            meta="{label} für {price} CHF. Versand aus der Schweiz in 1–2 Werktagen, kein Zoll. Erst für 10 CHF vor Ort testen, beim Kauf angerechnet. Abholung in Salgesch oder Sion (Wallis)."),
 }
 CARD_RE = re.compile(r'<div class="racket-card[^"]*">\n.*?\n      </div>\n', re.S)
 

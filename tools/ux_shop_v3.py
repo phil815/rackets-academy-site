@@ -17,8 +17,8 @@ V = 'gift-vouchers.html'
 F = 'floky.html'
 
 T = {
-'en': dict(lede='Padel rackets from Wilson, Babolat and Siux: with you in 1–2 working days, or ready to pick up in Salgesch and Sion. You can test every racket first.',
-  chips=['Delivery in 1–2 working days', 'In CHF, no customs', 'Test for 10 CHF', '30-day returns'],
+'en': dict(lede='Padel rackets from Wilson, Babolat and Siux: with you in 1–2 working days, or ready to pick up in Salgesch and Sion. You can test every racket at the club first.',
+  chips=['Delivery in 1–2 working days', 'In CHF, no customs', 'Test at the club for 10 CHF', '30-day returns'],
   cats=['Rackets', 'Gift vouchers', 'Floky sleeves'],
   v_title='Padel gift vouchers | Rackets Academy', v_desc='Give padel: gift vouchers from 20 CHF for a game at Rackets Academy in Salgesch or Sion, plus course and racket vouchers. Sent by e-mail right after payment.',
   v_h1='Gift vouchers', v_lede='Give a game of padel, a course or a racket. You get the voucher by e-mail right after payment.',
@@ -27,8 +27,8 @@ T = {
   js=dict(type='Player type', brand='Brand', sort='Sort by', all='All', beg='Beginner', ctl='Control', allr='All-round', pow='Power',
           rec='Recommended', up='Price: low to high', down='Price: high to low', out='Sold out at the moment', none='No racket matches these filters.',
           test='Test it · 10 CHF', count='{n} rackets')),
-'fr': dict(lede="Raquettes de padel Wilson, Babolat et Siux : chez toi en 1–2 jours ouvrables, ou à retirer à Salgesch et Sion. Tu peux tester chaque raquette avant.",
-  chips=['Livraison en 1–2 jours ouvrables', 'En CHF, sans douane', 'Test à 10 CHF', 'Retour sous 30 jours'],
+'fr': dict(lede="Raquettes de padel Wilson, Babolat et Siux : chez toi en 1–2 jours ouvrables, ou à retirer à Salgesch et Sion. Tu peux tester chaque raquette sur place avant.",
+  chips=['Livraison en 1–2 jours ouvrables', 'En CHF, sans douane', 'Test sur place à 10 CHF', 'Retour sous 30 jours'],
   cats=['Raquettes', 'Bons cadeaux', 'Manchons Floky'],
   v_title='Bons cadeaux padel | Rackets Academy', v_desc="Offre du padel : bons cadeaux dès 20 CHF pour une partie à la Rackets Academy à Salgesch ou Sion, et bons pour cours et raquettes. Envoyés par e-mail juste après le paiement.",
   v_h1='Bons cadeaux', v_lede="Offre une partie de padel, un cours ou une raquette. Tu reçois le bon par e-mail juste après le paiement.",
@@ -37,8 +37,8 @@ T = {
   js=dict(type='Type de joueur', brand='Marque', sort='Trier par', all='Tous', beg='Débutant', ctl='Contrôle', allr='Polyvalent', pow='Puissance',
           rec='Recommandé', up='Prix croissant', down='Prix décroissant', out='Épuisées pour le moment', none='Aucune raquette ne correspond à ces filtres.',
           test='Teste-la · 10 CHF', count='{n} raquettes')),
-'de': dict(lede='Padelschläger von Wilson, Babolat und Siux: in 1–2 Werktagen bei dir oder zur Abholung in Salgesch und Sion. Jeden Schläger kannst du vorher testen.',
-  chips=['Lieferung in 1–2 Werktagen', 'In CHF, ohne Zoll', 'Test für 10 CHF', '30 Tage Rückgabe'],
+'de': dict(lede='Padelschläger von Wilson, Babolat und Siux: in 1–2 Werktagen bei dir oder zur Abholung in Salgesch und Sion. Jeden Schläger kannst du vorher bei uns vor Ort testen.',
+  chips=['Lieferung in 1–2 Werktagen', 'In CHF, ohne Zoll', 'Test vor Ort für 10 CHF', '30 Tage Rückgabe'],
   cats=['Schläger', 'Geschenkgutscheine', 'Floky Sleeves'],
   v_title='Padel-Geschenkgutscheine | Rackets Academy', v_desc='Verschenk Padel: Geschenkgutscheine ab 20 CHF für ein Spiel in der Rackets Academy in Salgesch oder Sion, dazu Kurs- und Racket-Gutscheine. Per E-Mail gleich nach der Zahlung.',
   v_h1='Geschenkgutscheine', v_lede='Verschenk ein Padel-Spiel, einen Kurs oder ein Racket. Den Gutschein bekommst du gleich nach der Zahlung per E-Mail.',
