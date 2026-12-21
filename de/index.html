@@ -399,15 +399,17 @@
       <h2 style="color:var(--white); margin-top:14px;">Tritt der WhatsApp-Community bei</h2>
       <p style="max-width:520px; margin:0 auto 26px; opacity:.92;">Finde Mitspieler auf deinem Level, erfahre sofort von offenen Matches und verpasse kein Event mehr — alles in einer kostenlosen WhatsApp-Gruppe pro Standort.</p>
       <div class="hero-actions" style="justify-content:center; display:flex; gap:14px; flex-wrap:wrap;">
-        <a class="btn btn-green" href="about.html" data-wg="pi4zpW0oi8GFieiWuH3nYB" target="_blank" rel="noopener">Beitreten — Salgesch</a>
-        <a class="btn btn-green" href="about.html" data-wg="sTTyONxkyUHbpgYniyeFNK" target="_blank" rel="noopener">Beitreten — Sion</a>
+        <a class="btn btn-green" href="about.html" data-wg="NSoqPlEsS0lTJCVQUwYhMwoPWyNHQw==" target="_blank" rel="noopener">Beitreten — Salgesch</a>
+        <a class="btn btn-green" href="about.html" data-wg="MQISBRcONUYODhdRJyZAACkALSAOIw==" target="_blank" rel="noopener">Beitreten — Sion</a>
       </div>
       <script>
       /* Einladungslinks stehen nicht im Seitentext (Schutz vor Sammel-Bots): erst beim Antippen zusammengesetzt. */
       (function () {
         function arm(a) {
           if (!a || !a.getAttribute || !a.getAttribute('data-wg')) return;
-          a.href = 'https://chat.' + 'whats' + 'app.com/' + a.getAttribute('data-wg').split('').reverse().join('');
+          var k = 'rackets-academy', r = atob(a.getAttribute('data-wg')), c = '';
+          for (var i = 0; i < r.length; i++) c += String.fromCharCode(r.charCodeAt(i) ^ k.charCodeAt(i % k.length));
+          a.href = 'https://chat.' + 'whats' + 'app.com/' + c;
           a.removeAttribute('data-wg');
         }
         ['pointerdown', 'touchstart', 'mouseover', 'focusin', 'keydown', 'click'].forEach(function (ev) {
