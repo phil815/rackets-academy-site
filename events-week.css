@@ -4,12 +4,12 @@
   --evw-blue:#0077de; --evw-green:#6ffd1d; --evw-ink:#0a1e3c; --evw-dark1:#16283d; --evw-dark2:#0b1a2c; --evw-muted:#3d5068;
   background:var(--evw-blue); color:#fff; padding:40px 0 48px;
 }
-.evw-kicker{display:inline-block; background:rgba(255,255,255,.14); padding:8px 16px; border-radius:999px;
+.evw-kicker{display:inline-block; background:rgba(10,30,60,.18); padding:8px 16px; border-radius:999px;
   font-size:.85rem; font-weight:600; margin:0 0 16px; color:#fff;}
 .evw-title{font-weight:800; font-size:clamp(2rem,5vw,3.4rem); line-height:1.03; letter-spacing:-.02em; margin:0 0 20px; color:#fff;}
 .evw-title span{color:var(--evw-green);}
 .evw-chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px;}
-.evw-chip{font:inherit; font-weight:700; font-size:.92rem; color:#fff; background:rgba(255,255,255,.12);
+.evw-chip{font:inherit; font-weight:700; font-size:.92rem; color:#fff; background:rgba(10,30,60,.18);
   border:1.5px solid rgba(255,255,255,.4); border-radius:999px; padding:8px 16px; cursor:pointer;}
 .evw-chip:hover{border-color:#fff;}
 .evw-chip[aria-pressed="true"]{background:var(--evw-green); border-color:var(--evw-green); color:var(--evw-ink);}
@@ -83,7 +83,7 @@ a.evw-card.theme-oakberry:focus-visible{outline-color:#fff;}
 .evw-card.full .evw-go, .evw-card.full .evw-btn{display:none;}
 
 .evw-note{font-size:.9rem; color:rgba(255,255,255,.85); margin:4px 0 0;}
-.evw-msg{background:rgba(255,255,255,.12); border-radius:20px; padding:20px 22px; font-size:1rem; line-height:1.5;}
+.evw-msg{background:rgba(10,30,60,.18); border-radius:20px; padding:20px 22px; font-size:1rem; line-height:1.5;}
 .evw-msg a{color:#fff; font-weight:800; text-decoration:underline; text-decoration-color:var(--evw-green); text-underline-offset:3px;}
 .evw-own{margin:24px 0 0; font-size:.95rem; color:#fff;}
 .evw-own a{color:#fff; font-weight:700;}
