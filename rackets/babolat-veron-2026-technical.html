@@ -45,7 +45,7 @@
     }, true);
     document.addEventListener('submit', function(e){
       var f = e.target;
-      if (f && /script\.google/.test(f.action||'')) send('begin_checkout', {form_type: (f.querySelector('[name="type"]')||{}).value || ''});
+      if (f && /script\.google/.test(f.action||'')) { if (/storebot/i.test(navigator.userAgent) || /storebotmail|^johnsmithstore\.\d+@gmail\.com$/i.test((f.querySelector('[name="buyerEmail"]')||{}).value||'')) return; send('begin_checkout', {form_type: (f.querySelector('[name="type"]')||{}).value || ''}); }
     }, true);
   })();
 </script>

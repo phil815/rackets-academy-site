@@ -207,7 +207,7 @@ function igFollowers_(ss) {
 var SHOP_SHEET_ = '1meJ2CES_u2nFlpBLHcV0RKROFMkShiQHHVqIhA9kaoI';
 var COMPANY_SHEET_ = '1-QqAHXZ9V4hoWr3UIm5W3D5YBA2z0Z4soyyRVrk00S8';
 var ANNIV_SHEET_ = '1BdUSojPlZofdEi9PDIapuNF_DnxaPLui8_qp4JeKxYI';
-var INTERNAL_ = /@racketsacademy\.ch$|^p\.junggutierrez@|storebotmail|@example\./i;
+var INTERNAL_ = /@racketsacademy\.ch$|^p\.junggutierrez@|storebotmail|^johnsmithstore\.\d+@gmail\.com$|@example\./i;   // storebotmail + johnsmithstore.NN@gmail.com = Google-Prüfbot
 
 // Datum aus Sheet-Zelle (Date oder Text dd/MM/yyyy bzw. M/d/yyyy) → 'yyyy-MM-dd'
 function day_(v, us) {

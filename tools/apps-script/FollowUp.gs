@@ -15,7 +15,7 @@
  */
 var FU_WAIT_HOURS_ = 2;
 var FU_COL_ = 13; // Spalte M
-var FU_SKIP_ = /@racketsacademy\.ch$|^p\.junggutierrez@|storebotmail|@example\./i;
+var FU_SKIP_ = /@racketsacademy\.ch$|^p\.junggutierrez@|storebotmail|^johnsmithstore\.\d+@gmail\.com$|@example\./i;   // Google-Prüfbot, seit 19.12.2026 auch mit Gmail-Adressen johnsmithstore.NN@gmail.com
 
 var FU_BASE_CHECK_ = typeof checkPendingOrders === 'function' ? checkPendingOrders : null;
 if (FU_BASE_CHECK_) {
