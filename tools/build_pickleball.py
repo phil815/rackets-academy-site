@@ -1,5 +1,6 @@
 """Pickleball landing page (EN/FR/DE): pickleball.html, built from the spa page shell (like build_birthday.py).
 Facts (Phil 29.10.2026): 3 indoor courts in Salgesch only (none in Sion), from 5 CHF p.p. per hour, paddle rental 2 CHF.
+Titel mit Preis «dès 5 CHF» (Wochenlauf 21.12.2026: «pickleball» 52 Impr./28 T, Pos. 8,6, 0 Klicks).
 Rerun: python3 tools/build_pickleball.py (from repo root)."""
 import re, json, urllib.parse
 SLUG = 'pickleball.html'
@@ -8,7 +9,7 @@ PT = 'https://playtomic.com/clubs/rackets-academy-salgesch'
 WA_SA = '41772780115'
 IMG = 'images/photos/pickleball-play.webp'
 T = {
-'en': dict(title='Pickleball Valais – 3 indoor courts near Sierre | Rackets Academy',
+'en': dict(title='Pickleball Valais – 3 indoor courts from 5 CHF, near Sierre | Rackets Academy',
   desc='Pickleball in Valais: 3 indoor courts in Salgesch, 5 min from Sierre, 18 min from Sion. From 5 CHF per person per hour, paddle 2 CHF, Sunday Mix & Match.',
   kicker='Pickleball Valais · Salgesch', h1='Pickleball in Valais — 3 indoor courts in Salgesch.',
   lede='The easiest racket sport to learn: fun from the first rally, for all ages. 5 min from Sierre, 18 min from Sion, 20 min from Visp.',
@@ -28,7 +29,7 @@ T = {
      ('Pickleball or padel?', 'Both are played in doubles. Pickleball uses a solid paddle and a light plastic ball on a smaller court without walls; padel uses the glass walls. You can try both at Rackets Academy.')],
   more_h='More at Rackets Academy', more=[('🎾', 'Padel', 'The biggest padel centre in Valais.', 'index.html'), ('🧖', 'Spa & sauna', 'Sauna, hammam and jacuzzi after the game.', 'spa-and-sauna.html'), ('📅', 'Events', 'Rackemix, tournaments and more.', 'events.html')],
   final_h='Ready for your first rally?', final_p='Salgesch · 3 indoor courts · daily 7:00–23:30'),
-'fr': dict(title='Pickleball Valais – 3 courts indoor près de Sierre | Rackets Academy',
+'fr': dict(title='Pickleball Valais – 3 courts indoor dès 5 CHF, près de Sierre | Rackets Academy',
   desc='Pickleball en Valais : 3 courts indoor à Salgesch, à 5 min de Sierre et 18 min de Sion. Dès 5 CHF par personne et par heure, raquette 2 CHF, Mix & Match le dimanche.',
   kicker='Pickleball Valais · Salgesch', h1='Le pickleball en Valais — 3 courts indoor à Salgesch.',
   lede='Le sport de raquette le plus facile à apprendre : on s’amuse dès le premier échange, à tout âge. À 5 min de Sierre, 18 min de Sion, 20 min de Viège.',
@@ -48,7 +49,7 @@ T = {
      ('Pickleball ou padel ?', 'Les deux se jouent en double. Le pickleball se joue avec une raquette pleine et une balle légère en plastique sur un terrain plus petit sans vitres ; le padel utilise les vitres. Tu peux essayer les deux à la Rackets Academy.')],
   more_h='Aussi à la Rackets Academy', more=[('🎾', 'Padel', 'Le plus grand centre de padel du Valais.', 'index.html'), ('🧖', 'Spa & sauna', 'Sauna, hammam et jacuzzi après le match.', 'spa-and-sauna.html'), ('📅', 'Événements', 'Rackemix, tournois et plus.', 'events.html')],
   final_h='Prêt pour ton premier échange ?', final_p='Salgesch · 3 courts indoor · tous les jours 7h–23h30'),
-'de': dict(title='Pickleball Wallis – 3 Indoor-Plätze bei Siders | Rackets Academy',
+'de': dict(title='Pickleball Wallis – 3 Indoor-Plätze ab 5 CHF, bei Siders | Rackets Academy',
   desc='Pickleball im Wallis: 3 Indoor-Plätze in Salgesch, 5 Min. ab Siders, 20 Min. ab Visp. Ab 5 CHF pro Person und Stunde, Schläger 2 CHF, Mix & Match am Sonntag.',
   kicker='Pickleball Wallis · Salgesch', h1='Pickleball im Wallis — 3 Indoor-Plätze in Salgesch.',
   lede='Der einfachste Racketsport: Spass ab dem ersten Ballwechsel, für jedes Alter. 5 Min. ab Siders, 20 Min. ab Visp, 30 Min. ab Brig.',
