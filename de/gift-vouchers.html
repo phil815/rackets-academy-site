@@ -233,8 +233,8 @@
     <span class="racket-model">1 Spiel</span>
     <span class="racket-variant">1 Code à 20 CHF</span>
     <span class="racket-price">20 CHF</span>
-    <span class="gv-anchor"></span>
-    <button type="button" class="buy-btn" onclick="gvBuy('voucher',{title:'Padel-Gutschein · 1 Spiel',price:20,qty:1})">Jetzt kaufen</button>
+    <span class="gv-anchor"></span><select class="gv-q" aria-label="Anzahl"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <button type="button" class="buy-btn" onclick="gvPadel(this)">Jetzt kaufen</button>
   </div>
   <div class="racket-card product-card gv-card low" data-cat="padel" data-pos="1" data-price="95">
     <img class="racket-photo" src="../images/photos/padel-player.jpg" alt="Padel spielen" loading="lazy">
@@ -425,6 +425,7 @@ function gvBuy(type, o) { openBuyModal(type, o);
   if (spa) { var l = document.getElementById('modal-location'); l.value = 'Salgesch'; (l.closest('label') || l.parentNode).style.display = 'none'; } }
 function gvQ(b) { var s = b.parentNode.querySelector('.gv-q'); return s ? (+s.value || 1) : 1; }
 function gvRestore() { var gn = document.querySelector('#modal-gift-wrap span'); if (gn && gn.dataset.orig) gn.textContent = gn.dataset.orig; }
+function gvPadel(b) { var q = gvQ(b); gvBuy('voucher', { title: q === 1 ? 'Padel-Gutschein · 1 Spiel' : q + '× Padel-Gutschein · 1 Spiel', price: q * 20, qty: q }); }
 function gvLesson(b, d, p) { gvRestore(); var q = gvQ(b); openBuyModal('lesson', { title: q + '× Kurs-Gutschein ' + d + ' Min.', price: q * p, qty: q, duration: d }); }
 function gvPrivate(b, v, p, l) { gvRestore(); var q = gvQ(b); openBuyModal('private', { title: q + '× Privatlektion 60 Min. · ' + l, price: q * p, qty: q, duration: v }); }
 function gvRacket(v) { gvRestore(); openBuyModal('racketvoucher', { title: 'Racket-Gutschein · ' + v + ' CHF', price: v }); }

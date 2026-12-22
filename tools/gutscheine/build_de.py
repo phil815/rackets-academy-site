@@ -3,7 +3,7 @@ P='../images/'
 IMG={'padel':P+'photos/padel-player.jpg','spa':P+'spa/spa-area.jpg','coach':P+'coaching/coaching-3.jpg','racket':P+'rackets/wilson-bela-v3-1.jpg'}
 T=[]  # cat, tier, name, sub, price, unit, anchor, gain, badge, onclick, sortprice
 def t(*a): T.append(a)
-t('padel','','1 Spiel','1 Code à 20 CHF',20,'','','','',"gvBuy('voucher',{title:'Padel-Gutschein · 1 Spiel',price:20,qty:1})",20)
+t('padel','','1 Spiel','1 Code à 20 CHF',20,'','','','',"gvPadel(this)",20)
 t('padel','low','5 Spiele','5 Codes à 20 CHF',95,'','100','5 % Rabatt','',"gvBuy('voucher',{title:'Padel-Gutschein · 5 Spiele',price:95,qty:5})",95)
 t('padel','mid','11 Spiele','für 10 bezahlen',200,'','220','1 Spiel gratis','Empfohlen',"gvBuy('voucher',{title:'Padel-Gutschein · 11 Spiele',price:200,qty:10})",200)
 t('padel','top','23 Spiele','für 20 bezahlen',400,'','460','3 Spiele gratis','Bester Wert',"gvBuy('voucher',{title:'Padel-Gutschein · 23 Spiele',price:400,qty:20})",400)
@@ -25,6 +25,8 @@ t('racket','top','Racket-Gutschein','Guthaben im Shop',300,'','','','Premium',"g
 t('racket','low','Racket-Gutschein','Betrag 50–1000 CHF','custom','','','','',"gvRacketCustom(this)",50)
 CATLBL={'padel':'Padel spielen','spa':'Spa','coach':'Coaching','racket':'Schläger'}
 QTY='<select class="gv-q" aria-label="Anzahl"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>'
+# Padel-Einzelspiel: nur 1–4, ab 5 gelten die Paketkacheln (Shop: 5 = 95 CHF, 10 = 200 CHF + 1 gratis)
+QTY_PADEL='<select class="gv-q" aria-label="Anzahl"><option>1</option><option>2</option><option>3</option><option>4</option></select>'
 cards=[]
 for i,(cat,tier,name,sub,price,unit,anchor,gain,badge,oc,sp) in enumerate(T):
     b=f'<span class="gv-badge">{badge}</span>' if badge else ''
@@ -33,7 +35,7 @@ for i,(cat,tier,name,sub,price,unit,anchor,gain,badge,oc,sp) in enumerate(T):
     else:
         pr=f'<span class="racket-price">{price} CHF{(" <small>"+unit+"</small>") if unit else ""}</span>'
     an=f'<span class="gv-anchor">{"<s>"+anchor+" CHF</s> " if anchor else ""}{"<b>"+gain+"</b>" if gain else ""}</span>'
-    q=QTY if cat=='coach' else ''
+    q=QTY if cat=='coach' else QTY_PADEL if oc=='gvPadel(this)' else ''
     img=IMG[cat]; st=' style="object-fit:contain;background:#fff;padding:8px 0;"' if cat=='racket' else ''
     cards.append(f'''  <div class="racket-card product-card gv-card {tier}" data-cat="{cat}" data-pos="{i}" data-price="{sp}">{b}
     <img class="racket-photo" src="{img}" alt="{CATLBL[cat]}" loading="lazy"{st}>
@@ -62,6 +64,7 @@ function gvBuy(type, o) { openBuyModal(type, o);
   if (spa) { var l = document.getElementById('modal-location'); l.value = 'Salgesch'; (l.closest('label') || l.parentNode).style.display = 'none'; } }
 function gvQ(b) { var s = b.parentNode.querySelector('.gv-q'); return s ? (+s.value || 1) : 1; }
 function gvRestore() { var gn = document.querySelector('#modal-gift-wrap span'); if (gn && gn.dataset.orig) gn.textContent = gn.dataset.orig; }
+function gvPadel(b) { var q = gvQ(b); gvBuy('voucher', { title: q === 1 ? 'Padel-Gutschein · 1 Spiel' : q + '× Padel-Gutschein · 1 Spiel', price: q * 20, qty: q }); }
 function gvLesson(b, d, p) { gvRestore(); var q = gvQ(b); openBuyModal('lesson', { title: q + '× Kurs-Gutschein ' + d + ' Min.', price: q * p, qty: q, duration: d }); }
 function gvPrivate(b, v, p, l) { gvRestore(); var q = gvQ(b); openBuyModal('private', { title: q + '× Privatlektion 60 Min. · ' + l, price: q * p, qty: q, duration: v }); }
 function gvRacket(v) { gvRestore(); openBuyModal('racketvoucher', { title: 'Racket-Gutschein · ' + v + ' CHF', price: v }); }
