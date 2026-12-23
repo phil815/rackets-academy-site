@@ -98,7 +98,7 @@
     var theme = (THEMES.filter(function (x) { return x[0].test(title) || x[0].test(ev.summary || ''); })[0] || [])[1] || null;
     var style = (meta.style || (deflt ? 'hero' : 'white')).toLowerCase();
     if (['hero', 'dark', 'white'].indexOf(style) < 0) style = 'white';
-    return { title: title, start: start, allDay: allDay, loc: cal.loc, style: style, short: (meta[L] || d.short),
+    return { title: title, start: start, end: (ev.end && (ev.end.dateTime || ev.end.date)) || '', allDay: allDay, loc: cal.loc, style: style, short: (meta[L] || d.short),
       cta: (TX.cta[meta.cta] || ''), href: safeUrl(meta.playtomic) || safeUrl(meta.link) || sitePath(meta.link) || (/swiss ?tennis/i.test(title) ? 'https://www.swisstennis.ch' : ACADEMY[cal.loc]), pl: places(meta), icon: meta.icon || '', accent: meta.accent || '',
       photo: safeUrl(meta.photo) || (deflt ? deflt[1] : ''), photoPos: safeUrl(meta.photo) || !deflt ? '' : deflt[2], price: meta.price || '', updated: meta.updated || '', pickle: /pickleball/i.test(title),
       theme: theme, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') };
@@ -248,6 +248,7 @@
     if (!root) return;
     load(function (raw, fail) {
       var now = new Date(), seen = {};
+      if (fail && !raw.length && root.querySelector('.evw-card')) return;   // calendar unreachable: keep the pre-rendered cards (tools/prerender_events.js)
       failed = fail;
       events = [];
       raw.forEach(function (x) {
@@ -262,6 +263,7 @@
       });
       events.sort(function (a, b) { return a.start - b.start; });
       render();
+      if (window.__raEvents) window.__raEvents(events);   // hook for tools/prerender_events.js
     });
   });
 })();

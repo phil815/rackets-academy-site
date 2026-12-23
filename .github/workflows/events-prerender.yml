@@ -1,0 +1,38 @@
+# Schreibt täglich die Events der nächsten 30 Tage als festen Text + Event-Daten in events.html (EN/FR/DE),
+# damit Suchmaschinen und KI-Suchen ohne JavaScript sie lesen können. Logik: tools/prerender_events.js
+# Von Hand starten: Actions → «Events als Text» → Run workflow.
+name: Events als Text
+on:
+  schedule:
+    - cron: '17 4 * * *'   # 05:17 Winterzeit, 06:17 Sommerzeit
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: events-prerender
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Seiten bauen
+        run: node tools/prerender_events.js
+      - name: Speichern und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo "Keine Änderung"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Events-Seite: Termine als Text aktualisiert (automatisch)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Pushes mit dem Actions-Token starten weder GitHub Pages noch den IndexNow-Workflow, darum beides hier.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          sleep 120
+          KEY=6f9b54271879c911c2f52facb6e8815f
+          for p in events.html fr/events.html de/events.html; do
+            curl -sS -o /dev/null -w "IndexNow $p: %{http_code}\n" "https://api.indexnow.org/indexnow?url=https://www.racketsacademy.ch/$p&key=$KEY" || true
+          done
