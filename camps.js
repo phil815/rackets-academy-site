@@ -112,7 +112,7 @@
 
     fetch(form.action + '?action=camps')
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (j && j.ok && j.camps) { spots = j.camps; refresh(); } })
+      .then(function (j) { if (j && j.ok && j.camps) { spots = j.camps; box.dispatchEvent(new Event('change')); } })
       .catch(function () {});
 
     window.openCampModal = function () {
