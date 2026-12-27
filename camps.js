@@ -4,14 +4,18 @@
 (function () {
   var L = (document.documentElement.lang || 'en').slice(0, 2);
   var S = {
-    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 15 Jan 2027', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, open: 'Places available', sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', group: 'Crew of 4', group5: 'Crew of 5', note5: 'Five places for your group. 4\'995 CHF total.' },
-    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 15.01.2027', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, open: 'Places disponibles', sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', group: 'Bande de 4', group5: 'Bande de 5', note5: 'Cinq places pour ton groupe. 4\'995 CHF au total.' },
-    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 15.01.2027', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, open: 'Plätze frei', sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', group: '4er-Crew', group5: '5er-Crew', note5: 'Fünf Plätze für eure Gruppe. Total 4\'995 CHF.' }
+    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 15 Jan 2027', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, open: 'Places available', sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', crew: function (n) { return 'Crew of ' + n; }, note: function (n, r, t) { return n + ' places, ' + r + ' rooms for your group. ' + t + ' CHF total.'; }, or: 'or', save: function (t) { return 'Save ' + t + ' CHF'; }, max: function (n) { return n === 12 ? 'A weekend has 12 places.' : 'Only ' + n + ' places left on this weekend.'; } },
+    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 15.01.2027', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, open: 'Places disponibles', sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', crew: function (n) { return 'Bande de ' + n; }, note: function (n, r, t) { return n + ' places, ' + r + ' chambres pour ton groupe. ' + t + ' CHF au total.'; }, or: 'ou', save: function (t) { return t + ' CHF d\'économie'; }, max: function (n) { return n === 12 ? 'Un week-end compte 12 places.' : 'Plus que ' + n + ' places ce week-end.'; } },
+    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 15.01.2027', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, open: 'Plätze frei', sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', crew: function (n) { return n + 'er-Crew'; }, note: function (n, r, t) { return n + ' Plätze, ' + r + ' Zimmer für eure Gruppe. ' + t + ' CHF total.'; }, or: 'oder', save: function (t) { return t + ' CHF gespart'; }, max: function (n) { return n === 12 ? 'Ein Wochenende hat 12 Plätze.' : 'An diesem Wochenende sind noch ' + n + ' Plätze frei.'; } }
   }[L] || null;
   if (!S) return;
-  // Early-bird until 30.11.2026, then +75 CHF p.p. for individual and duo; crew of 4 stays at 999 (Guti 13.12.2026). Same rule as Camps.gs, which decides the real amount.
+  // Early-bird until 30.11.2026, then +75 CHF p.p. for individual and duo; crews of 4 to 12 pay 999 (Guti 13.12. and 27.12.2026). Same rule as Camps.gs, which decides the real amount.
   var LATE = Date.now() >= new Date('2026-12-01T00:00:00+01:00').getTime() ? 75 : 0, DEPOSIT = 200;
-  var PACKS = { single: { people: 1, pp: 1199 + LATE }, duo: { people: 2, pp: 1199 + LATE }, group4: { people: 4, pp: 999 }, group5: { people: 5, pp: 999 } };
+  var PACKS = { single: { people: 1, pp: 1199 + LATE }, duo: { people: 2, pp: 1199 + LATE }, group4: { people: 4, pp: 999 } };
+  var CREW_MIN = 4, CREW_MAX = 12, crewN = CREW_MIN;
+  for (var g = 5; g <= CREW_MAX; g++) PACKS['group' + g] = { people: g, pp: 999 };
+  // The crew tile is one radio (value group4); the stepper decides the real package group4 … group12.
+  function packKey(r) { return !r ? 'single' : r.value === 'group4' ? 'group' + crewN : r.value; }
   var fmt = function (n) { return n.toLocaleString('de-CH').replace(/[,\u2019]/g, "'"); };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -35,18 +39,31 @@
     if (!box || !form) return;
     var spots = {}, CAP = 12, SHOW_FROM = 4;
 
-    // Private link, e.g. ski-and-padel.html?weekend=2027-02-25&crew=5#camp-book: preselects the weekend and
-    // adds the crew-of-5 tile. Without the parameters the page is unchanged.
+    // Link with preselection, e.g. ski-and-padel.html?weekend=2027-02-25&crew=5#camp-book (crew 4 to 12).
     var q = new URLSearchParams(location.search);
     var wanted = Array.prototype.filter.call(box.querySelectorAll('input[name="camp"]:not(:disabled)'), function (r) { return r.value === 'ski-padel-' + q.get('weekend'); })[0];
     if (wanted) wanted.checked = true;
-    if (q.get('crew') === '5') {
-      var packs = box.querySelector('input[name="pack"]').closest('.camp-packs'), tile = document.createElement('label');
-      tile.className = 'camp-opt'; tile.style.gridColumn = '1 / -1';
-      tile.innerHTML = '<input type="radio" name="pack" value="group5"><span class="camp-tile"><span class="camp-pack-name">' + S.group5 +
-        '</span><span class="camp-pack-price">999 CHF <small>' + S.pp + '</small></span><span class="camp-pack-note">' + S.note5 + '</span></span>';
-      packs.insertBefore(tile, packs.firstChild);
-      tile.firstChild.checked = true;
+    var crewRadio = box.querySelector('input[name="pack"][value="group4"]'), crewTile = crewRadio.parentNode, qCrew = Number(q.get('crew'));
+    if (qCrew >= CREW_MIN && qCrew <= CREW_MAX && qCrew % 1 === 0) { crewN = qCrew; crewRadio.checked = true; }
+    crewTile.querySelectorAll('.crew-step button').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        crewN += Number(b.dataset.step);
+        crewRadio.checked = true;
+        crewRadio.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+    function crewMax() { var c = sel('camp'), n = c ? spots[c.value] : undefined; return n === undefined ? CREW_MAX : Math.max(CREW_MIN, Math.min(CREW_MAX, n)); }
+    function drawCrew() {
+      var max = crewMax(); if (crewN > max) crewN = max;
+      var lo = Math.floor(crewN / 2), rooms = crewN % 2 ? lo + ' ' + S.or + ' ' + (lo + 1) : lo;
+      crewTile.querySelector('.crew-n').textContent = S.people(crewN);
+      crewTile.querySelector('.camp-pack-note').textContent = S.note(crewN, rooms, fmt(crewN * 999));
+      crewTile.querySelector('.camp-save').textContent = S.save(fmt(crewN * (PACKS.duo.pp - 999)));
+      crewTile.querySelector('[data-step="-1"]').setAttribute('aria-disabled', crewN <= CREW_MIN);
+      crewTile.querySelector('[data-step="1"]').setAttribute('aria-disabled', crewN >= max);
+      crewTile.querySelector('.crew-max').textContent = crewN >= max ? S.max(max) : '';
     }
 
     function sel(name) { return box.querySelector('input[name="' + name + '"]:checked'); }
@@ -80,7 +97,8 @@
           if (r.disabled && r.checked) box.querySelector('input[name="pack"][value="single"]').checked = true;
         });
       }
-      var p = sel('pack'), pk = PACKS[p ? p.value : 'single'];
+      drawCrew();
+      var p = sel('pack'), pk = PACKS[packKey(p)];
       var btn = document.getElementById('camp-go');
       document.getElementById('camp-sum-what').textContent = c ? c.getAttribute('data-label') + ' · ' + S.people(pk.people) : S.sold;
       var m = sel('paymode'), dep = m && m.value === 'deposit';
@@ -100,7 +118,7 @@
     window.openCampModal = function () {
       var c = sel('camp'), p = sel('pack');
       if (!c || !p) return;
-      var pk = PACKS[p.value];
+      var pk = PACKS[packKey(p)];
       var oldPane = document.querySelector('#buy-modal-overlay .pay-pane');
       if (oldPane) oldPane.remove();
       form.style.display = '';
@@ -108,11 +126,11 @@
       if (b && b.dataset.label) { b.disabled = false; b.textContent = b.dataset.label; }
       var old = form.querySelector('.checkout-error'); if (old) old.remove();
       document.getElementById('modal-campId').value = c.value;
-      document.getElementById('modal-campPackage').value = p.value;
+      document.getElementById('modal-campPackage').value = packKey(p);
       var m = sel('paymode'), dep = m && m.value === 'deposit';
       document.getElementById('modal-price').value = payNow(pk);
       var pm = document.getElementById('modal-payMode'); if (pm) pm.value = dep ? 'deposit' : 'full';
-      document.getElementById('buy-modal-title').textContent = c.getAttribute('data-label') + ' · ' + ({ single: S.solo, duo: S.duo, group4: S.group, group5: S.group5 }[p.value]);
+      document.getElementById('buy-modal-title').textContent = c.getAttribute('data-label') + ' · ' + ({ single: S.solo, duo: S.duo }[p.value] || S.crew(crewN));
       document.getElementById('buy-modal-price').textContent = dep
         ? S.now + ': ' + fmt(payNow(pk)) + ' CHF (' + S.dep + ') · ' + S.total + ' ' + fmt(pk.people * pk.pp) + ' CHF, ' + S.rest
         : fmt(pk.people * pk.pp) + ' CHF' + (pk.people > 1 ? ' (' + pk.people + ' × ' + fmt(pk.pp) + ')' : '');
