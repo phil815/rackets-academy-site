@@ -4,14 +4,14 @@
 (function () {
   var L = (document.documentElement.lang || 'en').slice(0, 2);
   var S = {
-    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 15 Jan 2027', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, open: 'Places available', sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', group: 'Crew of 4' },
-    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 15.01.2027', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, open: 'Places disponibles', sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', group: 'Bande de 4' },
-    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 15.01.2027', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, open: 'Plätze frei', sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', group: '4er-Crew' }
+    en: { now: 'Pay now', dep: 'deposit', rest: 'rest by 15 Jan 2027', left: function (n) { return n === 1 ? 'Last spot!' : n + ' of 12 spots left'; }, open: 'Places available', sold: 'Sold out', total: 'Total', pp: 'per person', people: function (n) { return n === 1 ? '1 person' : n + ' people'; }, solo: 'Individual', duo: 'Duo', group: 'Crew of 4', group5: 'Crew of 5', note5: 'Five places for your group. 4\'995 CHF total.' },
+    fr: { now: 'À payer maintenant', dep: 'acompte', rest: 'solde au 15.01.2027', left: function (n) { return n === 1 ? 'Dernière place !' : n + ' places sur 12'; }, open: 'Places disponibles', sold: 'Complet', total: 'Total', pp: 'par personne', people: function (n) { return n === 1 ? '1 personne' : n + ' personnes'; }, solo: 'Individuel', duo: 'Duo', group: 'Bande de 4', group5: 'Bande de 5', note5: 'Cinq places pour ton groupe. 4\'995 CHF au total.' },
+    de: { now: 'Jetzt zahlen', dep: 'Anzahlung', rest: 'Rest bis 15.01.2027', left: function (n) { return n === 1 ? 'Letzter Platz!' : 'Noch ' + n + ' von 12 Plätzen'; }, open: 'Plätze frei', sold: 'Ausgebucht', total: 'Total', pp: 'pro Person', people: function (n) { return n === 1 ? '1 Person' : n + ' Personen'; }, solo: 'Einzelplatz', duo: 'Duo', group: '4er-Crew', group5: '5er-Crew', note5: 'Fünf Plätze für eure Gruppe. Total 4\'995 CHF.' }
   }[L] || null;
   if (!S) return;
   // Early-bird until 30.11.2026, then +75 CHF p.p. for individual and duo; crew of 4 stays at 999 (Guti 13.12.2026). Same rule as Camps.gs, which decides the real amount.
   var LATE = Date.now() >= new Date('2026-12-01T00:00:00+01:00').getTime() ? 75 : 0, DEPOSIT = 200;
-  var PACKS = { single: { people: 1, pp: 1199 + LATE }, duo: { people: 2, pp: 1199 + LATE }, group4: { people: 4, pp: 999 } };
+  var PACKS = { single: { people: 1, pp: 1199 + LATE }, duo: { people: 2, pp: 1199 + LATE }, group4: { people: 4, pp: 999 }, group5: { people: 5, pp: 999 } };
   var fmt = function (n) { return n.toLocaleString('de-CH').replace(/[,\u2019]/g, "'"); };
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -34,6 +34,20 @@
     var form = document.getElementById('buy-modal-form');
     if (!box || !form) return;
     var spots = {}, CAP = 12, SHOW_FROM = 4;
+
+    // Private link, e.g. ski-and-padel.html?weekend=2027-02-25&crew=5#camp-book: preselects the weekend and
+    // adds the crew-of-5 tile. Without the parameters the page is unchanged.
+    var q = new URLSearchParams(location.search);
+    var wanted = Array.prototype.filter.call(box.querySelectorAll('input[name="camp"]:not(:disabled)'), function (r) { return r.value === 'ski-padel-' + q.get('weekend'); })[0];
+    if (wanted) wanted.checked = true;
+    if (q.get('crew') === '5') {
+      var packs = box.querySelector('input[name="pack"]').closest('.camp-packs'), tile = document.createElement('label');
+      tile.className = 'camp-opt'; tile.style.gridColumn = '1 / -1';
+      tile.innerHTML = '<input type="radio" name="pack" value="group5"><span class="camp-tile"><span class="camp-pack-name">' + S.group5 +
+        '</span><span class="camp-pack-price">999 CHF <small>' + S.pp + '</small></span><span class="camp-pack-note">' + S.note5 + '</span></span>';
+      packs.insertBefore(tile, packs.firstChild);
+      tile.firstChild.checked = true;
+    }
 
     function sel(name) { return box.querySelector('input[name="' + name + '"]:checked'); }
     function payNow(pk) { var m = sel('paymode'); return m && m.value === 'deposit' ? pk.people * DEPOSIT : pk.people * pk.pp; }
@@ -98,7 +112,7 @@
       var m = sel('paymode'), dep = m && m.value === 'deposit';
       document.getElementById('modal-price').value = payNow(pk);
       var pm = document.getElementById('modal-payMode'); if (pm) pm.value = dep ? 'deposit' : 'full';
-      document.getElementById('buy-modal-title').textContent = c.getAttribute('data-label') + ' · ' + ({ single: S.solo, duo: S.duo, group4: S.group }[p.value]);
+      document.getElementById('buy-modal-title').textContent = c.getAttribute('data-label') + ' · ' + ({ single: S.solo, duo: S.duo, group4: S.group, group5: S.group5 }[p.value]);
       document.getElementById('buy-modal-price').textContent = dep
         ? S.now + ': ' + fmt(payNow(pk)) + ' CHF (' + S.dep + ') · ' + S.total + ' ' + fmt(pk.people * pk.pp) + ' CHF, ' + S.rest
         : fmt(pk.people * pk.pp) + ' CHF' + (pk.people > 1 ? ' (' + pk.people + ' × ' + fmt(pk.pp) + ')' : '');
