@@ -4,14 +4,14 @@ PT = 'https://playtomic.com/tenant/f89dfa07-4283-453e-8be3-316f9bd060d3'
 WA = 'https://wa.me/41762914369?text=' + urllib.parse.quote('Hola Philip! Ich komme aus dem Oberwallis und möchte in Salgesch spielen.')
 MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Littenstrasse+30+3970+Salgesch'
 URL = 'https://www.racketsacademy.ch/de/padel-oberwallis.html'
-TITLE = 'Padel im Oberwallis – Salgesch | Rackets Academy'
-DESC = 'Das grösste Padelzentrum im Wallis: 20 Min. ab Visp, 30 Min. ab Brig. Padel, Pickleball, Tennis, Spa und Bar in Salgesch; Plätze täglich 07:00–23:30.'
+TITLE = 'Padel Salgesch (Oberwallis) – 6 Plätze, ab 17 CHF | Rackets Academy'
+DESC = 'Padel in Salgesch, dem grössten Padelzentrum im Wallis: 4 Indoor- und 2 Outdoor-Plätze ab 17 CHF pro Person, 20 Min. ab Visp, 30 Min. ab Brig. Dazu Pickleball, Tennis, Spa und Bar; täglich 07:00–23:30.'
 FAC = [('🎾', 'Padel', '4 Plätze indoor, 2 outdoor', 'Täglich 07:00–23:30'),
        ('🏓', 'Pickleball', '3 Plätze indoor, Schlägermiete 2 CHF', 'Täglich 07:00–23:30'),
        ('🎾', 'Tennis', '2 Plätze indoor', 'Täglich 07:00–23:30'),
        ('🧖', 'Spa', '2 Saunen, Hammam, Whirlpool', 'Mo–Fr 12:00–23:00 · Sa–So 09:00–23:00'),
        ('🍕', 'Bar', 'Pizzas, Empanadas, Snacks und mehr', 'Mo–Fr 08:00–22:00 · Sa–So 10:00–18:00')]
-MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute aus dem ganzen Wallis.', 'racketero.html'),
+MORE = [('🏆', 'Racketero-Turniere', 'Jede Woche — spiel gegen neue Leute aus dem ganzen Wallis.', 'events.html'),
         ('🎓', 'Training auf Deutsch', 'Einzel- oder Gruppentrainings, mit deutschsprachigen Coaches in Salgesch.', 'training.html'),
         ('🎂', 'Kindergeburtstag', '2 Stunden Padel mit Coach und Mini-Turnier, bis 12 Kinder.', 'kids-birthday.html'),
         ('📍', 'Padel für Visp & Brig', 'Anfahrt, Preise und Kurse für Spieler aus Visp und Brig.', 'padel-visp.html')]
@@ -29,7 +29,7 @@ def body():
   <div class="spa-hero-shade"></div>
   <div class="wrap spa-hero-inner">
     <p class="spa-kicker">Padel im Oberwallis · Salgesch</p>
-    <h1>Das grösste Padelzentrum im Wallis.</h1>
+    <h1>Padel in Salgesch — das grösste Padelzentrum im Wallis.</h1>
     <p class="lede">Padel, Pickleball, Tennis, Spa und Bar — und die beste Community im Wallis. Gleich um die Ecke.</p>
     <div class="spa-chips"><span class="spa-chip">🚗 20 Min. ab Visp</span><span class="spa-chip">🚗 30 Min. ab Brig</span><span class="spa-chip">Leihschläger ab 3 CHF</span></div>
     <div class="hero-actions">
@@ -102,6 +102,7 @@ s = s.replace('<div class="lang-menu"><a href="../spa-and-sauna.html">English</a
               '<div class="lang-menu"><a href="../index.html">English</a><a href="#">Deutsch</a><a href="../fr/index.html">Français</a></div>')
 s = s.replace("location.replace(n+'/'+p", "location.replace(n+'/'+'index.html'")
 s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+s = re.sub(r'<style id="spa-form-style">.*?</style>\n', '', s, flags=re.S)   # Spa-Buchungsformular gibt es hier nicht
 s = re.sub(r'<title>.*?</title>', '<title>' + TITLE + '</title>', s, count=1, flags=re.S)
 for k in ['name="description"', 'property="og:description"']:
     s = re.sub(r'<meta ' + k + ' content="[^"]*"', '<meta ' + k + ' content="' + DESC + '"', s)
