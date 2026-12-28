@@ -178,7 +178,7 @@ window.RA_SPECS = {
 "core": "COILCORE",
 "hard": "Hart",
 "level": "Profi",
-"balance": "Mittel"
+"balance": "Kopflastig"
 },
 "wilson-defy-v2": {
 "shape": "Diamant",
@@ -196,7 +196,7 @@ window.RA_SPECS = {
 "core": "COILCORE",
 "hard": "Mittel",
 "level": "Fortgeschritten",
-"balance": "Mittel"
+"balance": "Kopflastig"
 },
 "wilson-bela-v3": {
 "shape": "Träne",
