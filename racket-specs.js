@@ -180,6 +180,15 @@ window.RA_SPECS = {
 "level": "Profi",
 "balance": "Mittel"
 },
+"wilson-defy-v2": {
+"shape": "Diamant",
+"weight": "365",
+"face": "Carbon 3K",
+"core": "COILCORE",
+"hard": "Mittel",
+"level": "Fortgeschritten",
+"balance": "Kopflastig"
+},
 "wilson-defy-ls-v2": {
 "shape": "Diamant",
 "weight": "355",
