@@ -146,6 +146,13 @@ T['en'].update(coming='{p} CHF, from {d}', day=lambda d, m: f'{d} {m}',
                q_when='When is the {s} available?', a_when='It is at the club from {d}. After that we ship it from Switzerland by post, free of charge, in 1–2 working days, or pick it up in Salgesch or Sion.',
                test_at='for 10 CHF at the club', test_at_from='from {d} for 10 CHF at the club', test_yes='Yes, from {d}.')
 
+# Ausnahme je Modell (Guti 28.12.2026): Defy LS V2 ist kopflastig, aber mit 355 g der leichteste der drei V2 und von Wilson als wendig beschrieben, also nicht «träger am Netz».
+# Ändern sich die Gewichte der V2 in racket_specs.json, diesen Satz mitprüfen.
+BAL_EXTRA = {'wilson-defy-ls-v2': {
+    'de': '<strong>Gewicht eher im Kopf:</strong> mehr Wucht im Smash. Mit 355 g ist er der leichteste der drei neuen Defy.',
+    'fr': "<strong>Poids plutôt en tête :</strong> plus de force au smash. Avec 355 g, c'est la plus légère des trois nouvelles Defy.",
+    'en': '<strong>Weight towards the head:</strong> more force in the smash. At 355 g it is the lightest of the three new Defy rackets.'}}
+
 CSS = """<style id="ptext-css">
 .ptext{max-width:820px; margin:44px 0 8px; color:#0b1a2b;}
 .ptext h2{font-size:1.45rem; color:var(--blue-dark); margin:34px 0 10px;}
@@ -241,7 +248,7 @@ def patch(s, slug, lang):
     p2 = t['p2'][key].format(alt=link(alt) if alt else '', la_alt=art(alt['short']) if alt else '', guide=guide)
     if me['coming']:   # Test erst ab Liefertermin
         p2 = p2.replace(t['test_at'], t['test_at_from'].format(d=me['coming']))
-    bullets = [t['b_shape'][sp['shape']], t['b_hard'][sp['hard']].format(face=e(face)), t['b_bal'][sp['bal']],
+    bullets = [t['b_shape'][sp['shape']], t['b_hard'][sp['hard']].format(face=e(face)), BAL_EXTRA.get(slug, {}).get(lang) or t['b_bal'][sp['bal']],
                t['b_core'].format(core=e(tr_core(sp['core'], lang)), weight=sp['weight'])]
     out = [f'<h2>{t["h_who"].format(n=e(me["name"]))}</h2>', f'<p>{intro}</p>', f'<p>{p2}</p>',
            f'<h2>{t["h_play"]}</h2>', '<ul>' + ''.join(f'<li>{b}</li>' for b in bullets) + '</ul>']
