@@ -78,6 +78,12 @@ a.evw-card:focus-visible{outline:3px solid var(--evw-green); outline-offset:3px;
 .evw-card.hero.theme-oakberry .evw-btn{background:#fff; color:#481a59;}
 a.evw-card.theme-oakberry:focus-visible{outline-color:#fff;}
 
+/* partner theme: HC Sierre (Guti 28.12.2026) · brand green like the weekly visual, club logo top right */
+.theme-hcsierre .evw-hero-body{position:relative;}
+.theme-hcsierre .evw-partner{top:18px; right:24px; height:74px;}
+.evw-card.hero.theme-hcsierre .evw-when, .evw-card.hero.theme-hcsierre .evw-name{padding-right:100px;}
+.evw-card.hero.theme-hcsierre .evw-desc{-webkit-line-clamp:9;}
+
 /* full: greyed, not clickable */
 .evw-card.full{filter:grayscale(1); opacity:.55; cursor:default;}
 .evw-card.full .evw-go, .evw-card.full .evw-btn{display:none;}
@@ -120,6 +126,10 @@ a.evw-card.theme-oakberry:focus-visible{outline-color:#fff;}
   .theme-oakberry .evw-hero-body{grid-column:1/-1; grid-row:2;}
   .evw-partner{top:14px; right:14px; height:62px;}
   .evw-card.hero.theme-oakberry .evw-name{padding-right:56px;}
+}
+@media (max-width:620px){
+  .theme-hcsierre .evw-partner{top:14px; right:14px; height:56px;}
+  .evw-card.hero.theme-hcsierre .evw-when, .evw-card.hero.theme-hcsierre .evw-name{padding-right:68px;}
 }
 /* UX-Check 30.11.2026: Filterknöpfe am Handy >= 40 px (überzählige } davor entfernt) */
 .evw-chip{min-height:40px;}

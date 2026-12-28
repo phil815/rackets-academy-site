@@ -9,6 +9,7 @@
 //   accent: +YOGA            highlighted part of the hero title
 //   photo: https://...       hero photo (yoga / paella have a default photo and are hero by default)
 //   price: 35 CHF
+//   pin: top                 shows the event first, above all weeks, until it is over (Guti 28.12.2026)
 //   updated: 2026-11-09      when the places were last updated
 //   title: Padel +Yoga       display title (optional; title_fr / title_de / title_en per language)
 //   fr: … / de: … / en: …    short text per language (fallback: first sentence above "---")
@@ -26,11 +27,12 @@
   var DAYS = 30;
   // default hero photos (site root), used when a hero has no photo: line
   var PHOTOS = [[/yoga/i, '/images/events/padel-yoga.webp', 'center'], [/paella/i, '/images/padel-paella-2.webp', 'center 85%'],
-    [/oakberry|\+oak\b/i, '/images/coaching/coaching-2.webp', 'center 60%']];
+    [/oakberry|\+oak\b/i, '/images/coaching/coaching-2.webp', 'center 60%'], [/hc sierre|\+hockey/i, '/images/events/padel-hockey.webp', 'center bottom']];
   // partner themes (Guti 17.11.2026): partner colours + logo on the hero card; matched on calendar title or display title
   var THEMES = [[/oakberry|\+oak\b/i, { cls: 'theme-oakberry', logo: '/images/partners/oakberry-logo-white.png', alt: 'Oakberry',
     side: '/images/events/oakberry-bowl.webp', sideAlt: { en: 'Oakberry açaí bowl', de: 'Açaí-Bowl von Oakberry', fr: 'Bowl açaí Oakberry' },
-    kicker: { en: 'New in Sion · padel + açaí', de: 'Neu in Sion · Padel + Açaí', fr: 'Nouveau à Sion · padel + açaí' } }]];
+    kicker: { en: 'New in Sion · padel + açaí', de: 'Neu in Sion · Padel + Açaí', fr: 'Nouveau à Sion · padel + açaí' } }],
+    [/hc sierre|\+hockey/i, { cls: 'theme-hcsierre', logo: '/images/partners/hc-sierre-logo.webp', alt: 'HC Sierre', w: 240, h: 240 }]];
 
   var L = (document.documentElement.lang || 'en').slice(0, 2);
   if (['en', 'de', 'fr'].indexOf(L) < 0) L = 'en';
@@ -101,7 +103,7 @@
     return { title: title, start: start, end: (ev.end && (ev.end.dateTime || ev.end.date)) || '', allDay: allDay, loc: cal.loc, style: style, short: (meta[L] || d.short),
       cta: (TX.cta[meta.cta] || ''), href: safeUrl(meta.playtomic) || safeUrl(meta.link) || sitePath(meta.link) || (/swiss ?tennis/i.test(title) ? 'https://www.swisstennis.ch' : ACADEMY[cal.loc]), pl: places(meta), icon: meta.icon || '', accent: meta.accent || '',
       photo: safeUrl(meta.photo) || (deflt ? deflt[1] : ''), photoPos: safeUrl(meta.photo) || !deflt ? '' : deflt[2], price: meta.price || '', updated: meta.updated || '', pickle: /pickleball/i.test(title),
-      theme: theme, id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') };
+      theme: theme, pin: /^top$/i.test(meta.pin || ''), id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') };
   }
 
   // site-relative link, e.g. /{lang}/rivella-league.html (English pages live at the root)
@@ -132,7 +134,7 @@
     if (e.style === 'hero') {
       return open.replace('>', ' aria-label="' + label + '">') +
         '<div class="evw-hero-photo"' + (e.photo ? ' role="img" aria-label="' + esc(e.title) + '" style="background-image:url(\'' + esc(e.photo) + '\')' + (e.photoPos ? ';background-position:' + e.photoPos : '') + '"' : '') + '></div>' +
-        '<div class="evw-hero-body">' + (e.theme && e.theme.logo ? '<img class="evw-partner" src="' + esc(e.theme.logo) + '" alt="' + esc(e.theme.alt) + '" width="277" height="394">' : '') +
+        '<div class="evw-hero-body">' + (e.theme && e.theme.logo ? '<img class="evw-partner" src="' + esc(e.theme.logo) + '" alt="' + esc(e.theme.alt) + '" width="' + (e.theme.w || 277) + '" height="' + (e.theme.h || 394) + '">' : '') +
         (e.theme && e.theme.kicker ? '<span class="evw-kick">' + esc(e.theme.kicker[L] || e.theme.kicker.en) + '</span>' : '') + '<span class="evw-when">' + esc(whenLine(e, true)) + '</span>' +
         '<h3 class="evw-name">' + titleHtml(e) + '</h3>' + (e.short ? '<p class="evw-desc">' + descHtml(e.short) + '</p>' : '') + pillHtml(e) +
         '<div class="evw-foot"><span class="evw-price">' + esc(e.price) + '</span><span class="evw-btn">' + esc(e.cta || TX.btn) + '</span></div></div>' +
@@ -166,9 +168,10 @@
     if (!list.length) { root.innerHTML = '<p class="evw-msg">' + esc(TX.empty) + ' <a href="' + ACADEMY.Sion + '" target="_blank" rel="noopener">' + esc(TX.pt) + ' →</a></p>'; return; }
     var weeks = {}, order = [];
     seen = {};
-    list.forEach(function (e) { var k = monday(e.start).getTime(); if (!weeks[k]) { weeks[k] = []; order.push(k); } weeks[k].push(e); });
+    var pinned = list.filter(function (e) { return e.pin; });
+    list.forEach(function (e) { if (e.pin) return; var k = monday(e.start).getTime(); if (!weeks[k]) { weeks[k] = []; order.push(k); } weeks[k].push(e); });
     var rank = { hero: 0, dark: 1, white: 2 };
-    var html = order.sort(function (a, b) { return a - b; }).map(function (k) {
+    var html = (pinned.length ? '<div class="evw-week evw-top"><div class="evw-grid">' + pinned.map(card).join('') + '</div></div>' : '') + order.sort(function (a, b) { return a - b; }).map(function (k) {
       var a = new Date(+k), b = addDays(a, 6), same = a.getMonth() === b.getMonth();
       var head = TX.week(TX.wd(String(a.getDate()), pad(a.getMonth() + 1), same), TX.we(pad(b.getDate()), pad(b.getMonth() + 1)));
       var items = weeks[k].slice().sort(function (x, y) { return rank[x.style] - rank[y.style] || x.start - y.start; });
