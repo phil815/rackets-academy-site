@@ -535,7 +535,7 @@ a.card-link.offer::after{
 .racket-monogram--siux{background:#1a1a1a;}
 .racket-photo{width:100%; max-width:none; aspect-ratio:3/4; object-fit:contain; margin-bottom:4px; background:var(--white);}
 .racket-model{font-weight:800; font-size:0.92rem; color:var(--blue-dark);}
-.racket-variant{font-size:0.78rem; color:var(--blue-dark); opacity:.7; min-height:1.1em; display:block;}
+.racket-variant{font-size:0.78rem; color:var(--blue-dark); opacity:1; min-height:1.1em; display:block;}
 .buy-btn{ font-family:inherit;
   margin-top:10px; width:100%; background:var(--green); color:var(--blue-dark); font-weight:800;
   font-size:0.85rem; padding:9px 14px; border-radius:999px; border:0; cursor:pointer;
@@ -550,7 +550,7 @@ a.card-link.offer::after{
   .racket-model{font-size:0.8rem;}
   .racket-variant{font-size:0.68rem; min-height:1em;}
   .racket-price{font-size:0.85rem; margin-top:2px;}
-  .buy-btn{margin-top:6px; padding:7px 10px; font-size:0.78rem;}
+  .buy-btn{margin-top:6px; padding:7px 10px; font-size:0.78rem; min-height:40px;}
   .racket-brand-heading{font-size:0.95rem; margin:20px 0 8px;}
 }
 
@@ -645,7 +645,7 @@ a.card-link.offer::after{
 .paid-close{background:var(--blue); color:#fff; border:0; border-radius:999px; padding:12px 32px; font:inherit; font-weight:800; cursor:pointer; min-width:140px;}
 .buy-modal{max-height:92vh; overflow-y:auto;}
 .racket-card.sold-out .racket-photo{opacity:.45; filter:grayscale(.6);}
-.racket-card.sold-out .buy-btn{background:#d7e0ea; color:#667; cursor:not-allowed;}
+.racket-card.sold-out .buy-btn{background:#d7e0ea; color:#4a5566; cursor:not-allowed;}
 
 /* ---------- racket product pages + pop-up ---------- */
 .racket-link{display:block; width:100%; cursor:zoom-in;}
@@ -1024,7 +1024,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .racket-filter{display:flex; gap:8px; overflow-x:auto; margin:0 0 18px; padding-bottom:4px; scrollbar-width:none;}
 .racket-filter button{flex:none; font:inherit; font-weight:700; font-size:.9rem; border:1.5px solid #cfdeee; background:#fff; color:var(--ink); border-radius:999px; padding:7px 14px; cursor:pointer;}
 .racket-filter button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff;}
-.racket-test{display:inline-block; align-self:center; background:var(--green); color:var(--blue-dark); font-weight:800; font-size:.72rem; border-radius:999px; padding:3px 9px; margin:6px 0 4px; text-decoration:none;}
+.racket-test{display:inline-block; align-self:center; background:var(--green); color:var(--blue-dark); font-weight:800; font-size:.72rem; border-radius:999px; padding:3px 12px; margin:6px 0 4px; text-decoration:none; min-height:40px; display:inline-flex; align-items:center;}
 /* inquiry forms (UX F11) */
 .ux-inquiry{background:var(--paper);}
 .iq-form{max-width:720px; background:#fff; border:1px solid #dfeaf5; border-radius:22px; padding:22px;}
@@ -1444,7 +1444,7 @@ details.card > summary{padding:10px 0; min-height:40px; box-sizing:border-box;}
   .product-grid .product-buy{order:-1; margin:0 0 14px;}
   .product-grid > .product-card{margin:0 0 18px;}
   .product-grid > .product-card .racket-photo{height:45vh; width:100%; aspect-ratio:auto;}
-  .product-back{padding:6px 0; margin-bottom:2px; font-size:.92rem;}
+  .product-back{padding:10px 0; margin-bottom:2px; font-size:.92rem;}
 }
 
 /* UX-Check 14.12.2026: Tap-Ziele ≥ 40 px (Kindercamp-WhatsApp-Link, Routen-Links Padel Valais) und Kontrast Kicker in Blau (4,2 → ≥ 4,5:1) */

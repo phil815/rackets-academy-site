@@ -9,7 +9,7 @@
 .gv-card .racket-price{font-size:1.5rem;margin-top:6px;}
 .gv-card .racket-price small{font-size:.8rem;font-weight:700;}
 .gv-anchor{font-size:.85rem;min-height:1.3em;display:block;}
-.gv-anchor s{opacity:.6;} .gv-anchor b{color:#0a7a2f;}
+.gv-anchor s{opacity:1;} .gv-anchor b{color:#0a7a2f;}
 .gv-card .buy-btn{width:calc(100% - 24px);margin:10px 12px 0;}
 /* Farbstufen: weiss < hellblau < blau < navy */
 .gv-card.low{background:#e6f1fc;border-color:#bcd9f5;}
@@ -17,11 +17,13 @@
 .gv-card.top{background:#0b1a2b;border-color:#0b1a2b;}
 .gv-card.mid .sv3-brand,.gv-card.mid .racket-model,.gv-card.mid .racket-variant,.gv-card.mid .racket-price,.gv-card.mid .gv-anchor,
 .gv-card.top .sv3-brand,.gv-card.top .racket-model,.gv-card.top .racket-variant,.gv-card.top .racket-price,.gv-card.top .gv-anchor{color:#fff;}
-.gv-card.mid .gv-anchor b,.gv-card.top .gv-anchor b,.gv-card.top .racket-price{color:var(--green);}
+.gv-card.top .racket-price{color:var(--green);}
+.gv-card.mid .gv-anchor b,.gv-card.top .gv-anchor b{color:#fff;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;}
+.gv-card:not(.mid):not(.top) .racket-price small{color:var(--blue-dark);}
 .gv-badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--green);color:#0b1a2b;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px;}
 .gv-card.top .gv-badge{background:#fff;}
-.gv-q{margin-top:6px;padding:4px 8px;border-radius:8px;border:1.5px solid #d7e0ea;font:inherit;font-size:.85rem;}
-.gv-amt{width:90px;font:inherit;font-size:1.1rem;font-weight:800;padding:2px 6px;border:1.5px solid #bcd9f5;border-radius:8px;}
+.gv-q{margin-top:6px;padding:4px 8px;border-radius:8px;border:1.5px solid #d7e0ea;font:inherit;font-size:16px;min-height:40px;}
+.gv-amt{width:90px;min-height:40px;font:inherit;font-size:1.1rem;font-weight:800;padding:2px 6px;border:1.5px solid #bcd9f5;border-radius:8px;}
 @media (max-width:900px){.gv-grid{grid-template-columns:repeat(3,1fr);}}
 @media (max-width:600px){
   .gv-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
