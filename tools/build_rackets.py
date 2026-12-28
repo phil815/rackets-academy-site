@@ -117,6 +117,8 @@ def build(lang):
         for l in ['en', 'fr', 'de', 'x-default']:
             lp = '' if l in ('en', 'x-default') else l + '/'
             page_top = re.sub(r'<link rel="alternate" hreflang="' + l + '" href="[^"]*"', '<link rel="alternate" hreflang="' + l + '" href="' + BASE + lp + 'rackets/' + slug + '.html"', page_top)
+        # Stile für den Kopf der Shop-Seite braucht die Schläger-Seite nicht (Gegenleser 28.12. G4)
+        page_top = re.sub(r'<!-- shop-hero -->\n<style>.*?</style>\n', '', page_top, flags=re.S)
         # base href so all relative links behave like on the shop page
         page_top = page_top.replace('<head>\n', '<head>\n<base href="../">\n', 1)
         page_top = page_top.replace("location.replace(n+'/'+p", "location.replace(n+'/rackets/'+p")
