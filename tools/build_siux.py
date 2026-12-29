@@ -177,10 +177,11 @@ def body(t, pre, lang, rs, stock):
     facts = ''.join(f'<div class="co2-b"><span class="co2-ic">{e}</span><h3>{h}</h3><p>{p}</p></div>' for e, h, p in t['facts'])
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     def tag(r): return t['lab'][r['state']].format(day=day_txt(r['avail'], lang) if r['avail'] else '')
+    def bal(r): return 'moyen' if lang == 'fr' and r['balance'] == 'Mittel' else sp[r['balance']]   # l'équilibre: männlich, «Mittel» ist in FR sonst «moyenne»
     def card(r):
         return (f'<a class="sx-card" data-sx="{r["slug"]}" data-state="{r["state"]}" href="rackets/{r["slug"]}.html"><span class="sx-tag">{tag(r)}</span>'
                 f'<img src="{r["img"]}" alt="{html.escape(r["label"])}" loading="lazy"><b>{html.escape(r["label"])}</b>'
-                f'<span>{sp[r["shape"]]} · {sp[r["hard"]]} · {r["weight"]} g</span><span>{t["lvl"]} {sp[r["level"]]} · {t["bal"]} {sp[r["balance"]]}</span><strong>{r["price"]} CHF</strong></a>')
+                f'<span>{sp[r["shape"]]} · {sp[r["hard"]]} · {r["weight"]} g</span><span>{t["lvl"]} {sp[r["level"]]} · {t["bal"]} {bal(r)}</span><strong>{r["price"]} CHF</strong></a>')
     def sec(key, h, p):
         items = [r for r in rs if r['state'] == key]
         if not items: return ''
