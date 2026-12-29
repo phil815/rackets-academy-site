@@ -727,6 +727,17 @@ document.addEventListener('DOMContentLoaded', function () {
       bar.innerHTML = '<button type="button" class="sb-court">' + RB[0] + (pr ? ' · ' + pr[1] + ' CHF' : '') + '</button>' +
         (tst ? '<a class="sb-course" href="' + tst.getAttribute('href') + '" target="_blank" rel="noopener">' + RB[1] + '</a>' : '');
       bar.firstChild.addEventListener('click', function () { if (buy) buy.click(); });
+      // UX W25 (Guti 29.12.2026): Leiste erst zeigen, wenn der Kaufknopf der Seite nach oben aus dem Bild gescrollt ist
+      // (sonst steht die Kaufaktion doppelt da und die Leiste verdeckt die Vorschaufotos).
+      if (buy && window.IntersectionObserver) {
+        var rbar = bar;
+        rbar.classList.add('sb-off');
+        new IntersectionObserver(function (en) {
+          var e = en[en.length - 1], off = e.isIntersecting || e.boundingClientRect.top > 80;
+          rbar.classList.toggle('sb-off', off);
+          document.body.classList.toggle('has-sticky-book', !off);
+        }, { rootMargin: '-80px 0px 0px 0px' }).observe(buy);
+      }
     } else if (/shop\.html/.test(location.pathname)) {
       // Shop (UX W22, Guti 21.12.2026): keine feste Leiste, der Umschalter Schläger / Gutscheine / Floky steht im Seitenkopf.
       bar = null;
