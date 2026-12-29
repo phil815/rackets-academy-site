@@ -722,24 +722,28 @@ document.addEventListener('DOMContentLoaded', function () {
       })();
     } else if (/\/rackets\//.test(location.pathname)) {
       var buy = document.querySelector('.buy-btn'), tst = document.querySelector('.product-test-btn');
-      var pr = (buy && (buy.getAttribute('onclick') || '').match(/price:(\d+)/)) || null;
       var RB = { en: ['Buy', 'Test · 10 CHF'], fr: ['Acheter', 'Tester · 10 CHF'], de: ['Kaufen', 'Testen · 10 CHF'] }[L] || ['Buy', 'Test'];
-      // Ausverkauft (Kaufknopf gesperrt): kein Kaufknopf in der Leiste, nur «Testen» (Guti 29.12.2026)
-      var canBuy = buy && !buy.disabled;
-      bar.innerHTML = (canBuy ? '<button type="button" class="sb-court">' + RB[0] + (pr ? ' · ' + pr[1] + ' CHF' : '') + '</button>' : '') +
-        (tst ? '<a class="sb-course" href="' + tst.getAttribute('href') + '" target="_blank" rel="noopener">' + RB[1] + '</a>' : '');
-      if (canBuy) bar.firstChild.addEventListener('click', function () { buy.click(); });
-      if (!bar.firstChild) bar = null;
+      // Ausverkauft (Kaufknopf gesperrt): kein Kaufknopf in der Leiste, nur «Testen» (Guti 29.12.2026).
+      // Bestand und Preis kommen erst nach dem Laden aus dem Sheet, darum bei jeder Änderung am Kaufknopf neu zeichnen.
+      var rbar = bar;
+      var draw = function () {
+        var canBuy = buy && !buy.disabled;
+        var pr = canBuy && (buy.getAttribute('onclick') || '').match(/price:(\d+)/);
+        rbar.innerHTML = (canBuy ? '<button type="button" class="sb-court">' + RB[0] + (pr ? ' · ' + pr[1] + ' CHF' : '') + '</button>' : '') +
+          (tst ? '<a class="sb-course" href="' + tst.getAttribute('href') + '" target="_blank" rel="noopener">' + RB[1] + '</a>' : '');
+        if (canBuy) rbar.firstChild.addEventListener('click', function () { buy.click(); });
+      };
+      draw();
+      if (buy && window.MutationObserver) new MutationObserver(draw).observe(buy, { attributes: true, attributeFilter: ['disabled', 'onclick'] });
       // UX W25 (Guti 29.12.2026): Leiste erst zeigen, wenn der Kaufknopf der Seite nach oben aus dem Bild gescrollt ist
       // (sonst steht die Kaufaktion doppelt da und die Leiste verdeckt die Vorschaufotos).
-      if (bar && buy && window.IntersectionObserver) {
-        var rbar = bar;
+      if (buy && window.IntersectionObserver) {
         rbar.classList.add('sb-off');
         new IntersectionObserver(function (en) {
           var e = en[en.length - 1], off = e.isIntersecting || e.boundingClientRect.top > 80;
           rbar.classList.toggle('sb-off', off);
           document.body.classList.toggle('has-sticky-book', !off);
-        }, { rootMargin: '-80px 0px 0px 0px' }).observe(buy);
+        }, { rootMargin: '-80px 0px 100000px 0px' }).observe(buy);
       }
     } else if (/shop\.html/.test(location.pathname)) {
       // Shop (UX W22, Guti 21.12.2026): keine feste Leiste, der Umschalter Schläger / Gutscheine / Floky steht im Seitenkopf.
