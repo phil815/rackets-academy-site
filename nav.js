@@ -724,12 +724,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var buy = document.querySelector('.buy-btn'), tst = document.querySelector('.product-test-btn');
       var pr = (buy && (buy.getAttribute('onclick') || '').match(/price:(\d+)/)) || null;
       var RB = { en: ['Buy', 'Test · 10 CHF'], fr: ['Acheter', 'Tester · 10 CHF'], de: ['Kaufen', 'Testen · 10 CHF'] }[L] || ['Buy', 'Test'];
-      bar.innerHTML = '<button type="button" class="sb-court">' + RB[0] + (pr ? ' · ' + pr[1] + ' CHF' : '') + '</button>' +
+      // Ausverkauft (Kaufknopf gesperrt): kein Kaufknopf in der Leiste, nur «Testen» (Guti 29.12.2026)
+      var canBuy = buy && !buy.disabled;
+      bar.innerHTML = (canBuy ? '<button type="button" class="sb-court">' + RB[0] + (pr ? ' · ' + pr[1] + ' CHF' : '') + '</button>' : '') +
         (tst ? '<a class="sb-course" href="' + tst.getAttribute('href') + '" target="_blank" rel="noopener">' + RB[1] + '</a>' : '');
-      bar.firstChild.addEventListener('click', function () { if (buy) buy.click(); });
+      if (canBuy) bar.firstChild.addEventListener('click', function () { buy.click(); });
+      if (!bar.firstChild) bar = null;
       // UX W25 (Guti 29.12.2026): Leiste erst zeigen, wenn der Kaufknopf der Seite nach oben aus dem Bild gescrollt ist
       // (sonst steht die Kaufaktion doppelt da und die Leiste verdeckt die Vorschaufotos).
-      if (buy && window.IntersectionObserver) {
+      if (bar && buy && window.IntersectionObserver) {
         var rbar = bar;
         rbar.classList.add('sb-off');
         new IntersectionObserver(function (en) {
