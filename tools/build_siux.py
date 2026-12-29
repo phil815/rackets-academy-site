@@ -267,6 +267,7 @@ for lang, t in T.items():
     head = head.replace('spa-and-sauna.html', SLUG).replace(f'href="{SLUG}" class="active"', 'href="spa-and-sauna.html"')   # canonical/hreflang/lang menu -> this page; nav Spa link stays
     s = head + body(t, pre, lang, rs, stock_url(shop)) + tail
     s = re.sub(r'<script type="application/ld\+json" id="ld-spa">.*?</script>\n', '', s, flags=re.S)
+    s = re.sub(r'<style id="spa-form-style">.*?</style>\n?', '', s, flags=re.S)      # Stile des Spa-Formulars braucht diese Seite nicht
     s = re.sub(r'<title>.*?</title>', '<title>' + t['title'].replace('&', '&amp;') + '</title>', s, count=1, flags=re.S)
     esc = lambda x: x.replace('&', '&amp;').replace('"', '&quot;')
     for k in ['name="description"', 'property="og:description"']:
