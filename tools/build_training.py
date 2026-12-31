@@ -1,6 +1,6 @@
 """Conversion-focused top of training.html (EN/FR/DE). Replaces hero + jump nav; keeps price tables below."""
 import re, os, urllib.parse
-WA_SA, WA_SI = '41772780115', '41762914369'
+WA_SA, WA_SI = '41772780115', '41779029869'
 T = {
 'en': dict(
   title='Padel coaching & courses in Valais – Sion & Salgesch | Rackets Academy',

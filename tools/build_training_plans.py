@@ -1,7 +1,7 @@
 """Rebuilds the plans part of training.html (from #plans up to the 'questions' section) – EN/FR/DE."""
 import urllib.parse, re
 PT_SA, PT_SI = 'https://tinyurl.com/Academy-Salgesch', 'https://tinyurl.com/Academy-Sion'
-WA = {'sa': '41772780115', 'si': '41762914369'}
+WA = {'sa': '41772780115', 'si': '41779029869'}
 ADULT = [('60', 40, (130, 33), (375, 29), (1000, 26)), ('90', 50, (160, 40), (475, 37), (1250, 32))]
 KIDS = [('60', 30, (95, 24), (280, 22), (750, 19)), ('90', 40, (130, 33), (375, 29), (1000, 26))]
 PRIV = [('60', 1, 90, 100), ('60', 2, 60, 70), ('90', 3, 65, 75), ('90', 4, 55, 65)]
@@ -18,7 +18,7 @@ L = {
    wa_pr="Hola! I'd like to book a private padel lesson.",
    pr_h='Private lessons', pr_p='Your own plan, your own pace. Price per person — coach, court, racket and balls included.',
    pr_cols=('Duration', 'Players', 'Before 17:00', 'After 17:00'), pr_book='Book a private lesson',
-   loc=('Salgesch · Mario', 'Sion · Phil'), book=('Salgesch', 'Sion'),
+   loc=('Salgesch · Mario', 'Sion · Jesús'), book=('Salgesch', 'Sion'),
    good_h='Good to know',
    good=['No classes during school holidays: 19–25.10.26 · 28.12.26–10.01.27 · 08–14.02.27 · 29.03–04.04.27',
          'Missed sessions: a make-up in another group is offered where possible, but not guaranteed. Refund with a medical certificate.',
@@ -35,7 +35,7 @@ L = {
    wa_pr="Hola ! J'aimerais réserver un cours privé de padel.",
    pr_h='Cours privés', pr_p='Ton plan, ton rythme. Prix par personne — coach, court, raquette et balles inclus.',
    pr_cols=('Durée', 'Joueurs', 'Avant 17h', 'Après 17h'), pr_book='Réserver un cours privé',
-   loc=('Salgesch · Mario', 'Sion · Phil'), book=('Salgesch', 'Sion'),
+   loc=('Salgesch · Mario', 'Sion · Jesús'), book=('Salgesch', 'Sion'),
    good_h='Bon à savoir',
    good=['Pas de cours pendant les vacances scolaires : 19–25.10.26 · 28.12.26–10.01.27 · 08–14.02.27 · 29.03–04.04.27',
          'Séances manquées : un rattrapage dans un autre groupe est proposé si possible, sans garantie. Remboursement sur certificat médical.',
@@ -52,7 +52,7 @@ L = {
    wa_pr='Hola! Ich möchte eine Padel-Privatlektion buchen.',
    pr_h='Privatlektionen', pr_p='Dein Plan, dein Tempo. Preis pro Person — Coach, Platz, Racket und Bälle inklusive.',
    pr_cols=('Dauer', 'Spieler', 'Vor 17 Uhr', 'Nach 17 Uhr'), pr_book='Privatlektion buchen',
-   loc=('Salgesch · Mario', 'Sion · Phil'), book=('Salgesch', 'Sion'),
+   loc=('Salgesch · Mario', 'Sion · Jesús'), book=('Salgesch', 'Sion'),
    good_h='Gut zu wissen',
    good=['Kein Training in den Schulferien: 19.–25.10.26 · 28.12.26–10.01.27 · 08.–14.02.27 · 29.03.–04.04.27',
          'Verpasste Lektionen: Wo möglich bieten wir eine Ersatzlektion in einer anderen Gruppe an, ohne Garantie. Rückerstattung mit Arztzeugnis.',
